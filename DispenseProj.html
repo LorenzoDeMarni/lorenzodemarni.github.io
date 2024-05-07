@@ -1,0 +1,337 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			.button.wide {
+				width: 325px; 
+				background-color: rgb(222, 222, 222); 
+                color: #fff;
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a class="logo">Projects</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Profile</a></li>
+							<li class="active"><a href="projectspage.html">Projects</a></li>
+							<li><a href="c++page.html">C++</a></li>
+							<li><a href="modellingpage.html">SOLIDWORKS</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
+							<li><a href="https://github.com/LorenzoDeMarni" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+                        <div id="main">
+                            <header>
+                                
+                                <h2>Automated Fluid Dispenser</h2>
+                                <span class="date">Oct 29, 2023</span>
+                            </header>
+                            <section class="posts">
+
+                            <article>
+                            <a class="image fit"><img src="images/DispensePic1.jpg" alt="" style="width: 100%; height: auto;" /></a>
+                            </article>
+
+                            <article>
+                                <ul>
+                                    <li style="font-size: smaller; text-align: left;">The machine initiates operation with the press of a button.</li>
+                                    <li style="font-size: smaller; text-align: left;">It fills five test tubes arranged on a rack automatically.</li>
+                                    <li style="font-size: smaller; text-align: left;">Each test tube receives a calculated amount of water for precise measurements.</li>
+                                    <li style="font-size: smaller; text-align: left;">Kool-Aid powder is then dispensed into each tube, with varying amounts to create different concentrations.</li>
+                                    <li style="font-size: smaller; text-align: left;">The machine is powered by a motor-driven gearbox and liquid pump.</li>
+                                    <li style="font-size: smaller; text-align: left;">It is controlled by an Arduino programmed in C++, ensuring reliable and accurate performance.</li>
+                                </ul>
+                            </article>
+                            
+                            </section>
+                                
+                                <article>
+                                    <h3>Video of Operation</h3>
+                                    <video controls style="max-width: 80%; height: auto;">
+                                        <source src="images/My Movie 7.mov" type="video/mp4">
+                                    </video>
+                                
+                                    
+                                </article>
+                                <article>
+                                    <h3>3D SOLIDWORKS Assembly</h3>
+                                    <video controls style="max-width: 80%; height: auto;">
+                                        <source src="images/Dispense (2).mp4" type="video/mp4">
+                                        <source src="images/Dispense.gif" type="image/gif">
+                                    </video>
+                                </article>
+                                
+                                <article>
+                                    <h3>Arduino C++ Code</h3>
+                                    <pre><code style="font-size: smaller;">
+            #include &lt;Servo.h&gt;
+            #include &lt;AFMotor.h&gt;
+            
+            #define IRpin A0
+            #define LEDpin A4
+            #define limitSwitch A3
+            
+            int IRval;
+            bool limitSwitchState = HIGH;
+            bool isPaused = false;
+            AF_DCMotor motor(1);
+            AF_DCMotor pump(4);
+            Servo Servo1;
+            int objectCount = 0;
+            int resetVariable = 0;
+            
+            void setup() {
+                delay(500);
+                Serial.begin(9600);
+                pinMode(IRpin, INPUT);
+                pinMode(limitSwitch, INPUT_PULLUP);
+                pinMode(LEDpin, OUTPUT);
+                motor.run(RELEASE);
+                Servo1.attach(9);
+                Servo1.write(0);
+            }
+            
+            void loop() {
+                limitSwitchState = digitalRead(limitSwitch);
+            
+                // Check for the emergency stop condition
+                if (limitSwitchState == LOW && resetVariable == 1) {
+                    emergencyStop();
+                }
+            
+                if (limitSwitchState == LOW && resetVariable == 0) {
+                    // Call your specific process when starting
+                    runProcess();
+                    resetVariable = 1;
+                }
+            }
+            
+            void runProcess() {
+                Serial.println("Process started");
+            
+                motor.setSpeed(80);
+                motor.run(FORWARD);
+                delay(300); 
+                limitSwitchState = digitalRead(limitSwitch);
+                if (limitSwitchState == LOW) {
+                    emergencyStop();
+                    return;
+                }
+                while (objectCount < 5) {
+                    IRval = digitalRead(IRpin);
+                    Serial.print("IR reading:");
+                    Serial.println(IRval);    
+            
+                    if (!digitalRead(IRpin)) {
+                        digitalWrite(LEDpin, HIGH);
+                        Serial.println("Test tube detected");
+                        delay(100);
+            
+                        motor.run(RELEASE);
+                        delay(200);
+                        switch (objectCount) {
+                            case 0:
+                                processObject1();
+                                break;
+                            case 1:
+                                processObject2();
+                                break;
+                            case 2:
+                                processObject3();
+                                break;
+                            case 3:
+                                processObject4();
+                                break;
+                            case 4:
+                                processObject5();
+                                break;
+                        }
+            
+                        digitalWrite(LEDpin, LOW);
+                        Serial.println("Servo, Forward Motor, and Pump Done");
+            
+                        delay(500);
+                        motor.setSpeed(80);
+                        motor.run(FORWARD);
+                        unsigned long startDelayTime = millis();
+                        while (millis() - startDelayTime < 400) {
+                            // Check for the emergency stop condition during the delay
+                            limitSwitchState = digitalRead(limitSwitch);
+                            if (limitSwitchState == LOW) {
+                                emergencyStop();
+                                return;
+                            }
+                        }
+            
+                        objectCount++;
+                    }
+                }
+            
+                motor.run(RELEASE);
+                Serial.println("Process complete");
+            }
+            
+            void emergencyStop() {
+                Serial.println("Emergency stop activated");
+                motor.run(RELEASE);
+                pump.run(RELEASE);
+                Servo1.write(0);
+                while (1);  // Infinite loop to stop further execution
+            }
+            
+            void processObject1() {
+                rotateServo(1); //Dispense 1 gram
+                runPump(19000);  
+            }
+            
+            void processObject2() {
+                rotateServo(2); 
+                runPump(14000);  
+            }
+            
+            void processObject3() {
+                rotateServo(1);
+                runPump(14000);  
+            }
+            
+            void processObject4() {
+                rotateServo(1); 
+                runPump(19000);  
+            }
+            
+            void processObject5() {
+                rotateServo(1); 
+                runPump(14000);  
+            }
+            
+            void rotateServo(int rotations) {
+                delay(1000);
+                for (int i = 0; i < rotations; i++) {
+                    limitSwitchState = digitalRead(limitSwitch);
+                    if (limitSwitchState == LOW) {
+                        emergencyStop();
+                        break;
+                    }
+                    Servo1.write(30);
+                    delay(200);
+                    Servo1.write(0);
+                    delay(200);
+                    Servo1.write(30);
+                    delay(200);
+                    Servo1.write(0);
+                    delay(200);
+                    limitSwitchState = digitalRead(limitSwitch);
+                    if (limitSwitchState == LOW) {
+                        emergencyStop();
+                        break;
+                    }
+                }
+            }
+            
+            void runPump(int duration) {
+                motor.setSpeed(100);  // Set the motor speed to maximum
+                motor.run(FORWARD);   // Run the motor in the forward direction
+                delay(200);           // Run the motor for 200 milliseconds 
+                motor.run(RELEASE);
+                delay(500);
+                pump.setSpeed(250);
+                pump.run(FORWARD);
+            
+                unsigned long startTime = millis();
+            
+                while (millis() - startTime < duration) {
+                    limitSwitchState = digitalRead(limitSwitch);
+                    if (limitSwitchState == LOW) {
+                        emergencyStop();
+                        break;
+                    }
+                    delay(1);  // Adjust delay as needed
+                }
+            
+                pump.run(RELEASE);
+            }
+                                    </code></pre>
+                                </article>
+                            </section>
+                        </div>
+                                
+
+<!-- Preformatted Code 
+<h2>Preformatted</h2>
+<pre><code>
+print;
+</code></pre>-->
+<header class="major">
+    <h3>Showcase</h3>
+    <section id="footer-button">
+        <ul class="actions">
+            <!-- Adjusted width buttons -->
+            <li><a href="index.html" class="button wide">Profile</a></li>
+            <li><a href="projectspage.html" class="button disabled wide">Projects</a></li>
+            <li><a href="c++page.html" class="button wide " >c++</a></li>
+            <li><a href="modellingpage.html" class="button wide " >SOLIDWORKS</a></li>
+            
+        </ul>
+    </section>
+</header>
+</section>
+</div>
+<!-- Footer -->
+<footer id="footer">
+
+<section class="split contact">
+<section>
+    <h3>Phone</h3>
+    <p>1+ 778 998 2664</a></p>
+</section>
+<section>
+    <h3>Email</h3>
+    <p>lorenzodemarni123@gmail.com</a></p>
+</section>
+
+</section>
+</footer>
+
+<!-- Copyright -->
+<div id="copyright">
+<li>&copy; Lorenzo DeMarni's Portfolio</li>
+<li>Design: <a href="https://html5up.net">HTML5 UP</li></a></li>
+</div>
+
+</div>
+
+<!-- Scripts -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.scrollex.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
