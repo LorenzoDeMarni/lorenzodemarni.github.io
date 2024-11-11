@@ -32,9 +32,9 @@
             <nav id="nav">
                 <ul class="links">
                     <li><a href="index.html">Profile</a></li>
-                    <li class= "active"> <a href="projects.html">Projects</a></li>
+                    <li class="active"><a href="projects.html">Projects</a></li>
                     <li><a href="programming.html">Programming</a></li>
-                    <li></li><a href="CAD.html">3D Cad Design</a></li>
+                    <li><a href="CAD.html">3D Cad Design</a></li>
                 </ul>
                 <ul class="icons">
                     <li><a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
@@ -44,27 +44,30 @@
 
             <!-- Main -->
             <div id="main">
+
                 <!-- Text -->
                 <section>
                     <div id="main">
+
                         <article>
                             <header>
                                 <h2>Automated Fluid Dispenser</h2>
                                 <span class="date"><strong>Team Members: Annika de Salaberry, Olivia Hietanen, Lauren Turner and Ben Charbonneau</strong></span>
                                 <span class="date">Oct 29th, 2023</span>
                             </header>
-                            <img src="images/DispensePic1.jpg" alt="Amazon Scout model" style="max-width: 50%; height: auto;border: 1px solid black;" />
+                            <img src="images/DispensePic1.jpg" alt="Amazon Scout model" style="max-width: 50%; height: auto; border: 1px solid black;" />
                         </article>
 
                         <article>
                             <h3>Project Overview</h3>
-                            <li>The machine initiates operation with the press of a button.</li>
-                            <li>It fills five test tubes arranged on a rack automatically.</li>
-                            <li>Each test tube receives a calculated amount of water for precise measurements.</li>
-                            <li>Kool-Aid powder is then dispensed into each tube, with varying amounts to create different concentrations.</li>
-                            <li>The machine is powered by a motor-driven gearbox and liquid pump.</li>
-                            <li>It is controlled by an Arduino programmed in C++, ensuring reliable and accurate performance.</li>
-                        </ul>
+                            <ul>
+                                <li>The machine initiates operation with the press of a button.</li>
+                                <li>It fills five test tubes arranged on a rack automatically.</li>
+                                <li>Each test tube receives a calculated amount of water for precise measurements.</li>
+                                <li>Kool-Aid powder is then dispensed into each tube, with varying amounts to create different concentrations.</li>
+                                <li>The machine is powered by a motor-driven gearbox and liquid pump.</li>
+                                <li>It is controlled by an Arduino programmed in C++, ensuring reliable and accurate performance.</li>
+                            </ul>
                         </article>
 
                         <article>
@@ -74,86 +77,81 @@
                                     <source src="images/Dispenser In Motion.mov" type="video/mp4">
                                 </video>
                             </div>
-                            
                             <style>
                                 /* Container for the video */
                                 .video-container {
-                                    width: 50%; /* Desired square size */
-                                    height: 600px; /* Same as width to keep it square */
-                                    overflow: hidden; /* Hide overflow to maintain square crop */
+                                    width: 50%;
+                                    height: 600px;
+                                    overflow: hidden;
                                     position: relative;
                                     border: 1px solid black;
                                 }
-                            
+
                                 /* Square video styling */
                                 .square-video {
-                                    width: 100%; /* Ensure video stretches across the container */
+                                    width: 100%;
                                     height: 100%;
-                                    object-fit: cover; /* Ensures the video covers the square without distortion */
+                                    object-fit: cover;
                                 }
                             </style>
                         </article>
 
                         <article>
                             <h3>3D SOLIDWORKS Assembly</h3>
-                            <video controls style="max-width: 80%; height: auto;border: 1px solid black;">
+                            <video controls style="max-width: 80%; height: auto; border: 1px solid black;">
                                 <source src="images/Dispenser_Motion Study.mp4" type="video/mp4">
                                 <source src="images/Dispense.gif" type="image/gif">
                             </video>
                         </article>
 
                         <article>
-                           
                             <h3>Features of Automated Dispenser Design</h3>
-                                    
+
                             <h4>Rotating Test Tube Rack and Ball Bearing:</h4>
                             <ul>
                                 <li>Built using an acrylic top and bottom layer, this test tube holder sits upon a large ball bearing.</li>
                                 <li>The bearing has two parts, an outer ring which connects to the top of the gearbox, and the middle part, connecting to the test tube tray.</li>
                                 <li>Each part of the bearing extrudes slightly in its designated direction to minimize the friction when rotating.</li>
-                                
-                                <img src="images/Turntable.jpg" alt="" style="max-width: 70%; height: auto;border: 1px solid black;" />
+                                <img src="images/Turntable.jpg" alt="" style="max-width: 70%; height: auto; border: 1px solid black;" />
                             </ul>
-                            
+
                             <h4>Motor and Gearbox:</h4>
                             <ul>
                                 <li>The gearbox system, crucial for the rotating turntable, was designed with a gear ratio of 1200:1, using a series of interconnected gears, including a worm gear and gears with varying tooth counts.</li>
                                 <li>The motor rotates at an initial 14200 RPM.</li>
                                 <li>Multiple designs were considered, and the final implementation features an acrylic sealed gearbox with four axles, providing adequate support, minimizing structural errors, and efficiently accommodating the electronics box.</li>
                                 <li>The final calculated speed of the turntable is around 5 seconds per revolution, which prevents splashing and ensures smooth operation within the 120-second time limit.</li>
-                                
-                                <img src="images/Gearbox.jpg" alt="" style="max-width: 70%; height: auto;border: 1px solid black;" />
+                                <img src="images/Gearbox.jpg" alt="" style="max-width: 70%; height: auto; border: 1px solid black;" />
                             </ul>
-                            
+
                             <h4>Liquid Dispenser:</h4>
                             <ul>
                                 <li>The liquid dispensing system used a 6V peristaltic pump with two tubes, one for suction and one for dispensing, to transfer water into the test tubes.</li>
                                 <li>A holder for the tube on the platform above the test tubes ensures proper alignment and no spillage.</li>
                                 <li>The setup ensures the liquid reservoir is safely outside the electronics box, and the pump operates efficiently for water transfer.</li>
-                                                                        
                             </ul>
-                            
+
                             <h4>Powder Dispenser:</h4>
                             <ul>
                                 <li>The powder dispensing design involved extensive trial and error to meet the set standards, aiming to dispense powder in 1 g increments using a servo motor.</li>
                                 <li>The final design uses a simplified sliding trap door mechanism with the servo motor placed strategically, ensuring efficient operation and material usage.</li>
-                                <img src="images/Dispensing.jpg" alt="" style="max-width: 70%; height: auto;border: 1px solid black;" />
-
+                                <img src="images/Dispensing.jpg" alt="" style="max-width: 70%; height: auto; border: 1px solid black;" />
                             </ul>
+
                             <h4>Activation and Motion Sensor</h4>
                             <ul>
                                 <li>As the start/stop button is pressed, the sequence initiates, rotating the arrangement of test tubes clockwise until the sensor recognizes the first tube.</li>
-                                <li>A signal is sent to the arduino, commencing the dispensing process. Once the dispensing if finished, the test tubes continue to rotate till the next empty tube is sensed.</li>
-                                <img src="images/sensor.jpg" alt="" style="max-width: 70%; height: auto;border: 1px solid black;" />
-
+                                <li>A signal is sent to the Arduino, commencing the dispensing process. Once the dispensing is finished, the test tubes continue to rotate until the next empty tube is sensed.</li>
+                                <img src="images/sensor.jpg" alt="" style="max-width: 70%; height: auto; border: 1px solid black;" />
                             </ul>
                         </article>
+
                         <article>
                             <h3>Arduino C++ Code</h3>
                             <details>
-                                <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;"> Click to view code</summary>
+                                <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
                                 <pre><code style="font-size: smaller;">
-                        #include &lt;Servo.h&gt;
+                                    #include &lt;Servo.h&gt;
                         #include &lt;AFMotor.h&gt;
                         
                         #define IRpin A0
@@ -342,28 +340,22 @@
                                 </code></pre>
                             </details>
                         </article>
-                    
-                    
-                    
-                
 
                     </div>
-					<hr />
+                    <hr />
                     <header class="major">
                         <h3>Navigation</h3>
                         <section id="footer-button">
                             <ul class="actions">
-                                <!-- Adjusted width buttons -->
-                                <a href="index.html" class="button wide" style="width: 100%;">Profile</a></li>
-                                <a href="projects.html" class="button wide" style="width: 100%;">Projects</a></li>
-                                <a href="programming.html" class="button wide" style="width: 100%;">Programming</a></li>
-                                <a href="CAD.html" class="button wide" style="width: 100%;">3D CAD Design</a></li>
+                                <a href="index.html" class="button wide" style="width: 100%;">Profile</a>
+                                <a href="projects.html" class="button wide" style="width: 100%;">Projects</a>
+                                <a href="programming.html" class="button wide" style="width: 100%;">Programming</a>
+                                <a href="CAD.html" class="button wide" style="width: 100%;">3D CAD Design</a>
                             </ul>
                         </section>
                     </header>
                 </section>
             </div>
-            
 
             <!-- Footer -->
             <footer id="footer">
