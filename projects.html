@@ -1,163 +1,153 @@
 <!DOCTYPE HTML>
-<!--
-    Massively by HTML5 UP
-    html5up.net | @ajlkn
-    Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-        <link rel="stylesheet" href="assets/css/main.css" />
-        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        <title>Projects - Lorenzo DeMarni</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
-            .button.wide {
-                width: 325px; 
-                background-color: rgb(222, 222, 222); 
+            body {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            .card-img-top {
+                max-height: 300px;
+                object-fit: cover;
+            }
+            .intro {
+                background-color: #1c1c1c;
+                padding: 50px;
+                text-align: center;
+                border-bottom: 1px solid #444;
+            }
+            footer {
+                background-color: #1c1c1c;
                 color: #fff;
+            }
+            .btn-primary {
+                background-color: #007bff;
+                border-color: #007bff;
+            }
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+            }
+            hr {
+                border-color: #444;
             }
         </style>
     </head>
-    <body class="is-preload">
+    <body>
 
-        <!-- Wrapper -->
-        <div id="wrapper">
-
-            <!-- Header -->
-            <header id="header">
-                <a class="logo">Projects</a>
-            </header>
-
-            <!-- Nav -->
-            <nav id="nav">
-                <ul class="links">
-                    <li><a href="index.html">Profile</a></li>
-                    <li class="active"><a href="javascript:void(0)">Projects</a></li>
-                    <li><a href="programming.html">Programming</a></li>
-                    <li><a href="CAD.html">3D CAD Design</a></li>
-                </ul>
-                <ul class="icons">
-                    <li><a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-                    <li><a href="https://github.com/LorenzoDeMarni" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-                </ul>
-            </nav>
-
-            <!-- Main -->
-            <div id="main">
-
-                <!-- Post -->
-                <section>
-                    <header class="major">
-                        <p>Welcome to my <b>Projects Page</b>! Here, you'll find a variety of my recent projects that highlight my engineering abilities. From programming to mechanical and electrical design, each project reflects my passion for creativity.</p>
-                    </header>
-                    <hr />
-
-                    <!-- Posts -->
-                    <div id="main">
-                        <section class="posts">
-                            <article>
-                                <header>
-                                    <h2>Amazon Scout Delivery Robot</h2>
-                                    <span class="date">September 20th, 2024</span>
-                                </header>
-                                <a class="image fit"></a>
-                                <img src="images/AmazonScoutFrontCover.jpeg" alt="" style="width: 100%; height: auto; border: 1px solid black;" />
-                                <p>Developed 3D CAD model of a package delivering robot, designed by Amazon.</p>
-                                <ul class="actions special">
-                                    <li><a href="amazonscout.html" class="button">View Project</a></li>
-                                </ul>
-                            </article>
-
-                            <article>
-                                <header>
-                                    <h2>sailboat drafting for onboard system</h2>
-                                    <span class="date">September 9th, 2024</span>
-                                </header>
-                                <a class="image fit"></a>
-                                <img src="images/sailboatmain.jpg" alt="" style="width: 100%; height: auto; border: 1px solid black;" />
-                                <p>Constructed functional 2D sailboat designs for onboard systems and standout t-shirt art</p>
-                                <ul class="actions special">
-                                    <li><a href="sailboatproj.html" class="button">View Project</a></li>
-                                </ul>
-                            </article>
-
-                            <article>
-                                <header>
-                                    <h2>Enhanced Rover Traction System</h2>
-                                    <span class="date">April 1st, 2024</span>
-                                </header>
-                                <a class="image fit"></a>
-                                <img src="images/RoverFrontCover.jpeg" alt="" style="width: 100%; height: auto; border: 1px solid black;" />
-                                <p>Upgraded a rover's traction system to improve its ability to climb hills in a simulated lunar environment.</p>
-                                <ul class="actions special">
-                                    <li><a href="RoverProj.html" class="button">View Project</a></li>
-                                </ul>
-                            </article>
-
-                            <article>
-                                <header>
-                                    <h2>Automated Fluid and Powder Dispenser</h2>
-                                    <span class="date">Oct 29th, 2023</span>
-                                </header>
-                                <a class="image fit"></a>
-                                <img src="images/DispenserFrontCover.jpeg" alt="" style="width: 100%; height: auto; border: 1px solid black;" />
-                                <p>Developed a system to automatically dispense water and Kool-Aid, resembling a Narcan dispensing machine.</p>
-                                <ul class="actions special">
-                                    <li><a href="DispenseProj.html" class="button">View Project</a></li>
-                                </ul>
-                            </article>
-                            <article>
-                                <!--test-->
-                            </article>
-                        </section>
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Lorenzo DeMarni</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="programming.html">Programming</a></li>
+                    </ul>
+                    <div class="d-flex">
+                        <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-outline-light btn-sm">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
                     </div>
-                    <hr />
-
-                    <!-- Navigation -->
-                    <header class="major">
-                        <h3>Navigation</h3>
-                        <section id="footer-button">
-                            <ul class="actions">
-                                <a href="index.html" class="button wide" style="width: 100%;">Profile</a>
-                                <a href="projects.html" class="button disabled wide" style="width: 100%;">Projects</a>
-                                <a href="programming.html" class="button wide" style="width: 100%;">Programming</a>
-                                <a href="CAD.html" class="button wide" style="width: 100%;">3D CAD Design</a>
-                            </ul>
-                        </section>
-                    </header>
-                </section>
+                </div>
             </div>
+        </nav>
 
-            <!-- Footer -->
-            <footer id="footer">
-                <section class="split contact">
-                    <section>
-                        <h3>Phone</h3>
-                        <p>1+ 778 998 2664</p>
-                    </section>
-                    <section>
-                        <h3>Email</h3>
-                        <p>lorenzodemarni123@gmail.com</p>
-                    </section>
-                </section>
-            </footer>
-
-            <!-- Copyright -->
-            <div id="copyright">
-                <li>&copy; Lorenzo DeMarni's Portfolio</li>
-                <li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
-            </div>
-
+        <!-- Intro Section -->
+        <div class="intro">
+            <h1 class="animate__animated animate__fadeInDown">Projects</h1>
+            <p class="lead animate__animated animate__fadeInUp">Explore my recent projects showcasing engineering creativity.</p>
         </div>
 
-        <!-- Scripts -->
-        <script src="assets/js/jquery.min.js"></script>
-        <script src="assets/js/jquery.scrollex.min.js"></script>
-        <script src="assets/js/jquery.scrolly.min.js"></script>
-        <script src="assets/js/browser.min.js"></script>
-        <script src="assets/js/breakpoints.min.js"></script>
-        <script src="assets/js/util.js"></script>
-        <script src="assets/js/main.js"></script>
+        <!-- Main Content -->
+        <div class="container py-5">
+            <!-- Projects Section -->
+            <div class="row">
+                <!-- Amazon Scout -->
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/AmazonScoutFrontCover.jpeg" class="card-img-top" alt="Amazon Scout Delivery Robot">
+                        <div class="card-body">
+                            <h5 class="card-title">Amazon Scout Delivery Robot</h5>
+                            <p class="card-text">Developed a 3D CAD model of a package delivering robot, designed by Amazon.</p>
+                            <a href="amazonscout.html" class="btn btn-primary">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sailboat Drafting -->
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/sailboatmain.jpg" class="card-img-top" alt="Sailboat Drafting">
+                        <div class="card-body">
+                            <h5 class="card-title">Sailboat Drafting for Onboard Systems</h5>
+                            <p class="card-text">Constructed 2D sailboat designs for onboard systems and t-shirt art.</p>
+                            <a href="sailboatproj.html" class="btn btn-primary">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Enhanced Rover Traction -->
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/RoverFrontCover.jpeg" class="card-img-top" alt="Enhanced Rover Traction System">
+                        <div class="card-body">
+                            <h5 class="card-title">Enhanced Rover Traction System</h5>
+                            <p class="card-text">Upgraded a rover's traction system to improve climbing in lunar environments.</p>
+                            <a href="RoverProj.html" class="btn btn-primary">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Automated Dispenser -->
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/DispenserFrontCover.jpeg" class="card-img-top" alt="Automated Fluid Dispenser">
+                        <div class="card-body">
+                            <h5 class="card-title">Automated Fluid and Powder Dispenser</h5>
+                            <p class="card-text">Developed a system to dispense water and Kool-Aid, resembling a Narcan dispenser.</p>
+                            <a href="DispenseProj.html" class="btn btn-primary">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5">
 
+            <!-- Navigation Links -->
+            <section>
+                <h3 class="text-center">Navigation</h3>
+                <div class="d-grid gap-2">
+                    <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
+                    <a href="projects.html" class="btn btn-secondary btn-wide disabled">Projects</a>
+                    <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="py-4 text-center">
+            <div class="container">
+                <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
+                <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
+                <p>&copy; 2023 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
+                <div>
+                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

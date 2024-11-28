@@ -1,109 +1,150 @@
 <!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-        <link rel="stylesheet" href="assets/css/main.css" />
-        <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+        <title>Programming - Lorenzo DeMarni</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
-            .button.wide {
-                width: 325px; 
-                background-color: rgb(222, 222, 222); 
+            body {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            .card-img-top {
+                max-height: 300px;
+                object-fit: cover;
+            }
+            .intro {
+                background-color: #1c1c1c;
+                padding: 50px;
+                text-align: center;
+                border-bottom: 1px solid #444;
+            }
+            footer {
+                background-color: #1c1c1c;
                 color: #fff;
+            }
+            .btn-primary {
+                background-color: #007bff;
+                border-color: #007bff;
+            }
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+            }
+            hr {
+                border-color: #444;
             }
         </style>
     </head>
-    <body class="is-preload">
+    <body>
 
-        <!-- Wrapper -->
-        <div id="wrapper">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Lorenzo DeMarni</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="programming.html">Programming</a></li>
+                    </ul>
+                    <div class="d-flex">
+                        <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-outline-light btn-sm">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
 
-            <!-- Header -->
-            <header id="header">
-                <a class="logo">Programming</a>
+        <!-- Main Content -->
+        <div class="container py-5">
+            <!-- Header Section -->
+            <header class="text-center mb-5">
+                <h1 class="animate__animated animate__fadeInDown">Programming</h1>
+                <p class="lead animate__animated animate__fadeInUp">Explore my programming journey, from algorithm implementation to software development.</p>
             </header>
 
-            <!-- Nav -->
-            <nav id="nav">
-                <ul class="links">
-                    <li><a href="index.html">Profile</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li class="active"><a href="javascript:void(0)">Programming</a></li>
-                    <li><a href="CAD.html">3D CAD Design</a></li>
-                </ul>
-                <ul class="icons">
-                    <li><a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-                    <li><a href="https://github.com/LorenzoDeMarni" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-                </ul>
-            </nav>
+            <!-- Content Section -->
+            <div class="row">
+                <!-- Overview -->
+                <div class="col-md-12 mb-4">
+                    <h2>Overview</h2>
+                    <p>Welcome to my programming portfolio. Below are some of the projects that highlight my expertise in coding and software development.</p>
+                </div>
 
-            <!-- Main -->
-            <div id="main">
-
-                <!-- Post -->
-                <section>
-                    <header class="major">
-                        <p>Welcome to my <b>Programming Page</b>! Here, you'll find a collection of my latest coding projects, showcasing my programming skills from algorithm implementation to software development.</p>
-                    </header>
-
-                    <!-- Posts -->
-                    <div id="main">
-                        <!-- Optional content removed for clarity -->
+                <!-- Projects Showcase -->
+                <h4>To be added.....</h4>
+                <!-- <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card bg-dark text-white">
+                            <img src="images/project1.jpg" class="card-img-top" alt="Project 1">
+                            <div class="card-body">
+                                <h5 class="card-title">Algorithm Optimizer</h5>
+                                <p class="card-text">Developed a system to optimize sorting algorithms for efficiency and scalability.</p>
+                                <a href="algorithmoptimizer.html" class="btn btn-primary">View Project</a>
+                            </div>
+                        </div>
                     </div>
-
-                    <hr />
-
-                    <!-- Navigation -->
-                    <header class="major">
-                        <h3>Navigation</h3>
-                        <section id="footer-button">
-                            <ul class="actions">
-                                <!-- Adjusted width buttons -->
-                                <a href="index.html" class="button wide" style="width: 100%;">Profile</a>
-                                <a href="projects.html" class="button wide" style="width: 100%;">Projects</a>
-                                <a href="programming.html" class="button disabled wide" style="width: 100%;">Programming</a>
-                                <a href="CAD.html" class="button wide" style="width: 100%;">3D CAD Design</a>
-                            </ul>
-                        </section>
-                    </header>
-                </section>
+                    <div class="col-md-4 mb-4">
+                        <div class="card bg-dark text-white">
+                            <img src="images/project2.jpg" class="card-img-top" alt="Project 2">
+                            <div class="card-body">
+                                <h5 class="card-title">Web App Dashboard</h5>
+                                <p class="card-text">Designed an interactive dashboard for visualizing complex data in real-time.</p>
+                                <a href="webappdashboard.html" class="btn btn-primary">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card bg-dark text-white">
+                            <img src="images/project3.jpg" class="card-img-top" alt="Project 3">
+                            <div class="card-body">
+                                <h5 class="card-title">IoT System Controller</h5>
+                                <p class="card-text">Created an IoT-based system to manage smart home devices efficiently.</p>
+                                <a href="iotsystemcontroller.html" class="btn btn-primary">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
             </div>
 
-            <!-- Footer -->
-            <footer id="footer">
-                <section class="split contact">
-                    <section>
-                        <h3>Phone</h3>
-                        <p>1+ 778 998 2664</p>
-                    </section>
-                    <section>
-                        <h3>Email</h3>
-                        <p>lorenzodemarni123@gmail.com</p>
-                    </section>
-                </section>
-            </footer>
+            <hr class="my-5">
 
-            <!-- Copyright -->
-            <div id="copyright">
-                <li>&copy; Lorenzo DeMarni's Portfolio</li>
-                <li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
-            </div>
-
+            <!-- Navigation Links -->
+            <section>
+                <h3 class="text-center">Navigation</h3>
+                <div class="d-grid gap-2">
+                    <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
+                    <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
+                    <a href="programming.html" class="btn btn-secondary btn-wide disabled">Programming</a>
+                </div>
+            </section>
         </div>
 
-        <!-- Scripts -->
-        <script src="assets/js/jquery.min.js"></script>
-        <script src="assets/js/jquery.scrollex.min.js"></script>
-        <script src="assets/js/jquery.scrolly.min.js"></script>
-        <script src="assets/js/browser.min.js"></script>
-        <script src="assets/js/breakpoints.min.js"></script>
-        <script src="assets/js/util.js"></script>
-        <script src="assets/js/main.js"></script>
+        <!-- Footer -->
+        <footer class="py-4 text-center">
+            <div class="container">
+                <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
+                <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
+                <p>&copy; 2023 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
+                <div>
+                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
 
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
