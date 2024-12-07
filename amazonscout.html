@@ -8,22 +8,38 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
+            /* Futuristic Background */
             body {
-                background-color: #121212;
+                background: linear-gradient(135deg, #000000, #090913) fixed, 
+                            repeating-linear-gradient(90deg, rgba(39, 67, 67, 0) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%), 
+                            repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%);
+                background-size: 120px 120px, 3px 3px, 3px 3px;
                 color: #ffffff;
+            }
+            /* Glow Effects */
+            body::after {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.137), transparent 70%), 
+                            radial-gradient(circle at 50% 50%, rgba(202, 9, 202, 0.075), transparent 80%);
+                z-index: -1;
+            }
+            .intro {
+                background-color: rgba(1, 1, 16, 0.883);
+                padding: 50px;
+                text-align: center;
+                border-bottom: 1px solid #444;
             }
             .card-img-top {
                 max-height: 300px;
                 object-fit: cover;
             }
-            .intro {
-                background-color: #1c1c1c;
-                padding: 50px;
-                text-align: center;
-                border-bottom: 1px solid #444;
-            }
             footer {
-                background-color: #1c1c1c;
+                background-color: rgba(16, 16, 20, 0.883);
                 color: #fff;
             }
             .btn-primary {
@@ -35,7 +51,14 @@
                 border-color: #004085;
             }
             hr {
-                border-color: #444;
+                border-color: #969696;
+                border-width: 2px;            }
+
+            /* Custom Header Colors */
+            header  {
+                color: #ffffff; /* Cyan color for the main header */
+                text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
+                border-bottom: 1px solid #444; /* Dark border on the bottom */
             }
         </style>
     </head>
@@ -87,9 +110,7 @@
                         <li>Designed components such as the wheels, chassis, and package storage compartment.</li>
                         <li>Incorporated advanced modeling techniques to reflect functionality and precision.</li>
                     </ul>
-                    <div class="text-center">
-                        <img src="images/Scout Image Front.png" class="img-fluid rounded border mb-3" alt="Amazon Scout model" style="max-width: 80%; height: auto;">
-                    </div></div>
+                    <img src="images/Scout Image Front.png" class="img-fluid rounded border mb-3" alt="Amazon Scout model" style="max-width: 80%; height: auto;">
                     
                 </div>
                 <!-- Features Section -->
@@ -130,14 +151,15 @@
                     <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
                 </div>
             </section>
+            </div>
         </div>
-
+        
         <!-- Footer -->
-        <footer class="py-4 text-center">
+        <footer class="py-4 text-center w-100">
             <div class="container">
                 <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
                 <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2023 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
+                <p>&copy; 2023 Lorenzo DeMarni Portfolio. All rights reserved.</p>
                 <div>
                     <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>

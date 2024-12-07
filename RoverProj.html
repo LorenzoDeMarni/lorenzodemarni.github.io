@@ -8,22 +8,38 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
+            /* Futuristic Background */
             body {
-                background-color: #121212;
+                background: linear-gradient(135deg, #000000, #090913) fixed, 
+                            repeating-linear-gradient(90deg, rgba(39, 67, 67, 0) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%), 
+                            repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%);
+                background-size: 120px 120px, 3px 3px, 3px 3px;
                 color: #ffffff;
+            }
+            /* Glow Effects */
+            body::after {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.137), transparent 70%), 
+                            radial-gradient(circle at 50% 50%, rgba(202, 9, 202, 0.075), transparent 80%);
+                z-index: -1;
+            }
+            .intro {
+                background-color: rgba(1, 1, 16, 0.883);
+                padding: 50px;
+                text-align: center;
+                border-bottom: 1px solid #444;
             }
             .card-img-top {
                 max-height: 300px;
                 object-fit: cover;
             }
-            .intro {
-                background-color: #1c1c1c;
-                padding: 50px;
-                text-align: center;
-                border-bottom: 1px solid #444;
-            }
             footer {
-                background-color: #1c1c1c;
+                background-color: rgba(16, 16, 20, 0.883);
                 color: #fff;
             }
             .btn-primary {
@@ -35,8 +51,17 @@
                 border-color: #004085;
             }
             hr {
-                border-color: #444;
+                border-color: #969696;
+                border-width: 2px;            }
+
+            /* Custom Header Colors */
+            header  {
+                color: #ffffff; /* Cyan color for the main header */
+                text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
+                border-bottom: 1px solid #444; /* Dark border on the bottom */
             }
+
+            
         </style>
     </head>
     <body>
@@ -78,8 +103,6 @@
             <div class="row">
                 <!-- Overview -->
                 <div class="col-md-12 mb-4">
-                    
-                    
                     <h2>Project Overview</h2>
                     <p><strong>Date:</strong> April 1st, 2024</p>
                     <ul>
@@ -101,15 +124,15 @@
                         <source src="images/RoverAnimation.mp4" type="video/mp4">
                     </video>
                 </div>
+
                 <!-- Video of Operation -->
                 <div class="col-md-12 mb-4">
                     <h3>Video of Operation</h3>
                     <video controls class="border" style="max-width: 400px; width: 100%;">
-
                         <source src="images/RoverOperation.mp4" type="video/mp4">
-
                     </video>
                 </div>
+
                 <!-- Features -->
                 <div class="col-md-12 mb-4">
                     <h3>Features of Final Design</h3>
@@ -125,31 +148,7 @@
                         <li>Positioned on the center axle to provide additional propulsion, aiding in climbing slopes and overcoming obstacles.</li>
                     </ul>
                     <img src="images/legs.jpg" class="img-fluid rounded border mb-3" alt="Motor-Propelled Legs" style="max-width: 50%; height: auto;">
-
-                    <h4>4-Wheel Drive System</h4>
-                    <ul>
-                        <li>Elastic bands interconnect the front and rear wheels, creating a synchronized movement and replicating a 4-wheel drive system for enhanced traction.</li>
-                    </ul>
-
-                    <h4>Improved Steering</h4>
-                    <ul>
-                        <li>Front axle is connected to both front wheels, minimizing the tendency to veer off course and enhancing control and precision.</li>
-                    </ul>
-                    <img src="images/roverside.jpg" class="img-fluid rounded border mb-3" alt="Improved Steering" style="max-width: 50%; height: auto;">
                 </div>
-
-                <!-- Internal Components -->
-                <div class="col-md-12 mb-4">
-                    <h3>Internal Components</h3>
-                    <ul>
-                        <li>The main power of the rover comes from a DC battery in the rear, which powers 3 small motors.</li>
-                        <li>Two of the motors rotate the rear drive wheels, and the third motor rotates the center axle, which spins the legs.</li>
-                        <li>A switch on the top of the rover's body sends a signal through the circuit board, beginning its operation.</li>
-                    </ul>
-                    <img src="images/roverinternal.jpg" class="img-fluid rounded border mb-3" alt="Internal Components">
-                </div>
-
-                
             </div>
 
             <hr class="my-5">
