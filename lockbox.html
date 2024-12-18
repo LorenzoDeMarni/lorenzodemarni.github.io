@@ -62,6 +62,7 @@
             }
             .collaborators {
                 color: #4da8da;
+                text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
             }
             .arduino-code {
                 color: #ff43a7; /* Slightly darker pink for text */
@@ -137,10 +138,9 @@
                         <li><strong>Integrated Website:</strong> Provides a user-friendly interface for controlling and monitoring the lockbox.</li>
 
                         </li>
-                        <div class="my-4">
-                            <img src="images/lockboximg.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
-                        </div>
                       </ul>
+                      <img src="images/lockboximg.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+
 
                 </div>
                 <!-- 3D CAD Animation -->
@@ -171,20 +171,25 @@
                     <h4>Website Pages</h4>
                     <ul>
                         <li><strong>Login and Registration Pages:</strong> Allow users to securely sign up or log in with basic form validation to prevent errors.</li>
+                    </ul>
                         <div class="my-4">
                             <img src="images/boxloginpage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
                         </div>
+                    <ul>
                         <li><strong>Homepage:</strong> A central dashboard where users can access key functions like live feeds, remote unlocking, and additional information about the product.</li>
+                    </ul>
                         <div class="my-4">
                             <img src="images/boxindexpage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
                         </div>
+                    <ul>
                         <li><strong>Alerts Page:</strong> Displays a list of all alerts in chronological order, ensuring users stay updated on activity near the lockbox.</li>
-
+                    </ul>
                         <div class="my-4">
                             <img src="images/boxalertspage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
                         </div>
+                    <ul>
                         <li><strong>Livestream Page:</strong> Embeds the live video feed directly from the lockbox’s webcam for real-time monitoring.</li>
-
+                    </ul>
                         <div class="my-4">
                             <video controls class="w-100 border" style="object-fit: cover; object-position: top; height: auto; max-height: 400px;">
                                 <source src="images/boxlivestreampage.mp4" type="video/mp4">
@@ -199,21 +204,22 @@
                         <li><strong>Members Table:</strong> Stores user credentials like email, password (hashed), and name.</li>
                         <li><strong>Alerts Table:</strong> Logs activity alerts with timestamps for motion and access attempts.</li>
                         <li><strong>Messages Table:</strong> Contains notification messages related to different alert types.</li>
-                        <div class="my-4">
-                            <img src="images/boxtables.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
-                        </div>
+                        
                     </ul>
+                    <img src="images/boxtables.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+
                     
                     <h4>Communication with Hardware</h4>
                     <p>The website interacts with the lockbox hardware via the <strong>Blynk IoT platform</strong>. Virtual pins enable communication between the Arduino microcontroller and the website:</p>
                     <ul>
                         <li><strong>Virtual Pin V0:</strong> Triggers the solenoid lock to unlock when facial recognition is successful.</li>
                         <li><strong>Virtual Pin V1:</strong> Updates the website with alerts when motion is detected by the ultrasonic sensor.</li>
+
                     </ul>
+                    <img src="images/blynk.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+
                 
-                    <div class="my-4">
-                        <img src="images/blynk.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
-                    </div>
+                    
                 
                     
                 </div>
@@ -231,12 +237,14 @@
                         <li><strong>5V and 12V Power Sources:</strong> Provide power to the Arduino, sensors, and solenoid lock.</li>
                         <li><strong>Jumper Wires:</strong> Connect components, enabling communication and power distribution.</li>
                         <br><br>
-                        <img src="images/LockBox_Hardware.png" alt="LockBox Hardware" class="img-fluid rounded border mb-3">
-                        <p><em>Hardware Schematic</em></p>
                         
+                    </ul>
+                    <img src="images/LockBox_Hardware.png" alt="LockBox Hardware" class="img-fluid rounded border mb-3">
+                        <p><em>Hardware Schematic</em></p>
+                </div>
                         <!-- Arduino Code -->
                 
-                        <div class="col-md-12 mb-4">
+                <div class="col-md-12 mb-4">       
                     <h4>Arduino C++ Code</h4>
                     <p>This Arduino sketch connects to WiFi, communicates with the Blynk server via virtual pins, continuously monitors RFID scans and virtual pin updates, and manages the solenoid lock operation.</p>                    
                     <details>
@@ -536,13 +544,10 @@ bool compareUID(byte *uid1, byte uid1Size, byte *uid2, byte uid2Size) {
     return true;
 }
                                 
-                                    </code></pre>
-                                </details>
+                                    
                         </code></pre>
                     </details>
-                </div>
-                    </ul>
-            
+
                 </div>
                 
                 
