@@ -60,6 +60,17 @@
                 text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
                 border-bottom: 1px solid #444; /* Dark border on the bottom */
             }
+            .collaborators {
+                color: #4da8da;
+            }
+            .arduino-code {
+                color: #ff43a7; /* Slightly darker pink for text */
+                font-family: "Courier New", Courier, monospace; /* Monospace font for code */
+                padding: 10px; /* Add padding for better readability */
+                border-radius: 5px; /* Rounded corners */
+                display: block; /* Ensure it spans the full width */
+                overflow-x: auto; /* Add horizontal scrolling if the code is too long */
+            }
         </style>
     </head>
     <body>
@@ -94,7 +105,10 @@
             <!-- Header Section -->
             <header class="text-center mb-5">
                 <h1 class="animate__animated animate__fadeInDown">Automated Fluid Dispenser</h1>
-                <p class="lead animate__animated animate__fadeInUp">Designed to emulate the functionality of a Narcan dispensing machine for medical and precise liquid applications.</p>
+                <p class="lead animate__animated animate__fadeInUp">A precise and reliable system designed for liquid and powder dispensing in scientific and medical applications.</p>
+                <p class="animate__animated animate__fadeInUp">
+                    Team Members: <span class="collaborators">Olivia Hietanen, Annika de Salaberry, Lauren Turner, Ben Charbonneau</span>
+                </p>
             </header>
 
             <!-- Content Section -->
@@ -104,18 +118,19 @@
                     <h2>Project Overview</h2>
                     <p><strong>Date:</strong> October 29th, 2023</p>
                     <ul>
-                        <li>Press of a button initiates the dispensing process.</li>
-                        <li>Fills five test tubes with precise measurements of water.</li>
-                        <li>Dispenses Kool-Aid powder in varying amounts for creating different concentrations.</li>
-                        <li>Inspired by the functionality of medical dispensing systems like Narcan machines.</li>
-                        <li>Powered by a motor-driven gearbox and liquid pump, controlled via Arduino in C++.</li>
+                        <li>Designed to emulate the functionality of Narcan dispensing systems for medical-grade fluid distribution.</li>
+                        <li>Press of a button initiates a precise process to fill multiple test tubes with varying fluid and powder concentrations.</li>
+                        <li>Incorporates a motor-driven gearbox, peristaltic pump, and servo-controlled powder dispenser for accurate operation.</li>
+                        <li>Uses Arduino-based programming in C++ for seamless and repeatable automation.</li>
+                        <li>Features a modular design for easy adjustments and scalability.</li>
                     </ul>
                     <img src="images/DispensePic1.jpg" class="img-fluid rounded border mb-3" alt="Automated Fluid Dispenser">
                 </div>
 
                 <!-- Video of Operation -->
                 <div class="col-md-12 mb-4">
-                    <h3>Video of Operation (2x Speed)</h3>
+                    <h2>Video of Operation (2x Speed)</h2>
+                    <p>Watch the system in action, demonstrating its efficient and accurate dispensing capabilities for fluid and powder substances.</p>
                     <video controls class="w-100 border">
                         <source src="images/Dispenser In Motion.mov" type="video/mp4">
                     </video>
@@ -123,7 +138,8 @@
 
                 <!-- 3D Assembly -->
                 <div class="col-md-12 mb-4">
-                    <h3>3D SOLIDWORKS Assembly</h3>
+                    <h2>3D SolidWorks Assembly</h2>
+                    <p>Explore the detailed 3D assembly in SolidWorks, highlighting the precise arrangement of components and mechanisms.</p>
                     <video controls class="w-100 border">
                         <source src="images/Dispenser_Motion Study.mp4" type="video/mp4">
                     </video>
@@ -131,115 +147,116 @@
 
                 <!-- Features Section -->
                 <div class="col-md-12 mb-4">
-                    <h3>Features of the Design</h3>
-                    <h4>Rotating Test Tube Rack and Ball Bearing</h4>
+                    <h2>Features of the Design</h2>
+
+                    <!-- Rotating Test Tube Rack -->
+                    <h4>Rotating Test Tube Rack</h4>
                     <ul>
-                        <li>Test tube holder made of acrylic sits on a ball bearing for smooth rotation.</li>
-                        <li>Outer ring connects to the gearbox; inner ring supports the test tube tray.</li>
+                        <li>Acrylic test tube holder mounted on a ball bearing for smooth and precise rotation.</li>
+                        <li>Driven by a gearbox for controlled alignment of test tubes under the dispensing nozzles.</li>
                     </ul>
                     <img src="images/Turntable.jpg" class="img-fluid rounded border mb-3" alt="Rotating Test Tube Rack" style="max-width: 60%;">
 
-
-
+                    <!-- Motor and Gearbox -->
                     <h4>Motor and Gearbox</h4>
                     <ul>
-                        <li>Gear ratio of 1200:1 for smooth and controlled rotation.</li>
-                        <li>Turntable completes one revolution in 5 seconds, preventing splashing.</li>
+                        <li>Features a 1200:1 gear ratio to ensure stable and gradual motion during operation.</li>
+                        <li>Prevents splashing and ensures consistent filling by completing one rotation in five seconds.</li>
                     </ul>
                     <img src="images/Gearbox.jpg" class="img-fluid rounded border mb-3" alt="Gearbox" style="max-width: 60%;">
 
+                    <!-- Liquid and Powder Dispensers -->
                     <h4>Liquid and Powder Dispensers</h4>
                     <ul>
-                        <li>Liquid dispensed using a 6V peristaltic pump for accuracy.</li>
-                        <li>Powder dispenser uses a sliding trap door mechanism driven by a servo motor.</li>
+                        <li>Peristaltic pump delivers precise liquid volumes with minimal waste and contamination risk.</li>
+                        <li>Servo-driven powder dispenser uses a sliding trap door mechanism for controlled powder release.</li>
                     </ul>
                     <img src="images/Dispensing.jpg" class="img-fluid rounded border mb-3" alt="Liquid and Powder Dispensers" style="max-width: 60%;">
                 </div>
 
                 <!-- Arduino Code -->
                 <div class="col-md-12 mb-4">
-                    <h3>Arduino C++ Code</h3>
-                    <p>This Arduino sketch precisely controls the dispensing process, ensuring accurate liquid and powder measurements for each test tube.</p>
-                    
+                    <h4>Arduino C++ Code</h4>
+                    <p>The Arduino sketch precisely controls all processes, ensuring the correct sequence and volume for fluid and powder dispensing.</p>
                     <details>
                         <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
-                        <pre><code>
-                #include &lt;Servo.h&gt;
-                #include &lt;AFMotor.h&gt;
-                    
-                // Pin definitions
-                #define IRpin A0
-                #define LIMIT_SWITCH A3
-                
-                // Motor and Servo declarations
-                AF_DCMotor motor(1);
-                AF_DCMotor pump(4);
-                Servo servo;
-                
-                // State variables
-                int IRval;
-                bool isDispensing = false;
-                
-                void setup() {
-                    pinMode(IRpin, INPUT);
-                    pinMode(LIMIT_SWITCH, INPUT_PULLUP);
-                    motor.run(RELEASE);
-                    pump.run(RELEASE);
-                    servo.attach(9);
-                    servo.write(0); // Ensure the servo starts in its initial position
-                    Serial.begin(9600);
-                }
-                
-                void loop() {
-                    IRval = digitalRead(IRpin);
-                    
-                    // Detect test tube and start dispensing process
-                    if (IRval == LOW && !isDispensing) {
-                        Serial.println("Test tube detected. Starting dispensing process...");
-                        isDispensing = true;
-                
-                        // Rotate platform to align test tube
-                        rotatePlatform();
-                
-                        // Dispense liquid
-                        dispenseLiquid();
-                
-                        // Dispense powder
-                        dispensePowder();
-                
-                        isDispensing = false;
-                        Serial.println("Dispensing process completed.");
-                    }
-                }
-                
-                // Rotate the platform to align the test tube
-                void rotatePlatform() {
-                    motor.setSpeed(80); // Set motor speed
-                    motor.run(FORWARD); // Rotate forward
-                    delay(1000);        // Allow time for alignment
-                    motor.run(RELEASE); // Stop motor
-                    Serial.println("Platform rotated to next test tube.");
-                }
-                
-                // Dispense liquid into the test tube
-                void dispenseLiquid() {
-                    pump.setSpeed(200); // Set pump speed
-                    pump.run(FORWARD);  // Activate pump
-                    delay(3000);        // Pump for 3 seconds
-                    pump.run(RELEASE);  // Stop pump
-                    Serial.println("Liquid dispensed.");
-                }
-                
-                // Dispense powder into the test tube
-                void dispensePowder() {
-                    for (int i = 0; i < 2; i++) { // Dispense twice for accurate amount
-                        servo.write(30); // Open powder door
-                        delay(500);      // Wait for powder to drop
-                        servo.write(0);  // Close powder door
-                        delay(500);      // Ensure door is closed before next cycle
-                    }
-                    Serial.println("Powder dispensed.");
-                }
+                        <pre class="arduino-code"><code>
+#include &lt;Servo.h&gt;
+#include &lt;AFMotor.h&gt;
+    
+// Pin definitions
+#define IRpin A0
+#define LIMIT_SWITCH A3
+
+// Motor and Servo declarations
+AF_DCMotor motor(1);
+AF_DCMotor pump(4);
+Servo servo;
+
+// State variables
+int IRval;
+bool isDispensing = false;
+
+void setup() {
+    pinMode(IRpin, INPUT);
+    pinMode(LIMIT_SWITCH, INPUT_PULLUP);
+    motor.run(RELEASE);
+    pump.run(RELEASE);
+    servo.attach(9);
+    servo.write(0); // Ensure the servo starts in its initial position
+    Serial.begin(9600);
+}
+
+void loop() {
+    IRval = digitalRead(IRpin);
+    
+    // Detect test tube and start dispensing process
+    if (IRval == LOW && !isDispensing) {
+        Serial.println("Test tube detected. Starting dispensing process...");
+        isDispensing = true;
+
+        // Rotate platform to align test tube
+        rotatePlatform();
+
+        // Dispense liquid
+        dispenseLiquid();
+
+        // Dispense powder
+        dispensePowder();
+
+        isDispensing = false;
+        Serial.println("Dispensing process completed.");
+    }
+}
+
+// Rotate the platform to align the test tube
+void rotatePlatform() {
+    motor.setSpeed(80); // Set motor speed
+    motor.run(FORWARD); // Rotate forward
+    delay(1000);        // Allow time for alignment
+    motor.run(RELEASE); // Stop motor
+    Serial.println("Platform rotated to next test tube.");
+}
+
+// Dispense liquid into the test tube
+void dispenseLiquid() {
+    pump.setSpeed(200); // Set pump speed
+    pump.run(FORWARD);  // Activate pump
+    delay(3000);        // Pump for 3 seconds
+    pump.run(RELEASE);  // Stop pump
+    Serial.println("Liquid dispensed.");
+}
+
+// Dispense powder into the test tube
+void dispensePowder() {
+    for (int i = 0; i < 2; i++) { // Dispense twice for accurate amount
+        servo.write(30); // Open powder door
+        delay(500);      // Wait for powder to drop
+        servo.write(0);  // Close powder door
+        delay(500);      // Ensure door is closed before next cycle
+    }
+    Serial.println("Powder dispensed.");
+}
                                     </code></pre>
                                 </details>
                         </code></pre>
@@ -251,7 +268,7 @@
 
             <!-- Navigation Links -->
             <section>
-                <h3 class="text-center">Navigation</h3>
+                <h4 class="text-center">Navigation</h4>
                 <div class="d-grid gap-2">
                     <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
                     <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>

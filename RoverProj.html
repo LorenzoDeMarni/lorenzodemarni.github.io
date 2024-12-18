@@ -60,7 +60,9 @@
                 text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
                 border-bottom: 1px solid #444; /* Dark border on the bottom */
             }
-
+            .collaborators {
+                color: #4da8da;
+            }
             
         </style>
     </head>
@@ -96,7 +98,10 @@
             <!-- Header Section -->
             <header class="text-center mb-5">
                 <h1 class="animate__animated animate__fadeInDown">Enhanced Rover Traction System</h1>
-                <p class="lead animate__animated animate__fadeInUp">Improving rover performance on simulated lunar terrain.</p>
+                <p class="lead animate__animated animate__fadeInUp">Improving rover performance on simulated lunar terrain with advanced engineering solutions.</p>
+                <p class="animate__animated animate__fadeInUp">
+                    Team Members: <span class="collaborators">Robin Krasinkiewicz, Kyle Kasouf, Evan Hovorka, and Lauren Cribbie</span>
+                </p>
             </header>
 
             <!-- Content Section -->
@@ -106,11 +111,10 @@
                     <h2>Project Overview</h2>
                     <p><strong>Date:</strong> April 1st, 2024</p>
                     <ul>
-                        <li>Analyze a lunar rover's performance on simulated lunar terrain.</li>
-                        <li>Design and build a prototype to enhance the rover's traction, focusing on slope climbing ability.</li>
-                        <li>Ensure the rover can traverse sandy slopes of up to 25 degrees in under 30 seconds.</li>
-                        <li>Adhere to volume and weight constraints while adding components and modifying tracks/wheels.</li>
-                        <li>Ensure modifications do not remove or alter existing electronics but may incorporate an external mechanism controlled by the existing terminal block.</li>
+                        <li>Analyzed rover performance to identify traction challenges on simulated lunar terrains, such as loose sand and inclined slopes.</li>
+                        <li>Developed and implemented design modifications to enhance the rover's slope-climbing capability while maintaining its operational efficiency.</li>
+                        <li>Incorporated innovative features like motor-propelled legs and enhanced wheel designs to achieve superior traction.</li>
+                        <li>Maintained compliance with volume, weight, and electronic constraints while enhancing performance capabilities.</li>
                     </ul>
                     <div class="text-center">
                         <img src="images/RoverPic1.jpeg" class="img-fluid rounded border mb-3" alt="Enhanced Rover" style="max-width: 100%; height: auto;">
@@ -119,7 +123,8 @@
 
                 <!-- Animation -->
                 <div class="col-md-12 mb-4">
-                    <h3>3D SOLIDWORKS Animation</h3>
+                    <h2>3D SolidWorks Animation</h2>
+                    <p>This animation showcases the dynamic motion and terrain adaptability of the enhanced rover, illustrating its improved traction and slope navigation.</p>
                     <video controls class="w-100 border">
                         <source src="images/RoverAnimation.mp4" type="video/mp4">
                     </video>
@@ -127,7 +132,8 @@
 
                 <!-- Video of Operation -->
                 <div class="col-md-12 mb-4">
-                    <h3>Video of Operation</h3>
+                    <h2>Video of Operation</h2>
+                    <p>Watch the rover in action, demonstrating its ability to climb slopes and traverse challenging terrains with ease.</p>
                     <video controls class="border" style="max-width: 400px; width: 100%;">
                         <source src="images/RoverOperation.mp4" type="video/mp4">
                     </video>
@@ -135,34 +141,81 @@
 
                 <!-- Features -->
                 <div class="col-md-12 mb-4">
-                    <h3>Features of Final Design</h3>
+                    <h2>Features of Final Design</h2>
+
+                    <!-- Enhanced Wheels -->
                     <h4>Enhanced Wheels</h4>
                     <ul>
-                        <li>Larger in diameter and width, providing greater surface contact and stability.</li>
-                        <li>Deeper grousers enhance grip on various terrains, improving traction and maneuverability.</li>
+                        <li>Expanded diameter and width increase surface area contact for better grip on loose and uneven terrains.</li>
+                        <li>Deep grousers strategically designed to penetrate sandy surfaces and prevent slipping.</li>
                     </ul>
-                    <img src="images/wheels.jpg" class="img-fluid rounded border mb-3" alt="Enhanced Wheels" style="max-width: 50%; height: auto;">
+                    <img src="images/wheels.jpg" class="img-fluid rounded border mb-3" alt="Enhanced Wheels" style="max-width: 60%; height: auto;">
 
+                    <!-- Motor-Propelled Legs -->
                     <h4>Motor-Propelled Legs</h4>
                     <ul>
-                        <li>Positioned on the center axle to provide additional propulsion, aiding in climbing slopes and overcoming obstacles.</li>
+                        <li>Assist in overcoming large obstacles by providing additional lift and propulsion.</li>
+                        <li>Designed to activate during critical moments, such as steep slope ascents.</li>
                     </ul>
-                    <img src="images/legs.jpg" class="img-fluid rounded border mb-3" alt="Motor-Propelled Legs" style="max-width: 50%; height: auto;">
+                    <img src="images/legs.jpg" class="img-fluid rounded border mb-3" alt="Motor-Propelled Legs" style="max-width: 60%; height: auto;">
+
+                    <!-- 4-Wheel Drive System -->
+                    <h4>4-Wheel Drive System</h4>
+                    <ul>
+                        <li>Elastic-band connected wheels ensure synchronized rotation, distributing power evenly across all wheels.</li>
+                        <li>Improves stability and reduces wheel slippage during navigation.</li>
+                    </ul>
+
+                    <!-- Longer Body -->
+                    <h4>Longer Body</h4>
+                    <ul>
+                        <li>Extended chassis evenly distributes the rover's weight, minimizing tipping risks on inclines.</li>
+                        <li>Provides additional space for mounting components and improving structural integrity.</li>
+                    </ul>
+
+                    <!-- Improved Steering -->
+                    <h4>Improved Steering</h4>
+                    <ul>
+                        <li>Redesigned front axle links wheels for synchronized turning, enhancing maneuverability on rough terrains.</li>
+                        <li>Precision control ensures effective navigation in tight or complex pathways.</li>
+                    </ul>
+                    <img src="images/roverside.jpg" alt="Improved Steering" style="max-width: 60%; height: auto; border: 1px solid black;" class="img-fluid rounded border mb-3">
+                </div>
+                
+                <!-- Internal Components -->
+                <div class="col-md-12 mb-4">
+                    <h2>Internal Components</h2>
+                    <ul>
+                        <li><strong>Power Source:</strong> A high-capacity DC battery powers the motors, ensuring reliable operation under demanding conditions.</li>
+                        <li><strong>Motors:</strong>
+                            <ul>
+                                <li>Rear motors drive the main wheels, delivering consistent torque and speed for forward and backward motion.</li>
+                                <li>A dedicated motor powers the central axle, controlling the motion of the motor-propelled legs.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Control Mechanism:</strong> A user-activated switch sends signals through a circuit board, initiating operation and enabling seamless functionality.
+                        </li>
+                    </ul>
+                    <img src="images/roverinternal.jpg" alt="Internal Components" style="max-width: 40%; height: auto; border: 1px solid black;" class="img-fluid rounded me-3 mb-3">
+                    <img src="images/Internal.jpeg" alt="Rover's Internal Layout" style="max-width: 40%; height: auto; border: 1px solid black;" class="img-fluid rounded mb-3">
+                </div>
+                <hr class="my-5">
+
+                <!-- Navigation Links -->
+                <section>
+                    <h3 class="text-center">Navigation</h3>
+                    <div class="d-grid gap-2">
+                        <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
+                        <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
+                        <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
+                    </div>
+                </section>
                 </div>
             </div>
+            
+        
+            
 
-            <hr class="my-5">
-
-            <!-- Navigation Links -->
-            <section>
-                <h3 class="text-center">Navigation</h3>
-                <div class="d-grid gap-2">
-                    <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
-                    <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
-                    <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
-                </div>
-            </section>
-        </div>
 
         <!-- Footer -->
         <footer class="py-4 text-center">

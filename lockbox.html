@@ -1,0 +1,597 @@
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <title>Automated Package Lock-Box - Lorenzo DeMarni</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+        <style>
+            /* Futuristic Background */
+            body {
+                background: linear-gradient(135deg, #000000, #090913) fixed, 
+                            repeating-linear-gradient(90deg, rgba(39, 67, 67, 0) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%), 
+                            repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%);
+                background-size: 120px 120px, 3px 3px, 3px 3px;
+                color: #ffffff;
+            }
+            /* Glow Effects */
+            body::after {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.137), transparent 70%), 
+                            radial-gradient(circle at 50% 50%, rgba(202, 9, 202, 0.075), transparent 80%);
+                z-index: -1;
+            }
+            .intro {
+                background-color: rgba(1, 1, 16, 0.883);
+                padding: 50px;
+                text-align: center;
+                border-bottom: 1px solid #444;
+            }
+            .card-img-top {
+                max-height: 300px;
+                object-fit: cover;
+            }
+            footer {
+                background-color: rgba(16, 16, 20, 0.883);
+                color: #fff;
+            }
+            .btn-primary {
+                background-color: #007bff;
+                border-color: #007bff;
+            }
+            .btn-primary:hover {
+                background-color: #0056b3;
+                border-color: #004085;
+            }
+            hr {
+                border-color: #969696;
+                border-width: 2px;            }
+
+            /* Custom Header Colors */
+            header  {
+                color: #ffffff; /* Cyan color for the main header */
+                text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
+                border-bottom: 1px solid #444; /* Dark border on the bottom */
+            }
+            .collaborators {
+                color: #4da8da;
+            }
+            .arduino-code {
+                color: #ff43a7; /* Slightly darker pink for text */
+                font-family: "Courier New", Courier, monospace; /* Monospace font for code */
+                padding: 10px; /* Add padding for better readability */
+                border-radius: 5px; /* Rounded corners */
+                display: block; /* Ensure it spans the full width */
+                overflow-x: auto; /* Add horizontal scrolling if the code is too long */
+            }
+
+        </style>
+    </head>
+    <body>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Lorenzo DeMarni</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="programming.html">Programming</a></li>
+                    </ul>
+                    <div class="d-flex">
+                        <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-outline-light btn-sm">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container py-5">
+            <!-- Header Section -->
+            <header class="text-center mb-5">
+                <h1 class="animate__animated animate__fadeInDown">Smart Parcel Lock-Box</h1>
+                <p class="lead animate__animated animate__fadeInUp">Designed to reduce package theft using facial recognition and advanced technology.</p>
+                <p class="animate__animated animate__fadeInUp">
+                    Team Members: <span class="collaborators">Ethan Toste, Jack Rastin, Ryan Yim, Kian Abbasi, Jacob Tam</span>
+                </p>
+                            
+            </header>
+
+            <!-- Content Section -->
+            <div class="row">
+                <!-- Project Overview -->
+                <div class="col-md-12 mb-4">
+                    <h2>Project Overview</h2>
+                    <p><strong>Date:</strong> December 4th, 2024</p>
+                    <ul>
+                        <li>A secure outdoor storage box designed to reduce package theft.</li>
+                        <li>Combines modern automation and security features for reliable functionality.</li>
+                        <li>Developed to address growing concerns of package theft in residential areas.</li>
+                    </ul>
+                </div>
+                <!-- Features Section -->
+                <div class="col-md-12 mb-4">
+                    <h4>Features of the Smart Lock-Box</h4>
+                    <ul>
+                        <li><strong>Automated Locking Mechanism:</strong> Uses a solenoid lock for secure and automatic locking/unlocking.</li>
+                        <li><strong>Facial Recognition:</strong> Provides secure, hands-free access for authorized users through OpenCV and DeepFace technology.</li>
+                        <li><strong>Live Video Camera:</strong> Monitors activity in front of the box in real time.</li>
+                        <li><strong>Motion Sensor:</strong> Detects human presence and sends instant alerts to the user’s system.</li>
+                        <li><strong>RFID Scanner:</strong> Allows wireless access using an RFID fob or card.</li>
+                        <li><strong>Integrated Website:</strong> Provides a user-friendly interface for controlling and monitoring the lockbox.</li>
+                        <img src="images/lockboximg.png" class="img-fluid rounded border mb-3" alt="Amazon Scout model" style="max-width: 80%; height: auto;">
+
+                        </li>
+                      </ul>
+
+                </div>
+                <!-- 3D CAD Animation -->
+                <!-- <div class="col-md-12 mb-4">
+                    <h4>3D CAD Animation</h4>
+                    <video controls class="w-100 border">
+                        <source src="images/Scout Motion Study.mp4" type="video/mp4">
+                    </video>
+                </div> -->
+
+                <!-- Features Section -->
+                <div class="col-md-12 mb-4">
+                    <h2>Website/Software Functionalities</h2>
+                    <p>The website serves as the central control hub for the Smart Delivery Lockbox, offering a user-friendly interface to monitor, manage, and control the lockbox remotely. It integrates seamlessly with hardware components via the Blynk platform, ensuring smooth communication and real-time updates.</p>
+                    
+                    <h4>Core Features</h4>
+                    <ul>
+                        <li><strong>Real-Time Alerts:</strong> Motion detection alerts are triggered by the ultrasonic sensor and displayed with timestamps for easy tracking.</li>
+                        <li><strong>Live Video Feed:</strong> A live video stream from the lockbox camera can be accessed across multiple devices, providing real-time monitoring.</li>
+                        <li><strong>Secure Login and Authentication:</strong> Users can create accounts with hashed passwords and securely log in to manage their lockbox settings.</li>
+                        <li><strong>Facial Recognition:</strong> Integration of OpenCV and DeepFace enables facial recognition-based unlocking for authorized users.</li>
+                        <li><strong>Remote Unlocking:</strong> Users can unlock the lockbox remotely through a secure button available on the website.</li>
+                        <li><strong>Notification System:</strong> Logs and notifications are updated dynamically for detected motion and access attempts.</li>
+                        <li><strong>Alerts Page:</strong> A dedicated page displaying all alerts, sorted by date and type, for streamlined monitoring.</li>
+                    </ul>
+                    
+                    
+                    <h4>Website Pages</h4>
+                    <ul>
+                        <li><strong>Login and Registration Pages:</strong> Allow users to securely sign up or log in with basic form validation to prevent errors.</li>
+                        <div class="text-center my-4">
+                            <img src="images/boxloginpage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                        </div>
+                        <li><strong>Homepage:</strong> A central dashboard where users can access key functions like live feeds, remote unlocking, and additional information about the product.</li>
+                        <div class="text-center my-4">
+                            <img src="images/boxindexpage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                        </div>
+                        <li><strong>Alerts Page:</strong> Displays a list of all alerts in chronological order, ensuring users stay updated on activity near the lockbox.</li>
+
+                        <div class="text-center my-4">
+                            <img src="images/boxalertspage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                        </div>
+                        <li><strong>Livestream Page:</strong> Embeds the live video feed directly from the lockbox’s webcam for real-time monitoring.</li>
+
+                        <div class="text-center my-4">
+                            <video controls class="w-100 border" style="object-fit: cover; object-position: top; height: auto; max-height: 400px;">
+                                <source src="images/boxlivestreampage.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        
+                    </ul>
+                    <h4>Technical Overview</h4>
+                    <p>The frontend is built using <strong>HTML, CSS, and PHP</strong> with a Bootstrap template for a modern and responsive design. The backend is supported by a local <strong>MySQL relational database</strong> consisting of three key tables:</p>
+                    <ul>
+                        <li><strong>Members Table:</strong> Stores user credentials like email, password (hashed), and name.</li>
+                        <li><strong>Alerts Table:</strong> Logs activity alerts with timestamps for motion and access attempts.</li>
+                        <li><strong>Messages Table:</strong> Contains notification messages related to different alert types.</li>
+                        <div class="text-center my-4">
+                            <img src="images/boxtables.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                        </div>
+                    </ul>
+                    
+                    <h4>Communication with Hardware</h4>
+                    <p>The website interacts with the lockbox hardware via the <strong>Blynk IoT platform</strong>. Virtual pins enable communication between the Arduino microcontroller and the website:</p>
+                    <ul>
+                        <li><strong>Virtual Pin V0:</strong> Triggers the solenoid lock to unlock when facial recognition is successful.</li>
+                        <li><strong>Virtual Pin V1:</strong> Updates the website with alerts when motion is detected by the ultrasonic sensor.</li>
+                    </ul>
+                
+                    <div class="text-center my-4">
+                        <img src="images/blynk.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                    </div>
+                
+                    
+                </div>
+                
+                <div class="col-md-12 mb-4">
+                    <h2>Hardware </h2>
+                    <ul>
+                        <li><strong>Arduino Uno:</strong> Microcontroller used to process inputs from sensors and control outputs like the lock.</li>
+                        <li><strong>RFID Reader:</strong> Allows secure access by reading RFID fobs or cards for user authentication.</li>
+                        <li><strong>Ultrasonic Sensor (HC-SR04):</strong> Detects motion or proximity of individuals near the box.</li>
+                        <li><strong>Wi-Fi Module (ESP8266):</strong> Enables communication between the Arduino and the website for remote control and real-time monitoring.</li>
+                        <li><strong>Relay Module:</strong> Controls the solenoid lock by switching high-power loads safely using Arduino signals.</li>
+                        <li><strong>Solenoid Lock:</strong> Electromechanical lock that automatically locks or unlocks the box.</li>
+                        <li><strong>Breadboard:</strong> Used for prototyping and connecting components without soldering.</li>
+                        <li><strong>5V and 12V Power Sources:</strong> Provide power to the Arduino, sensors, and solenoid lock.</li>
+                        <li><strong>Jumper Wires:</strong> Connect components, enabling communication and power distribution.</li>
+                        <br><br>
+                        <img src="images/LockBox_Hardware.png" alt="LockBox Hardware" class="img-fluid rounded border mb-3">
+                        <p class="text-center"><em>Hardware Schematic</em></p>
+                        
+                        <!-- Arduino Code -->
+                
+                        <div class="col-md-12 mb-4">
+                    <h4>Arduino C++ Code</h4>
+                    <p>This Arduino sketch connects to WiFi, communicates with the Blynk server via virtual pins, continuously monitors RFID scans and virtual pin updates, and manages the solenoid lock operation.</p>                    
+                    <details>
+                        <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
+                        <pre class="arduino-code"><code>
+#include &lt;WiFiNINA.h&gt;   
+#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;                         
+
+
+// Define pins for the relay
+#define RELAY_PIN 8   // Relay connected to digital pin 8
+
+// Define pins for the ultrasonic sensor
+#define TRIG_PIN 5    // Trigger pin of ultrasonic sensor
+#define ECHO_PIN 6    // Echo pin of ultrasonic sensor
+
+// Define pins for RFID
+#define SS_PIN 10     // SDA Pin for RFID
+#define RST_PIN 9     // RST Pin for RFID
+
+// WiFi credentials
+const char* ssid = "_____"; 
+const char* pass = "_____"; 
+
+// Blynk Auth Token
+const char* auth = "_____";
+
+// Blynk Server
+const char* server = "blynk.cloud";
+const int port = 80;
+
+// Virtual Pin to control the LED
+const char* virtualPin = "V0"; 
+const char* virtualPin2 = "V1";
+
+int status = WL_IDLE_STATUS;
+
+// RFID instance
+MFRC522 mfrc522(SS_PIN, RST_PIN);  // Create MFRC522 instance
+
+// Define the UID (Unique Identifier) of your RFID tag or fob
+byte allowedUID1[] = {0xB3, 0x7B, 0x55, 0x4F};  // Example UID, replace with your own
+byte allowedUID2[] = {0x13, 0x18, 0x11, 0xFE};  // Example UID, replace with your own
+
+void setup() {
+    // Start Serial communication
+    Serial.begin(9600);
+
+    // Initialize the relay pin as OUTPUT
+    pinMode(RELAY_PIN, OUTPUT);
+    digitalWrite(RELAY_PIN, HIGH);  // Ensure the relay is ON (locked)
+
+    // Initialize the ultrasonic sensor pins
+    pinMode(TRIG_PIN, OUTPUT);
+    pinMode(ECHO_PIN, INPUT);
+
+    // Initialize SPI and MFRC522
+    SPI.begin();
+    mfrc522.PCD_Init();
+
+    Serial.println("Place your RFID tag near the reader...");
+
+    // Wait for the Serial Monitor to connect
+    while (!Serial) {
+    ; // Wait for serial port to open
+    }
+
+    // Check WiFi module
+    if (WiFi.status() == WL_NO_SHIELD) {
+    Serial.println("WiFi shield not present");
+    while (true);
+    }
+
+    // Connect to WiFi
+    Serial.print("Connecting to WiFi");
+    while (status != WL_CONNECTED) {
+    Serial.print(".");
+    status = WiFi.begin(ssid, pass);
+    delay(5000); // Retry every 5 seconds
+    }
+    Serial.println("\nConnected to WiFi!");
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.localIP());
+}
+
+void loop() {
+    // Check RFID access
+    checkRFID();
+    // Check distance with the ultrasonic sensor
+    long distance = getDistance();
+
+    //If an object is detected within range, send an update to Blynk
+    if (distance > 0 && distance <= 50) { // Adjust the range threshold as needed
+    Serial.println("Object detected within range!");
+    sendToBlynk(1); // Turn on the virtual pin
+    
+    } 
+    WiFiClient client;
+    // Connect to Blynk server
+    if (!client.connect(server, port)) {
+    Serial.println("Connection to Blynk server failed");
+    
+    delay(500);
+    return;
+    }
+
+    // Construct the GET request to read the virtual pin
+    client.print(String("GET /external/api/get?token=") + auth +
+                "&" + virtualPin2 + " HTTP/1.1\r\n" +
+                "Host: " + server + "\r\n" +
+                "Connection: close\r\n\r\n");
+
+    // Wait for the response
+    bool responseParsed = false;
+    while (client.connected() || client.available()) {
+
+    if (client.available()) {
+        String line = client.readStringUntil('\n');
+        //Serial.println("Response Line: " + line);
+
+        // Look for the actual response body (value)
+        if (line.length() == 1 && !responseParsed) { 
+        // The next line after an empty line contains the actual value
+        String valueLine = client.readStringUntil('\n');
+        int value = valueLine.toInt(); // Convert to integer
+        //Serial.println("Parsed Value: " + String(value));
+
+        // Set pin 8 based on the value
+        if (value == 0) {
+            Serial.println("Pin 8 is OFF");
+            unlockSolenoid(); // Turn off pin 8
+            delay(5000);
+            sendToBlynk2(1);
+            lockSolenoid();
+
+        } else {
+            Serial.println("Pin 8 is ON");
+            lockSolenoid();
+        }
+
+        // Print the state of pin 8
+        int pinState = digitalRead(RELAY_PIN); // Read the current state of pin 8
+        // Serial.print("Current State of Pin 8: ");
+        // Serial.println(pinState == HIGH ? "ON" : "OFF");
+
+        responseParsed = true; // Ensure we only parse once
+        }
+    }
+    }
+
+    // Close the connection
+    client.stop();
+    
+    
+    // else {
+    //   sendToBlynk(0); // Turn off the virtual pin
+    
+    // }
+
+    
+    // Wait before the next API call
+    delay(1000); // Poll every 5 seconds
+    // Delay between measurements
+}
+
+void checkRFID() {
+    // Check if an RFID tag is present
+    if (!mfrc522.PICC_IsNewCardPresent()) {
+    return;  // If no new card, do nothing and keep looping
+    }
+
+    // Read the card
+    if (!mfrc522.PICC_ReadCardSerial()) {
+    return;  // If reading fails, do nothing and keep looping
+    }
+
+    // Print the UID to Serial Monitor (for debugging)
+    //Serial.print("Tag UID:");
+    for (byte i = 0; i < mfrc522.uid.size; i++) {
+    Serial.print(" 0x");
+    Serial.print(mfrc522.uid.uidByte[i], HEX);
+    }
+    Serial.println();
+
+    // Compare the read UID with the allowed UID
+    if (compareUID(mfrc522.uid.uidByte, mfrc522.uid.size, allowedUID1, sizeof(allowedUID1)) ||
+        compareUID(mfrc522.uid.uidByte, mfrc522.uid.size, allowedUID2, sizeof(allowedUID2))) {
+    Serial.println("Access Granted using RFID!");
+    
+    unlockSolenoid();  // Unlock the solenoid and then loop to wait for a new read
+    
+    } else {
+    Serial.println("Access Denied using RFID!");
+    }
+
+    // Halt the RFID reading process
+    mfrc522.PICC_HaltA();
+}
+
+// Function to get distance from the ultrasonic sensor
+long getDistance() {
+    long duration, distance;
+
+    // Send a 10us pulse to the TRIG pin
+    digitalWrite(TRIG_PIN, LOW);
+    delayMicroseconds(2);
+    digitalWrite(TRIG_PIN, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIG_PIN, LOW);
+
+    // Measure the response time from the ECHO pin
+    duration = pulseIn(ECHO_PIN, HIGH);
+
+    // Calculate the distance in centimeters
+    distance = (duration / 2) / 29.1; 
+
+    Serial.print("Measured Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
+
+    return distance;
+}
+
+// Function to send data to Blynk
+void sendToBlynk(int value) {
+    WiFiClient client;
+
+    if (!client.connect(server, port)) {
+    Serial.println("Connection to Blynk server failed");
+    return;
+    }
+
+    String path = String("/external/api/update?token=") + auth +
+                "&" + virtualPin + "=" + String(value);
+
+    client.print(String("GET ") + path + " HTTP/1.1\r\n" +
+                "Host: " + server + "\r\n" +
+                "Connection: close\r\n\r\n");
+
+    while (client.connected() || client.available()) {
+    if (client.available()) {
+        String response = client.readStringUntil('\n');
+        Serial.println(response);
+    }
+    }
+
+    client.stop();
+}
+void sendToBlynk2(int value) {
+    WiFiClient client;
+
+    if (!client.connect(server, port)) {
+    Serial.println("Connection to Blynk server failed");
+    return;
+    }
+
+    String path = String("/external/api/update?token=") + auth +
+                "&" + virtualPin2 + "=" + String(value);
+
+    client.print(String("GET ") + path + " HTTP/1.1\r\n" +
+                "Host: " + server + "\r\n" +
+                "Connection: close\r\n\r\n");
+
+    while (client.connected() || client.available()) {
+    if (client.available()) {
+        String response = client.readStringUntil('\n');
+        Serial.println(response);
+    }
+    }
+
+    client.stop();
+}
+
+// Function to unlock the solenoid
+void unlockSolenoid() {
+    digitalWrite(RELAY_PIN, LOW);   // Turn the relay OFF to unlock (retract)
+    Serial.println("Solenoid unlocked!");
+}
+
+// Function to lock the solenoid
+void lockSolenoid() {
+    digitalWrite(RELAY_PIN, HIGH);  // Turn the relay ON to lock (extend)
+    Serial.println("Solenoid locked.");
+}
+
+// Function to compare two UIDs
+bool compareUID(byte *uid1, byte uid1Size, byte *uid2, byte uid2Size) {
+    if (uid1Size != uid2Size) {
+    return false;
+    }
+    for (byte i = 0; i < uid1Size; i++) {
+    if (uid1[i] != uid2[i]) {
+        return false;
+    }
+    }
+    return true;
+}
+                                
+                                    </code></pre>
+                                </details>
+                        </code></pre>
+                    </details>
+                </div>
+                    </ul>
+            
+                </div>
+                
+                
+                <div class="col-md-12 mb-4">
+                    <h2>Demonstration</h2>
+                    <p>
+                        This demonstration video showcases the full functionality of the final prototype. It begins with the login and registration process on the website. Next, it highlights the motion detector, which identifies nearby individuals in front of the box and sends a timestamped alert to the website.  
+                        <br><br>
+                        The user can then access the live feed to view a real-time video stream from the box’s surroundings. The video also demonstrates the ability to manually lock or unlock the box through the website interface.  
+                        <br><br>
+                        Additionally, the facial recognition feature is shown in action, where a Python script runs through the HTML website to detect and verify users from a pre-established database. If a recognized user is detected, the box automatically unlocks.  
+                        <br><br>
+                        Finally, the video showcases the RFID reader, which detects a nearby key fob and unlocks the box accordingly.  
+                    </p>
+                
+                    <video controls class="w-100 border">
+                        <source src="images/BoxNewVideo.mp4" type="video/mp4">
+                    </video>
+                </div>
+                
+                
+
+            
+            <hr class="my-5">
+
+            <!-- Navigation Links -->
+            <section>
+                <h3 class="text-center">Navigation</h3>
+                <div class="d-grid gap-2">
+                    <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
+                    <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
+                    <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
+                </div>
+            </section>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="py-4 text-center w-100">
+            <div class="container">
+                <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
+                <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
+                <p>&copy; 2023 Lorenzo DeMarni Portfolio. All rights reserved.</p>
+                <div>
+                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
