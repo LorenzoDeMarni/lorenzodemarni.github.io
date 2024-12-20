@@ -64,6 +64,30 @@
                 color: #4da8da;
                 text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
             }
+            .code {
+                color: #ff43a7; /* Slightly darker pink for text */
+                font-family: "Courier New", Courier, monospace; /* Monospace font for code */
+                padding: 10px; /* Add padding for better readability */
+                border-radius: 5px; /* Rounded corners */
+                display: block; /* Ensure it spans the full width */
+                overflow-x: auto; /* Add horizontal scrolling if the code is too long */
+            }
+            .embed-responsive {
+                position: relative;
+                width: 100%;
+                padding-bottom: 56.25%; /* 16:9 aspect ratio (height / width) */
+                height: 0;
+                overflow: hidden;
+            }
+
+            .embed-responsive iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
             
         </style>
     </head>
@@ -124,7 +148,7 @@
                 <div class="col-md-12 mb-4">
                     <h2>3D SolidWorks Animation</h2>
                     <p>This animation showcases the dynamic motion and terrain adaptability of the enhanced rover, illustrating its improved traction and slope navigation.</p>
-                    <video controls class="w-100 border">
+                    <video controls autoplay loop muted class="w-100 border">
                         <source src="images/RoverAnimation.mov" type="video/mp4">
                     </video>
                 </div>

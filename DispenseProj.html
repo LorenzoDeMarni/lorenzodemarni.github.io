@@ -64,13 +64,29 @@
                 color: #4da8da;
                 text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
             }
-            .arduino-code {
+            .code {
                 color: #ff43a7; /* Slightly darker pink for text */
                 font-family: "Courier New", Courier, monospace; /* Monospace font for code */
                 padding: 10px; /* Add padding for better readability */
                 border-radius: 5px; /* Rounded corners */
                 display: block; /* Ensure it spans the full width */
                 overflow-x: auto; /* Add horizontal scrolling if the code is too long */
+            }
+            .embed-responsive {
+                position: relative;
+                width: 100%;
+                padding-bottom: 56.25%; /* 16:9 aspect ratio (height / width) */
+                height: 0;
+                overflow: hidden;
+            }
+
+            .embed-responsive iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
             }
         </style>
     </head>
@@ -141,7 +157,7 @@
                 <div class="col-md-12 mb-4">
                     <h2>3D SolidWorks Assembly</h2>
                     <p>Explore the detailed 3D assembly in SolidWorks, highlighting the precise arrangement of components and mechanisms.</p>
-                    <video controls class="w-100 border">
+                    <video controls autoplay loop muted class="w-100 border">
                         <source src="images/Dispenser_Motion Study.mov" type="video/mp4">
                     </video>
                 </div>
@@ -181,7 +197,7 @@
                     <p>The Arduino sketch precisely controls all processes, ensuring the correct sequence and volume for fluid and powder dispensing.</p>
                     <details>
                         <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
-                        <pre class="arduino-code"><code>
+                        <pre class="code"><code>
 #include &lt;Servo.h&gt;
 #include &lt;AFMotor.h&gt;
     

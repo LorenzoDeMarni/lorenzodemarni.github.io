@@ -29,24 +29,18 @@
                 z-index: -1;
             }
             .intro {
-                
                 background-color: rgba(1, 1, 16, 0.883);
-                
                 padding: 50px;
                 text-align: center;
                 border-bottom: 1px solid #444;
-                
             }
-            .profile-image {
-                border-radius: 10px;
-                border: 1px solid #ccc;
-                max-width: 40%;
-                margin: auto;
-                display: block;
-            }
+
             .card-img-top {
-                max-height: 300px;
-                object-fit: cover;
+                aspect-ratio: 1 / 1; /* Force square aspect ratio */
+                object-fit: cover; /* Maintain proper scaling and cropping */
+                width: 100%; /* Make the image fill the card's width */
+                
+                display: block; /* Prevent inline rendering issues */
             }
             footer {
                 background-color: rgba(16, 16, 20, 0.883);
@@ -62,10 +56,23 @@
             }
             hr {
                 border-color: #969696;
-                border-width: 2px;            }
-            h1  {
+                border-width: 2px;
+            }
+            h1 {
                 color: #ffffff; /* Cyan color for the main header */
                 text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
+            }
+            .btn-linkedin {
+                color: #ffffff; /* Initial text color */
+                border: 1px solid #0077b5; /* LinkedIn blue border */
+                background-color: #0077b5; /* LinkedIn blue background */
+                transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+            }
+
+            .btn-linkedin:hover {
+                background-color: #005582; /* Darker LinkedIn blue on hover */
+                border-color: #005582; /* Darker border */
+                color: #ffffff; /* Ensure text stays white on hover */
             }
         </style>
     </head>
@@ -85,10 +92,10 @@
                         <li class="nav-item"><a class="nav-link active" href="programming.html">Programming</a></li>
                     </ul>
                     <div class="d-flex">
-                        <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
+                        <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2" aria-label="Visit GitHub">
                             <i class="fab fa-github"></i> GitHub
                         </a>
-                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-outline-light btn-sm">
+                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-outline-light btn-sm" aria-label="Visit LinkedIn">
                             <i class="fab fa-linkedin"></i> LinkedIn
                         </a>
                     </div>
@@ -98,55 +105,48 @@
         <!-- Intro Section -->
         <div class="intro">
             <h1 class="animate__animated animate__fadeInDown">Programming</h1>
-                <h1 class="lead animate__animated animate__fadeInUp">Explore my programming journey, from algorithm implementation to software development.</h1>
-            </div>
+            <h2 class="lead animate__animated animate__fadeInUp">Explore my programming journey, from game creation to algorithm implementation and software development.</h2>
+            <!-- Prominent GitHub Link -->
+            <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-linkedin btn-sm animate__animated animate__fadeInUp" aria-label="Visit LinkedIn">
+                <i class="fab fa-linkedin "></i> LinkedIn
+            </a>
+        </div>
         <!-- Main Content -->
         <div class="container py-5">
-            <!-- Header Section -->
-            
-
-            <!-- Content Section -->
+            <!-- Projects Section -->
             <div class="row">
-                <!-- Overview -->
-                <div class="col-md-12 mb-4">
-                    <h2>Overview</h2>
-                    <p>Welcome to my programming portfolio. Below are some of the projects that highlight my expertise in coding and software development.</p>
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/pacman.png" class="card-img-top" alt="Floodit Game Cover Image">
+                        <div class="card-body">
+                            <h5 class="card-title">Pacman (C) - 2023</h5>
+                            <p class="card-text">An engaging color-filling puzzle game designed with FLTK, showcasing recursion and game logic.</p>
+                            <a href="pacman.html" class="btn btn-primary" aria-label="View Floodit Project">View Project</a>
+                        </div>
+                    </div>
                 </div>
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/LifeCover.png" class="card-img-top" alt="Conway's Game of Life Cover Image">
 
-                <!-- Projects Showcase -->
-                <h4>To be added.....</h4>
-                <!-- <div class="row">
-                    <div class="col-md-4 mb-4">
-                        <div class="card bg-dark text-white">
-                            <img src="images/project1.jpg" class="card-img-top" alt="Project 1">
-                            <div class="card-body">
-                                <h5 class="card-title">Algorithm Optimizer</h5>
-                                <p class="card-text">Developed a system to optimize sorting algorithms for efficiency and scalability.</p>
-                                <a href="algorithmoptimizer.html" class="btn btn-primary">View Project</a>
-                            </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Conway's Game of Life (C++) - 2023</h5>
+                            <p class="card-text">A simulation implemented with FLTK to explore the evolution of life on a grid.</p>
+                            <a href="gameoflife.html" class="btn btn-primary" aria-label="View Conway's Game of Life Project">View Project</a>
                         </div>
                     </div>
-                    <div class="col-md-4 mb-4">
-                        <div class="card bg-dark text-white">
-                            <img src="images/project2.jpg" class="card-img-top" alt="Project 2">
-                            <div class="card-body">
-                                <h5 class="card-title">Web App Dashboard</h5>
-                                <p class="card-text">Designed an interactive dashboard for visualizing complex data in real-time.</p>
-                                <a href="webappdashboard.html" class="btn btn-primary">View Project</a>
-                            </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-4 bg-dark text-white">
+                        <img src="images/FlooditCover.png" class="card-img-top" alt="Floodit Game Cover Image">
+                        <div class="card-body">
+                            <h5 class="card-title">Floodit (C++) - 2022</h5>
+                            <p class="card-text">An engaging color-filling puzzle game designed with FLTK, showcasing recursion and game logic.</p>
+                            <a href="floodit.html" class="btn btn-primary" aria-label="View Floodit Project">View Project</a>
                         </div>
                     </div>
-                    <div class="col-md-4 mb-4">
-                        <div class="card bg-dark text-white">
-                            <img src="images/project3.jpg" class="card-img-top" alt="Project 3">
-                            <div class="card-body">
-                                <h5 class="card-title">IoT System Controller</h5>
-                                <p class="card-text">Created an IoT-based system to manage smart home devices efficiently.</p>
-                                <a href="iotsystemcontroller.html" class="btn btn-primary">View Project</a>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
+                </div>
+                
             </div>
 
             <hr class="my-5">
@@ -167,10 +167,10 @@
             <div class="container">
                 <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
                 <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2023 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
+                <p>&copy; 2024 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
                 <div>
-                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3" aria-label="Visit GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light" aria-label="Visit LinkedIn"><i class="fab fa-linkedin"></i></a>
                 </div>
             </div>
         </footer>

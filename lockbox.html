@@ -64,7 +64,7 @@
                 color: #4da8da;
                 text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
             }
-            .arduino-code {
+            .code {
                 color: #ff43a7; /* Slightly darker pink for text */
                 font-family: "Courier New", Courier, monospace; /* Monospace font for code */
                 padding: 10px; /* Add padding for better readability */
@@ -207,7 +207,7 @@
                         <li><strong>Livestream Page:</strong> Embeds the live video feed directly from the lockbox’s webcam for real-time monitoring.</li>
                     </ul>
                         <div class="my-4">
-                            <video controls class="w-100 border">
+                            <video controls autoplay loop muted class="w-100 border">
                                 <source src="images/boxlivestreampage.mov" type="video/mp4">
                                 Your browser does not support the video tag.
                             </video>
@@ -265,7 +265,7 @@
                     <p>This Arduino sketch connects to WiFi, communicates with the Blynk server via virtual pins, continuously monitors RFID scans and virtual pin updates, and manages the solenoid lock operation.</p>                    
                     <details>
                         <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
-                        <pre class="arduino-code"><code>
+                        <pre class="code"><code>
 #include &lt;WiFiNINA.h&gt;   
 #include &lt;SPI.h&gt;
 #include &lt;MFRC522.h&gt;                         
