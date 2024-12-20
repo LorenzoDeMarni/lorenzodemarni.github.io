@@ -35,12 +35,23 @@
                 border-bottom: 1px solid #444;
             }
 
+            .card {
+                margin-bottom: 20px;
+                max-width: 70%; /* Reduce card width slightly */
+                margin: auto; /* Center cards horizontally */
+            }
+
             .card-img-top {
                 aspect-ratio: 1 / 1; /* Force square aspect ratio */
                 object-fit: cover; /* Maintain proper scaling and cropping */
-                width: 100%; /* Make the image fill the card's width */
-                
-                display: block; /* Prevent inline rendering issues */
+                width: 100%; /* Reduce image size slightly */
+                margin: auto;
+                display: block;
+            }
+
+            .card-body {
+                font-size: 0.9rem; /* Slightly smaller font for descriptions */
+                padding: 15px; /* Reduce padding */
             }
             footer {
                 background-color: rgba(16, 16, 20, 0.883);
