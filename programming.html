@@ -35,6 +35,20 @@
                 border-bottom: 1px solid #444;
             }
 
+            .intro .btn-github {
+                color: #ffffff;
+                border: 1px solid #333;
+                background-color: #333;
+                transition: background-color 0.3s, color 0.3s;
+                margin-top: 15px; /* Spacing below the subtitle */
+            }
+
+            .intro .btn-github:hover {
+                background-color: #444;
+                color: #ffffff;
+            }
+
+
             .card {
                 margin-bottom: 20px;
                 max-width: 70%; /* Reduce card width slightly */
@@ -53,37 +67,30 @@
                 font-size: 0.9rem; /* Slightly smaller font for descriptions */
                 padding: 15px; /* Reduce padding */
             }
+
             footer {
                 background-color: rgba(16, 16, 20, 0.883);
                 color: #fff;
             }
+
             .btn-primary {
                 background-color: #007bff;
                 border-color: #007bff;
             }
+
             .btn-primary:hover {
                 background-color: #0056b3;
                 border-color: #004085;
             }
+
             hr {
                 border-color: #969696;
                 border-width: 2px;
             }
+
             h1 {
                 color: #ffffff; /* Cyan color for the main header */
                 text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
-            }
-            .btn-linkedin {
-                color: #ffffff; /* Initial text color */
-                border: 1px solid #0077b5; /* LinkedIn blue border */
-                background-color: #0077b5; /* LinkedIn blue background */
-                transition: background-color 0.3s, color 0.3s; /* Smooth transition */
-            }
-
-            .btn-linkedin:hover {
-                background-color: #005582; /* Darker LinkedIn blue on hover */
-                border-color: #005582; /* Darker border */
-                color: #ffffff; /* Ensure text stays white on hover */
             }
         </style>
     </head>
@@ -117,11 +124,14 @@
         <div class="intro">
             <h1 class="animate__animated animate__fadeInDown">Programming</h1>
             <h2 class="lead animate__animated animate__fadeInUp">Explore my programming journey, from game creation to algorithm implementation and software development.</h2>
-            <!-- Prominent GitHub Link -->
-            <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-linkedin btn-sm animate__animated animate__fadeInUp" aria-label="Visit LinkedIn">
-                <i class="fab fa-linkedin "></i> LinkedIn
+            <!-- GitHub Button -->
+            <a href="https://github.com/LorenzoDeMarni/Programming-Projects" 
+               class="btn btn-github btn-sm animate__animated animate__fadeInUp" 
+               aria-label="Visit GitHub Project" target="_blank">
+                <i class="fab fa-github"></i> View on GitHub
             </a>
         </div>
+
         <!-- Main Content -->
         <div class="container py-5">
             <!-- Projects Section -->
@@ -178,7 +188,7 @@
             <div class="container">
                 <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
                 <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2024 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
+                <p>&copy; 2024 Lorenzo DeMarni Portfolio. All rights reserved.</p>
                 <div>
                     <a href="https://github.com/LorenzoDeMarni" class="text-light me-3" aria-label="Visit GitHub"><i class="fab fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light" aria-label="Visit LinkedIn"><i class="fab fa-linkedin"></i></a>
