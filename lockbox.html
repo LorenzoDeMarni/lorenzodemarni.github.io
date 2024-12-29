@@ -161,7 +161,7 @@
 
                 <!-- Features Section -->
                 <div class="col-md-12 mb-4">
-                    <h2>Website/Software Functionalities</h2>
+                    <h2>Website Overview</h2>
                     <p>The website serves as the central control hub for the Smart Delivery Lockbox, offering a user-friendly interface to monitor, manage, and control the lockbox remotely. It integrates seamlessly with hardware components via the Blynk platform, ensuring smooth communication and real-time updates.</p>
                     
                     <h4>Core Features</h4>
@@ -174,6 +174,8 @@
                         <li><strong>Notification System:</strong> Logs and notifications are updated dynamically for detected motion and access attempts.</li>
                         <li><strong>Alerts Page:</strong> A dedicated page displaying all alerts, sorted by date and type, for streamlined monitoring.</li>
                     </ul>
+
+                    
                     
                     
                     <h4>Website Pages</h4>
@@ -233,7 +235,38 @@
                 </div>
                 
                 <div class="col-md-12 mb-4">
-                    <h2>Hardware </h2>
+                    <h2>Hardware/Software Overview</h2>
+                    <p>
+                        The Smart Parcel Lock-Box integrates sophisticated hardware components and advanced software technologies to deliver a secure, reliable, and user-friendly solution for package theft prevention
+                    </p>
+                
+                    <h4>Software Overview</h4>
+                    <p>
+                        To authenticate a user and unlock the lockbox via facial recognition on the website, Python code was implemented using advanced image processing libraries and pre-trained AI models. The process involves capturing an image of the user's face, converting it into an embedding for model interpretation, and matching it against a stored user profile in the database. 
+                    </p>
+                    <p>
+                        OpenCV was selected as the primary computer vision tool for its robust features, including anti-spoofing measures, on-premises server compatibility, and tools to address racial bias in image processing. To compare the processed images with pre-existing facial data, the DeepFace framework was integrated. DeepFace dynamically selects from 10 state-of-the-art deep learning models, ensuring high accuracy across diverse demographics. 
+                    </p>
+                    <p>
+                        The Python script, triggered by PHP during the authentication process, integrates OpenCV and DeepFace. It captures the user’s face, processes it into an embedding, and compares it with stored reference profiles. If a match is found, the script outputs the corresponding user’s name to the website, prompting the system to unlock the lockbox securely and seamlessly.
+                    </p>
+                    <p>
+                        This streamlined integration of Python, OpenCV, and DeepFace highlights the power of AI-driven solutions, ensuring real-time, accurate, and secure facial recognition.
+                    </p>
+                    <h4>Technologies Used</h4>
+                    <ul>
+                        <li>Python</li>
+                        <li>OpenCV</li>
+                        <li>DeepFace</li>
+                        <li>TensorFlow</li>
+                        <li>PyTorch</li>
+                        <li>Keras</li>
+                        <li>OpenNN</li>
+                    </ul>
+                    <img src="images/lockboxflowfacerecognition.png" alt="LockBox Face Recognition" class="img-fluid rounded border mb-3">
+                    <p><em>Face Recognition Schematic</em></p>
+                
+                    <h4>Hardware Overview</h4>
                     <ul>
                         <li><strong>Arduino Uno:</strong> Microcontroller used to process inputs from sensors and control outputs like the lock.</li>
                         <li><strong>RFID Reader:</strong> Allows secure access by reading RFID fobs or cards for user authentication.</li>
@@ -244,12 +277,11 @@
                         <li><strong>Breadboard:</strong> Used for prototyping and connecting components without soldering.</li>
                         <li><strong>5V and 12V Power Sources:</strong> Provide power to the Arduino, sensors, and solenoid lock.</li>
                         <li><strong>Jumper Wires:</strong> Connect components, enabling communication and power distribution.</li>
-                        <br><br>
-                        
                     </ul>
                     <img src="images/LockBox_Hardware.png" alt="LockBox Hardware" class="img-fluid rounded border mb-3">
-                        <p><em>Hardware Schematic</em></p>
+                    <p><em>Hardware Schematic</em></p>
                 </div>
+                
                         <!-- Arduino Code -->
                 
                 <div class="col-md-12 mb-4">       
@@ -555,10 +587,13 @@ bool compareUID(byte *uid1, byte uid1Size, byte *uid2, byte uid2Size) {
                                     
                         </code></pre>
                     </details>
-
+                    
                 </div>
-                
-                
+                <div class="col-md-12 mb-4">
+
+                <img src="images/lockboxflowgeneral.png" alt="LockBox Arduino" class="img-fluid rounded border mb-3">
+                    <p><em>Arduino Program Schematic</em></p>
+                </div>
                 <div class="col-md-12 mb-4">
                     <h2>Demonstration</h2>
                     <p>
