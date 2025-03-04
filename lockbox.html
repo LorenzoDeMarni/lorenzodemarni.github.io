@@ -8,14 +8,30 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
-            /* Futuristic Background */
-            body {
-                background: linear-gradient(135deg, #000000, #090913) fixed, 
-                            repeating-linear-gradient(90deg, rgba(39, 67, 67, 0) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%), 
-                            repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%);
-                background-size: 120px 120px, 3px 3px, 3px 3px;
-                color: #ffffff;
+            /* Color variables */
+            :root {
+                --dark-grey-1: #0a0c10;  /* Darker background, similar to GitHub dark theme */
+                --dark-grey-2: #0d1117;  /* Slightly lighter for cards */
+                --dark-grey-3: #161b22;  /* For hover states and borders */
+                --text-grey: #c9d1d9;    /* Better contrast text color */
+                --neon-green: #00ffd5;   /* Changed from #39ff14 to a cyan color */
+                --neon-green-glow: rgba(0, 255, 213, 0.15);  /* Updated glow color to match */
             }
+
+            /* Add Fira Code font import first */
+            @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap');
+
+            /* Update base font */
+            body {
+                background: var(--dark-grey-1);
+                color: var(--text-grey);
+                font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 1.6;
+                letter-spacing: -0.02em;
+            }
+
             /* Glow Effects */
             body::after {
                 content: "";
@@ -24,23 +40,26 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.137), transparent 70%), 
-                            radial-gradient(circle at 50% 50%, rgba(202, 9, 202, 0.075), transparent 80%);
+                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.07), transparent 70%), 
+                            radial-gradient(circle at 50% 50%, rgba(0, 255, 213, 0.03), transparent 80%);
                 z-index: -1;
             }
 
-
             footer {
-                background-color: rgba(16, 16, 20, 0.883);
+                background: var(--dark-grey-2);
                 color: #fff;
+                border-top: 1px solid var(--dark-grey-3);
             }
             .btn-primary {
-                background-color: #007bff;
-                border-color: #007bff;
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                color: var(--text-grey);
             }
             .btn-primary:hover {
-                background-color: #0056b3;
-                border-color: #004085;
+                background: var(--dark-grey-3);
+                border-color: var(--neon-green);
+                color: var(--neon-green);
+                box-shadow: 0 0 10px var(--neon-green-glow);
             }
             hr {
                 border-color: #969696;
@@ -48,16 +67,18 @@
 
             /* Custom Header Colors */
             header  {
-                color: #ffffff; /* Cyan color for the main header */
-                text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
-                border-bottom: 1px solid #444; /* Dark border on the bottom */
+                color: var(--text-grey);
+                text-shadow: 0 0 10px var(--neon-green-glow);
+                border-bottom: 1px solid var(--dark-grey-3);
             }
             .collaborators {
-                color: #4da8da;
-                text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
+                color: var(--neon-green);
+                text-shadow: 0 0 10px var(--neon-green-glow);
             }
             .code {
-                color: #ff43a7; /* Slightly darker pink for text */
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                color: var(--neon-green);
                 font-family: "Courier New", Courier, monospace; /* Monospace font for code */
                 padding: 10px; /* Add padding for better readability */
                 border-radius: 5px; /* Rounded corners */
@@ -81,6 +102,263 @@
                 border: 0;
             }
 
+            /* Update headings */
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-weight: 500;
+                letter-spacing: -0.03em;
+            }
+
+            /* Update monospace elements */
+            .code, pre, code, .card-title, .navbar-brand {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-weight: 400;
+            }
+
+            /* Update paragraph and list styling */
+            p, li {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Card body text */
+            .card-body {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Update navigation */
+            .nav-link {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-size: 13px;
+                font-weight: 400;
+                letter-spacing: -0.01em;
+            }
+
+            /* Update buttons */
+            .btn {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-size: 13px;
+                font-weight: 400;
+                letter-spacing: -0.01em;
+            }
+
+            /* Update card styling */
+            .card {
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .card:hover {
+                border-color: var(--neon-green-glow);
+                box-shadow: 0 0 25px var(--neon-green-glow);
+            }
+
+            /* Navigation styling */
+            .navbar {
+                background: var(--dark-grey-2) !important;
+                border-bottom: 1px solid var(--dark-grey-3);
+            }
+
+            /* List styling */
+            .list-group-item {
+                background: var(--dark-grey-2);
+                border-color: var(--dark-grey-3);
+                color: var(--text-grey);
+            }
+
+            .list-group-item:hover {
+                background: var(--dark-grey-3);
+                border-left: 2px solid var(--neon-green);
+            }
+
+            /* Links */
+            a {
+                color: var(--text-grey);
+                transition: all 0.2s ease;
+            }
+
+            a:hover {
+                color: var(--neon-green);
+                text-decoration: none;
+            }
+
+            /* Section headers with subtle green underline */
+            h2::after {
+                content: '';
+                display: block;
+                width: 60px;
+                height: 2px;
+                background: var(--neon-green);
+                margin-top: 8px;
+                opacity: 0.5;
+            }
+
+            /* Card secondary */
+            .card.bg-secondary {
+                background: var(--dark-grey-2) !important;
+                border: 1px solid var(--dark-grey-3);
+            }
+
+            /* Card text contrast fix */
+            .card .small {
+                color: var(--text-grey);
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+
+            /* Image container styling */
+            .preview-image-container {
+                cursor: pointer;
+                transition: transform 0.2s ease;
+            }
+
+            .preview-image-container:hover {
+                transform: scale(1.02);
+            }
+
+            .preview-image {
+                width: 100%;
+                height: auto;
+                border: 2px solid var(--dark-grey-3);
+                border-radius: 4px;
+            }
+
+            /* Modal styling */
+            .image-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                z-index: 1000;
+                cursor: pointer;
+            }
+
+            .modal-content {
+                max-width: 90%;
+                max-height: 90vh;
+                margin: auto;
+                display: block;
+                position: relative;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .modal-content.video {
+                width: 80vw;
+                height: 45vw; /* 16:9 aspect ratio */
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 15px;
+                right: 35px;
+                color: var(--text-grey);
+                font-size: 40px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Increase card size and spacing */
+            .card.bg-secondary {
+                margin-bottom: 20px;
+                min-height: 300px;
+            }
+
+            .card.bg-secondary h5 {
+                color: var(--neon-green);
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+
+            /* Add these styles for the social media buttons */
+            .btn-outline-light {
+                border-color: var(--neon-green);
+                color: var(--neon-green);
+                background: transparent;
+                transition: all 0.2s ease;
+            }
+
+            .btn-outline-light:hover {
+                background-color: var(--neon-green);
+                border-color: var(--neon-green);
+                color: var(--dark-grey-1);
+                box-shadow: 0 0 15px var(--neon-green-glow);
+            }
+
+            /* Update footer social icons */
+            footer .text-light {
+                color: var(--neon-green) !important;
+                transition: all 0.2s ease;
+            }
+
+            footer .text-light:hover {
+                color: var(--text-grey) !important;
+                text-shadow: 0 0 10px var(--neon-green-glow);
+            }
+
+            /* Add these styles for project overview section */
+            .project-overview ul {
+                font-size: 1.3rem;
+                line-height: 2;
+            }
+
+            .project-overview li {
+                margin-bottom: 1.5rem;
+            }
+
+            .project-overview p {
+                font-size: 1.3rem;
+            }
+
+            .project-overview .card-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .project-overview strong {
+                font-size: 1.3rem;
+            }
+
+            /* Update title styling */
+            .main-title {
+                position: relative;
+                display: inline-block;
+                padding: 20px 40px;
+                margin-bottom: 30px;
+                font-size: 3rem;
+                font-weight: 600;
+                color: var(--neon-green);
+                border: 2px solid var(--neon-green);
+                border-radius: 4px;
+                box-shadow: 0 0 20px var(--neon-green-glow);
+            }
+
+            .main-title::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: var(--dark-grey-1);
+                z-index: -1;
+                border-radius: 4px;
+            }
+
+            /* Add styles for cyan headings */
+            .section-title {
+                color: var(--neon-green);
+            }
+
+            .date-text {
+                color: var(--neon-green);
+                font-weight: 500;
+            }
         </style>
     </head>
     <body>
@@ -114,492 +392,169 @@
         <div class="container py-5">
             <!-- Header Section -->
             <header class="text-center mb-5">
-                <h1 class="animate__animated animate__fadeInDown">Smart Parcel Lock-Box</h1>
+                <h1 class="main-title animate__animated animate__fadeInDown">Smart Parcel Lock-Box</h1>
                 <p class="lead animate__animated animate__fadeInUp">Designed to reduce package theft using facial recognition and advanced technology.</p>
                 <p class="animate__animated animate__fadeInUp">
                     Team Members: <span class="collaborators">Ethan Toste, Jack Rastin, Ryan Yim, Kian Abbasi, Jacob Tam</span>
                 </p>
-                            
             </header>
 
             <!-- Content Section -->
             <div class="row">
                 <!-- Project Overview -->
-                <div class="col-md-12 mb-4">
-                    <h2>Project Overview</h2>
-                    <p><strong>Date:</strong> December 4th, 2024</p>
-                    <ul>
-                        <li>A secure outdoor storage box designed to reduce package theft.</li>
-                        <li>Combines modern automation and security features for reliable functionality.</li>
-                        <li>Developed to address growing concerns of package theft in residential areas.</li>
-                    </ul>
-                </div>
-                <!-- Features Section -->
-                <div class="col-md-12 mb-4">
-                    <h4>Features of the Smart Lock-Box</h4>
-                    <ul>
-                        <li><strong>Automated Locking Mechanism:</strong> Uses a solenoid lock for secure and automatic locking/unlocking.</li>
-                        <li><strong>Facial Recognition:</strong> Provides secure, hands-free access for authorized users through OpenCV and DeepFace technology.</li>
-                        <li><strong>Live Video Camera:</strong> Monitors activity in front of the box in real time.</li>
-                        <li><strong>Motion Sensor:</strong> Detects human presence and sends instant alerts to the user’s system.</li>
-                        <li><strong>RFID Scanner:</strong> Allows wireless access using an RFID fob or card.</li>
-                        <li><strong>Integrated Website:</strong> Provides a user-friendly interface for controlling and monitoring the lockbox.</li>
-
-                        </li>
-                      </ul>
-                      <img src="images/lockboximg.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
-
-
-                </div>
-                <!-- 3D CAD Animation -->
-                <!-- <div class="col-md-12 mb-4">
-                    <h4>3D CAD Animation</h4>
-                    <video controls class="w-100 border">
-                        <source src="images/Scout Motion Study.mov" type="video/mp4">
-                    </video>
-                </div> -->
-
-                <!-- Features Section -->
-                <div class="col-md-12 mb-4">
-                    <h2>Website Overview</h2>
-                    <p>The website serves as the central control hub for the Smart Delivery Lockbox, offering a user-friendly interface to monitor, manage, and control the lockbox remotely. It integrates seamlessly with hardware components via the Blynk platform, ensuring smooth communication and real-time updates.</p>
-                    
-                    <h4>Core Features</h4>
-                    <ul>
-                        <li><strong>Real-Time Alerts:</strong> Motion detection alerts are triggered by the ultrasonic sensor and displayed with timestamps for easy tracking.</li>
-                        <li><strong>Live Video Feed:</strong> A live video stream from the lockbox camera can be accessed across multiple devices, providing real-time monitoring.</li>
-                        <li><strong>Secure Login and Authentication:</strong> Users can create accounts with hashed passwords and securely log in to manage their lockbox settings.</li>
-                        <li><strong>Facial Recognition:</strong> Integration of OpenCV and DeepFace enables facial recognition-based unlocking for authorized users.</li>
-                        <li><strong>Remote Unlocking:</strong> Users can unlock the lockbox remotely through a secure button available on the website.</li>
-                        <li><strong>Notification System:</strong> Logs and notifications are updated dynamically for detected motion and access attempts.</li>
-                        <li><strong>Alerts Page:</strong> A dedicated page displaying all alerts, sorted by date and type, for streamlined monitoring.</li>
-                    </ul>
-
-                    
-                    
-                    
-                    <h4>Website Pages</h4>
-                    <ul>
-                        <li><strong>Login and Registration Pages:</strong> Allow users to securely sign up or log in with basic form validation to prevent errors.</li>
-                    </ul>
-                        <div class="my-4">
-                            <img src="images/boxloginpage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white project-overview">
+                        <div class="card-body">
+                            <h2 class="card-title">Project Overview</h2>
+                            <p><strong class="date-text">Date:</strong> December 4th, 2024</p>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <ul>
+                                        <li>A secure outdoor storage box designed to reduce package theft.</li>
+                                        <li>Combines modern automation and security features for reliable functionality.</li>
+                                        <li>Developed to address growing concerns of package theft in residential areas.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="preview-image-container" onclick="openModal('images/lockboximg.png')">
+                                        <img src="images/lockboximg.png" class="preview-image img-fluid rounded" alt="Smart Lock-Box" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    <ul>
-                        <li><strong>Homepage:</strong> A central dashboard where users can access key functions like live feeds, remote unlocking, and additional information about the product.</li>
-                    </ul>
-                        <div class="my-4">
-                            <img src="images/boxindexpage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                    </div>
+                </div>
+
+                <!-- Key Features -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Key Features</h2>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Security Features</h4>
+                                    <ul>
+                                        <li><strong>Facial Recognition:</strong> OpenCV and DeepFace technology for secure access</li>
+                                        <li><strong>RFID Scanner:</strong> Wireless access using RFID fob/card</li>
+                                        <li><strong>Automated Locking:</strong> Solenoid lock for secure operation</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Monitoring Features</h4>
+                                    <ul>
+                                        <li><strong>Live Video Camera:</strong> Real-time monitoring</li>
+                                        <li><strong>Motion Sensor:</strong> Instant activity alerts</li>
+                                        <li><strong>Web Interface:</strong> User-friendly control dashboard</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
-                    <ul>
-                        <li><strong>Alerts Page:</strong> Displays a list of all alerts in chronological order, ensuring users stay updated on activity near the lockbox.</li>
-                    </ul>
-                        <div class="my-4">
-                            <img src="images/boxalertspage.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
+                    </div>
+                </div>
+
+                <!-- Website Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Web Interface</h2>
+                            <p>A centralized control hub offering real-time monitoring and management capabilities.</p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-3">
+                                    <div class="card bg-secondary">
+                                        <div class="card-body">
+                                            <h5>Login Portal</h5>
+                                            <div class="preview-image-container" onclick="openModal('images/boxloginpage.png')">
+                                                <img src="images/boxloginpage.png" class="preview-image" alt="Login Page" />
+                                            </div>
+                                            <p class="small mt-3">Secure authentication system</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-secondary">
+                                        <div class="card-body">
+                                            <h5>Dashboard</h5>
+                                            <div class="preview-image-container" onclick="openModal('images/boxindexpage.png')">
+                                                <img src="images/boxindexpage.png" class="preview-image" alt="Dashboard" />
+                                            </div>
+                                            <p class="small mt-3">Central control interface</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-secondary">
+                                        <div class="card-body">
+                                            <h5>Alerts</h5>
+                                            <div class="preview-image-container" onclick="openModal('images/boxalertspage.png')">
+                                                <img src="images/boxalertspage.png" class="preview-image" alt="Alerts Page" />
+                                            </div>
+                                            <p class="small mt-3">Activity monitoring</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-secondary">
+                                        <div class="card-body">
+                                            <h5>Live Stream</h5>
+                                            <div class="preview-image-container" onclick="openVideoModal('images/boxlivestreampage.mov')">
+                                                <video class="preview-image" autoplay loop muted>
+                                                    <source src="images/boxlivestreampage.mov" type="video/mp4">
+                                                </video>
+                                            </div>
+                                            <p class="small mt-3">Real-time video feed</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    <ul>
-                        <li><strong>Livestream Page:</strong> Embeds the live video feed directly from the lockbox’s webcam for real-time monitoring.</li>
-                    </ul>
-                        <div class="my-4">
-                            <video controls autoplay loop muted class="w-100 border">
-                                <source src="images/boxlivestreampage.mov" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
+                    </div>
+                </div>
+
+                <!-- Technical Implementation -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Technical Implementation</h2>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Hardware Components</h4>
+                                    <ul class="list-group list-group-flush bg-dark">
+                                        <li class="list-group-item bg-dark text-white">Arduino Uno (Microcontroller)</li>
+                                        <li class="list-group-item bg-dark text-white">RFID Reader Module</li>
+                                        <li class="list-group-item bg-dark text-white">Ultrasonic Sensor (HC-SR04)</li>
+                                        <li class="list-group-item bg-dark text-white">Wi-Fi Module (ESP8266)</li>
+                                        <li class="list-group-item bg-dark text-white">Solenoid Lock System</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Software Stack</h4>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-dark text-white">Python-AI (OpenCV, DeepFace)</li>
+                                        <li class="list-group-item bg-dark text-white">TensorFlow, PyTorch, Keras, OpenNN</li>
+                                        <li class="list-group-item bg-dark text-white">PHP & MySQL Backend</li>
+                                        <li class="list-group-item bg-dark text-white">Arduino C++ for Hardware</li>
+                                        <li class="list-group-item bg-dark text-white">Blynk IoT Platform</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <a href="https://github.com/LorenzoDeMarni/Programming-Projects/blob/main/lockbox_facialrecogntion.cpp" 
+                                   class="btn btn-outline-light" 
+                                   target="_blank">
+                                    <i class="fab fa-github"></i> View Arduino Source Code
+                                </a>
+                            </div>
                         </div>
-                        
-                    </ul>
-                    <h4>Technical Overview</h4>
-                    <p>The frontend is built using <strong>HTML, CSS, and PHP</strong> with a Bootstrap template for a modern and responsive design. The backend is supported by a local <strong>MySQL relational database</strong> consisting of three key tables:</p>
-                    <ul>
-                        <li><strong>Members Table:</strong> Stores user credentials like email, password (hashed), and name.</li>
-                        <li><strong>Alerts Table:</strong> Logs activity alerts with timestamps for motion and access attempts.</li>
-                        <li><strong>Messages Table:</strong> Contains notification messages related to different alert types.</li>
-                        
-                    </ul>
-                    <img src="images/boxtables.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
-
-                    
-                    <h4>Communication with Hardware</h4>
-                    <p>The website interacts with the lockbox hardware via the <strong>Blynk IoT platform</strong>. Virtual pins enable communication between the Arduino microcontroller and the website:</p>
-                    <ul>
-                        <li><strong>Virtual Pin V0:</strong> Triggers the solenoid lock to unlock when facial recognition is successful.</li>
-                        <li><strong>Virtual Pin V1:</strong> Updates the website with alerts when motion is detected by the ultrasonic sensor.</li>
-
-                    </ul>
-                    <img src="images/blynk.png" class="img-fluid rounded border mb-3" alt="Database Schema" />
-
-                
-                    
-                
-                    
+                    </div>
                 </div>
-                
-                <div class="col-md-12 mb-4">
-                    <h2>Hardware/Software Overview</h2>
-                    <p>
-                        The Smart Parcel Lock-Box integrates sophisticated hardware components and advanced software technologies to deliver a secure, reliable, and user-friendly solution for package theft prevention
-                    </p>
-                
-                    <h4>Software Overview</h4>
-                    <p>
-                        To authenticate a user and unlock the lockbox via facial recognition on the website, Python code was implemented using advanced image processing libraries and pre-trained AI models. The process involves capturing an image of the user's face, converting it into an embedding for model interpretation, and matching it against a stored user profile in the database. 
-                    </p>
-                    <p>
-                        OpenCV was selected as the primary computer vision tool for its robust features, including anti-spoofing measures, on-premises server compatibility, and tools to address racial bias in image processing. To compare the processed images with pre-existing facial data, the DeepFace framework was integrated. DeepFace dynamically selects from 10 state-of-the-art deep learning models, ensuring high accuracy across diverse demographics. 
-                    </p>
-                    <p>
-                        The Python script, triggered by PHP during the authentication process, integrates OpenCV and DeepFace. It captures the user’s face, processes it into an embedding, and compares it with stored reference profiles. If a match is found, the script outputs the corresponding user’s name to the website, prompting the system to unlock the lockbox securely and seamlessly.
-                    </p>
-                    <p>
-                        This streamlined integration of Python, OpenCV, and DeepFace highlights the power of AI-driven solutions, ensuring real-time, accurate, and secure facial recognition.
-                    </p>
-                    <h4>Technologies Used</h4>
-                    <ul>
-                        <li>Python</li>
-                        <li>OpenCV</li>
-                        <li>DeepFace</li>
-                        <li>TensorFlow</li>
-                        <li>PyTorch</li>
-                        <li>Keras</li>
-                        <li>OpenNN</li>
-                    </ul>
-                    <img src="images/lockboxflowfacerecognition.png" alt="LockBox Face Recognition" class="img-fluid rounded border mb-3">
-                    <p><em>Face Recognition Schematic</em></p>
-                
-                    <h4>Hardware Overview</h4>
-                    <ul>
-                        <li><strong>Arduino Uno:</strong> Microcontroller used to process inputs from sensors and control outputs like the lock.</li>
-                        <li><strong>RFID Reader:</strong> Allows secure access by reading RFID fobs or cards for user authentication.</li>
-                        <li><strong>Ultrasonic Sensor (HC-SR04):</strong> Detects motion or proximity of individuals near the box.</li>
-                        <li><strong>Wi-Fi Module (ESP8266):</strong> Enables communication between the Arduino and the website for remote control and real-time monitoring.</li>
-                        <li><strong>Relay Module:</strong> Controls the solenoid lock by switching high-power loads safely using Arduino signals.</li>
-                        <li><strong>Solenoid Lock:</strong> Electromechanical lock that automatically locks or unlocks the box.</li>
-                        <li><strong>Breadboard:</strong> Used for prototyping and connecting components without soldering.</li>
-                        <li><strong>5V and 12V Power Sources:</strong> Provide power to the Arduino, sensors, and solenoid lock.</li>
-                        <li><strong>Jumper Wires:</strong> Connect components, enabling communication and power distribution.</li>
-                    </ul>
-                    <img src="images/LockBox_Hardware.png" alt="LockBox Hardware" class="img-fluid rounded border mb-3">
-                    <p><em>Hardware Schematic</em></p>
-                </div>
-                
-                        <!-- Arduino Code -->
-                
-                <div class="col-md-12 mb-4">       
-                    <h4>Arduino C++ Code</h4>
-                    <p>This Arduino sketch connects to WiFi, communicates with the Blynk server via virtual pins, continuously monitors RFID scans and virtual pin updates, and manages the solenoid lock operation.</p>                    
-                    <details>
-                        <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
-                        <pre class="code"><code>
-#include &lt;WiFiNINA.h&gt;   
-#include &lt;SPI.h&gt;
-#include &lt;MFRC522.h&gt;                         
 
-
-// Define pins for the relay
-#define RELAY_PIN 8   // Relay connected to digital pin 8
-
-// Define pins for the ultrasonic sensor
-#define TRIG_PIN 5    // Trigger pin of ultrasonic sensor
-#define ECHO_PIN 6    // Echo pin of ultrasonic sensor
-
-// Define pins for RFID
-#define SS_PIN 10     // SDA Pin for RFID
-#define RST_PIN 9     // RST Pin for RFID
-
-// WiFi credentials
-const char* ssid = "_____"; 
-const char* pass = "_____"; 
-
-// Blynk Auth Token
-const char* auth = "_____";
-
-// Blynk Server
-const char* server = "blynk.cloud";
-const int port = 80;
-
-// Virtual Pin to control the LED
-const char* virtualPin = "V0"; 
-const char* virtualPin2 = "V1";
-
-int status = WL_IDLE_STATUS;
-
-// RFID instance
-MFRC522 mfrc522(SS_PIN, RST_PIN);  // Create MFRC522 instance
-
-// Define the UID (Unique Identifier) of your RFID tag or fob
-byte allowedUID1[] = {0xB3, 0x7B, 0x55, 0x4F};  // Example UID, replace with your own
-byte allowedUID2[] = {0x13, 0x18, 0x11, 0xFE};  // Example UID, replace with your own
-
-void setup() {
-    // Start Serial communication
-    Serial.begin(9600);
-
-    // Initialize the relay pin as OUTPUT
-    pinMode(RELAY_PIN, OUTPUT);
-    digitalWrite(RELAY_PIN, HIGH);  // Ensure the relay is ON (locked)
-
-    // Initialize the ultrasonic sensor pins
-    pinMode(TRIG_PIN, OUTPUT);
-    pinMode(ECHO_PIN, INPUT);
-
-    // Initialize SPI and MFRC522
-    SPI.begin();
-    mfrc522.PCD_Init();
-
-    Serial.println("Place your RFID tag near the reader...");
-
-    // Wait for the Serial Monitor to connect
-    while (!Serial) {
-    ; // Wait for serial port to open
-    }
-
-    // Check WiFi module
-    if (WiFi.status() == WL_NO_SHIELD) {
-    Serial.println("WiFi shield not present");
-    while (true);
-    }
-
-    // Connect to WiFi
-    Serial.print("Connecting to WiFi");
-    while (status != WL_CONNECTED) {
-    Serial.print(".");
-    status = WiFi.begin(ssid, pass);
-    delay(5000); // Retry every 5 seconds
-    }
-    Serial.println("\nConnected to WiFi!");
-    Serial.print("IP Address: ");
-    Serial.println(WiFi.localIP());
-}
-
-void loop() {
-    // Check RFID access
-    checkRFID();
-    // Check distance with the ultrasonic sensor
-    long distance = getDistance();
-
-    //If an object is detected within range, send an update to Blynk
-    if (distance > 0 && distance <= 50) { // Adjust the range threshold as needed
-    Serial.println("Object detected within range!");
-    sendToBlynk(1); // Turn on the virtual pin
-    
-    } 
-    WiFiClient client;
-    // Connect to Blynk server
-    if (!client.connect(server, port)) {
-    Serial.println("Connection to Blynk server failed");
-    
-    delay(500);
-    return;
-    }
-
-    // Construct the GET request to read the virtual pin
-    client.print(String("GET /external/api/get?token=") + auth +
-                "&" + virtualPin2 + " HTTP/1.1\r\n" +
-                "Host: " + server + "\r\n" +
-                "Connection: close\r\n\r\n");
-
-    // Wait for the response
-    bool responseParsed = false;
-    while (client.connected() || client.available()) {
-
-    if (client.available()) {
-        String line = client.readStringUntil('\n');
-        //Serial.println("Response Line: " + line);
-
-        // Look for the actual response body (value)
-        if (line.length() == 1 && !responseParsed) { 
-        // The next line after an empty line contains the actual value
-        String valueLine = client.readStringUntil('\n');
-        int value = valueLine.toInt(); // Convert to integer
-        //Serial.println("Parsed Value: " + String(value));
-
-        // Set pin 8 based on the value
-        if (value == 0) {
-            Serial.println("Pin 8 is OFF");
-            unlockSolenoid(); // Turn off pin 8
-            delay(5000);
-            sendToBlynk2(1);
-            lockSolenoid();
-
-        } else {
-            Serial.println("Pin 8 is ON");
-            lockSolenoid();
-        }
-
-        // Print the state of pin 8
-        int pinState = digitalRead(RELAY_PIN); // Read the current state of pin 8
-        // Serial.print("Current State of Pin 8: ");
-        // Serial.println(pinState == HIGH ? "ON" : "OFF");
-
-        responseParsed = true; // Ensure we only parse once
-        }
-    }
-    }
-
-    // Close the connection
-    client.stop();
-    
-    
-    // else {
-    //   sendToBlynk(0); // Turn off the virtual pin
-    
-    // }
-
-    
-    // Wait before the next API call
-    delay(1000); // Poll every 5 seconds
-    // Delay between measurements
-}
-
-void checkRFID() {
-    // Check if an RFID tag is present
-    if (!mfrc522.PICC_IsNewCardPresent()) {
-    return;  // If no new card, do nothing and keep looping
-    }
-
-    // Read the card
-    if (!mfrc522.PICC_ReadCardSerial()) {
-    return;  // If reading fails, do nothing and keep looping
-    }
-
-    // Print the UID to Serial Monitor (for debugging)
-    //Serial.print("Tag UID:");
-    for (byte i = 0; i < mfrc522.uid.size; i++) {
-    Serial.print(" 0x");
-    Serial.print(mfrc522.uid.uidByte[i], HEX);
-    }
-    Serial.println();
-
-    // Compare the read UID with the allowed UID
-    if (compareUID(mfrc522.uid.uidByte, mfrc522.uid.size, allowedUID1, sizeof(allowedUID1)) ||
-        compareUID(mfrc522.uid.uidByte, mfrc522.uid.size, allowedUID2, sizeof(allowedUID2))) {
-    Serial.println("Access Granted using RFID!");
-    
-    unlockSolenoid();  // Unlock the solenoid and then loop to wait for a new read
-    
-    } else {
-    Serial.println("Access Denied using RFID!");
-    }
-
-    // Halt the RFID reading process
-    mfrc522.PICC_HaltA();
-}
-
-// Function to get distance from the ultrasonic sensor
-long getDistance() {
-    long duration, distance;
-
-    // Send a 10us pulse to the TRIG pin
-    digitalWrite(TRIG_PIN, LOW);
-    delayMicroseconds(2);
-    digitalWrite(TRIG_PIN, HIGH);
-    delayMicroseconds(10);
-    digitalWrite(TRIG_PIN, LOW);
-
-    // Measure the response time from the ECHO pin
-    duration = pulseIn(ECHO_PIN, HIGH);
-
-    // Calculate the distance in centimeters
-    distance = (duration / 2) / 29.1; 
-
-    Serial.print("Measured Distance: ");
-    Serial.print(distance);
-    Serial.println(" cm");
-
-    return distance;
-}
-
-// Function to send data to Blynk
-void sendToBlynk(int value) {
-    WiFiClient client;
-
-    if (!client.connect(server, port)) {
-    Serial.println("Connection to Blynk server failed");
-    return;
-    }
-
-    String path = String("/external/api/update?token=") + auth +
-                "&" + virtualPin + "=" + String(value);
-
-    client.print(String("GET ") + path + " HTTP/1.1\r\n" +
-                "Host: " + server + "\r\n" +
-                "Connection: close\r\n\r\n");
-
-    while (client.connected() || client.available()) {
-    if (client.available()) {
-        String response = client.readStringUntil('\n');
-        Serial.println(response);
-    }
-    }
-
-    client.stop();
-}
-void sendToBlynk2(int value) {
-    WiFiClient client;
-
-    if (!client.connect(server, port)) {
-    Serial.println("Connection to Blynk server failed");
-    return;
-    }
-
-    String path = String("/external/api/update?token=") + auth +
-                "&" + virtualPin2 + "=" + String(value);
-
-    client.print(String("GET ") + path + " HTTP/1.1\r\n" +
-                "Host: " + server + "\r\n" +
-                "Connection: close\r\n\r\n");
-
-    while (client.connected() || client.available()) {
-    if (client.available()) {
-        String response = client.readStringUntil('\n');
-        Serial.println(response);
-    }
-    }
-
-    client.stop();
-}
-
-// Function to unlock the solenoid
-void unlockSolenoid() {
-    digitalWrite(RELAY_PIN, LOW);   // Turn the relay OFF to unlock (retract)
-    Serial.println("Solenoid unlocked!");
-}
-
-// Function to lock the solenoid
-void lockSolenoid() {
-    digitalWrite(RELAY_PIN, HIGH);  // Turn the relay ON to lock (extend)
-    Serial.println("Solenoid locked.");
-}
-
-// Function to compare two UIDs
-bool compareUID(byte *uid1, byte uid1Size, byte *uid2, byte uid2Size) {
-    if (uid1Size != uid2Size) {
-    return false;
-    }
-    for (byte i = 0; i < uid1Size; i++) {
-    if (uid1[i] != uid2[i]) {
-        return false;
-    }
-    }
-    return true;
-}
-                                
-                                    
-                        </code></pre>
-                    </details>
-                    
-                </div>
-                <div class="col-md-12 mb-4">
-
-                <img src="images/lockboxflowgeneral.png" alt="LockBox Arduino" class="img-fluid rounded border mb-3">
-                    <p><em>Arduino Program Schematic</em></p>
-                </div>
                 <div class="col-md-12 mb-4">
                     <h2>Demonstration</h2>
                     <p>
                         This demonstration video showcases the full functionality of the final prototype. It begins with the login and registration process on the website. Next, it highlights the motion detector, which identifies nearby individuals in front of the box and sends a timestamped alert to the website.  
                         <br><br>
-                        The user can then access the live feed to view a real-time video stream from the box’s surroundings. The video also demonstrates the ability to manually lock or unlock the box through the website interface.  
+                        The user can then access the live feed to view a real-time video stream from the box's surroundings. The video also demonstrates the ability to manually lock or unlock the box through the website interface.  
                         <br><br>
                         Additionally, the facial recognition feature is shown in action, where a Python script runs through the HTML website to detect and verify users from a pre-established database. If a recognized user is detected, the box automatically unlocks.  
                         <br><br>
@@ -622,7 +577,7 @@ bool compareUID(byte *uid1, byte uid1Size, byte *uid2, byte uid2Size) {
                 </div>
                 
                 
-
+            </div>
             
             <hr class="my-5">
 
@@ -653,5 +608,50 @@ bool compareUID(byte *uid1, byte uid1Size, byte *uid2, byte uid2Size) {
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+        <div id="imageModal" class="image-modal" onclick="closeModal()">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+        <div id="videoModal" class="image-modal" onclick="closeVideoModal()">
+            <span class="modal-close">&times;</span>
+            <video class="modal-content video" controls autoplay loop>
+                <source src="" type="video/mp4">
+            </video>
+        </div>
+        <script>
+            function openModal(imageSrc) {
+                const modal = document.getElementById('imageModal');
+                const modalImg = document.getElementById('modalImage');
+                modal.style.display = "block";
+                modalImg.src = imageSrc;
+            }
+
+            function closeModal() {
+                document.getElementById('imageModal').style.display = "none";
+            }
+
+            function openVideoModal(videoSrc) {
+                const modal = document.getElementById('videoModal');
+                const modalVideo = modal.querySelector('video source');
+                modalVideo.src = videoSrc;
+                modal.querySelector('video').load(); // Reload video with new source
+                modal.style.display = "block";
+            }
+
+            function closeVideoModal() {
+                const modal = document.getElementById('videoModal');
+                const video = modal.querySelector('video');
+                video.pause(); // Pause the video when closing
+                modal.style.display = "none";
+            }
+
+            // Close modal with escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                    closeVideoModal();
+                }
+            });
+        </script>
     </body>
 </html>

@@ -8,14 +8,30 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
-            /* Futuristic Background */
-            body {
-                background: linear-gradient(135deg, #000000, #090913) fixed, 
-                            repeating-linear-gradient(90deg, rgba(39, 67, 67, 0) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%), 
-                            repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%);
-                background-size: 120px 120px, 3px 3px, 3px 3px;
-                color: #ffffff;
+            /* Color variables */
+            :root {
+                --dark-grey-1: #0a0c10;  /* Darker background, similar to GitHub dark theme */
+                --dark-grey-2: #0d1117;  /* Slightly lighter for cards */
+                --dark-grey-3: #161b22;  /* For hover states and borders */
+                --text-grey: #c9d1d9;    /* Better contrast text color */
+                --neon-green: #00ffd5;   /* Changed from #39ff14 to a cyan color */
+                --neon-green-glow: rgba(0, 255, 213, 0.15);  /* Updated glow color to match */
             }
+
+            /* Add Fira Code font import first */
+            @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap');
+
+            /* Update base font */
+            body {
+                background: var(--dark-grey-1);
+                color: var(--text-grey);
+                font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 1.6;
+                letter-spacing: -0.02em;
+            }
+
             /* Glow Effects */
             body::after {
                 content: "";
@@ -24,23 +40,26 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.137), transparent 70%), 
-                            radial-gradient(circle at 50% 50%, rgba(202, 9, 202, 0.075), transparent 80%);
+                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.07), transparent 70%), 
+                            radial-gradient(circle at 50% 50%, rgba(0, 255, 213, 0.03), transparent 80%);
                 z-index: -1;
             }
 
-
             footer {
-                background-color: rgba(16, 16, 20, 0.883);
+                background: var(--dark-grey-2);
                 color: #fff;
+                border-top: 1px solid var(--dark-grey-3);
             }
             .btn-primary {
-                background-color: #007bff;
-                border-color: #007bff;
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                color: var(--text-grey);
             }
             .btn-primary:hover {
-                background-color: #0056b3;
-                border-color: #004085;
+                background: var(--dark-grey-3);
+                border-color: var(--neon-green);
+                color: var(--neon-green);
+                box-shadow: 0 0 10px var(--neon-green-glow);
             }
             hr {
                 border-color: #969696;
@@ -48,16 +67,18 @@
 
             /* Custom Header Colors */
             header  {
-                color: #ffffff; /* Cyan color for the main header */
-                text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
-                border-bottom: 1px solid #444; /* Dark border on the bottom */
+                color: var(--text-grey);
+                text-shadow: 0 0 10px var(--neon-green-glow);
+                border-bottom: 1px solid var(--dark-grey-3);
             }
             .collaborators {
-                color: #4da8da;
-                text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
+                color: var(--neon-green);
+                text-shadow: 0 0 10px var(--neon-green-glow);
             }
             .code {
-                color: #ff43a7; /* Slightly darker pink for text */
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                color: var(--neon-green);
                 font-family: "Courier New", Courier, monospace; /* Monospace font for code */
                 padding: 10px; /* Add padding for better readability */
                 border-radius: 5px; /* Rounded corners */
@@ -79,6 +100,264 @@
                 width: 100%;
                 height: 100%;
                 border: 0;
+            }
+
+            /* Update headings */
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-weight: 500;
+                letter-spacing: -0.03em;
+            }
+
+            /* Update monospace elements */
+            .code, pre, code, .card-title, .navbar-brand {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-weight: 400;
+            }
+
+            /* Update paragraph and list styling */
+            p, li {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Card body text */
+            .card-body {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Update navigation */
+            .nav-link {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-size: 13px;
+                font-weight: 400;
+                letter-spacing: -0.01em;
+            }
+
+            /* Update buttons */
+            .btn {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-size: 13px;
+                font-weight: 400;
+                letter-spacing: -0.01em;
+            }
+
+            /* Update card styling */
+            .card {
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .card:hover {
+                border-color: var(--neon-green-glow);
+                box-shadow: 0 0 25px var(--neon-green-glow);
+            }
+
+            /* Navigation styling */
+            .navbar {
+                background: var(--dark-grey-2) !important;
+                border-bottom: 1px solid var(--dark-grey-3);
+            }
+
+            /* List styling */
+            .list-group-item {
+                background: var(--dark-grey-2);
+                border-color: var(--dark-grey-3);
+                color: var(--text-grey);
+            }
+
+            .list-group-item:hover {
+                background: var(--dark-grey-3);
+                border-left: 2px solid var(--neon-green);
+            }
+
+            /* Links */
+            a {
+                color: var(--text-grey);
+                transition: all 0.2s ease;
+            }
+
+            a:hover {
+                color: var(--neon-green);
+                text-decoration: none;
+            }
+
+            /* Section headers with subtle green underline */
+            h2::after {
+                content: '';
+                display: block;
+                width: 60px;
+                height: 2px;
+                background: var(--neon-green);
+                margin-top: 8px;
+                opacity: 0.5;
+            }
+
+            /* Card secondary */
+            .card.bg-secondary {
+                background: var(--dark-grey-2) !important;
+                border: 1px solid var(--dark-grey-3);
+            }
+
+            /* Card text contrast fix */
+            .card .small {
+                color: var(--text-grey);
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+
+            /* Image container styling */
+            .preview-image-container {
+                cursor: pointer;
+                transition: transform 0.2s ease;
+            }
+
+            .preview-image-container:hover {
+                transform: scale(1.02);
+            }
+
+            .preview-image {
+                width: 100%;
+                height: auto;
+                border: 2px solid var(--dark-grey-3);
+                border-radius: 4px;
+            }
+
+            /* Modal styling */
+            .image-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                z-index: 1000;
+                cursor: pointer;
+            }
+
+            .modal-content {
+                max-width: 90%;
+                max-height: 90vh;
+                margin: auto;
+                display: block;
+                position: relative;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .modal-content.video {
+                width: 80vw;
+                height: 45vw; /* 16:9 aspect ratio */
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 15px;
+                right: 35px;
+                color: var(--text-grey);
+                font-size: 40px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Increase card size and spacing */
+            .card.bg-secondary {
+                margin-bottom: 20px;
+                min-height: 300px;
+            }
+
+            .card.bg-secondary h5 {
+                color: var(--neon-green);
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+
+            /* Add these styles for the social media buttons */
+            .btn-outline-light {
+                border-color: var(--neon-green);
+                color: var(--neon-green);
+                background: transparent;
+                transition: all 0.2s ease;
+            }
+
+            .btn-outline-light:hover {
+                background-color: var(--neon-green);
+                border-color: var(--neon-green);
+                color: var(--dark-grey-1);
+                box-shadow: 0 0 15px var(--neon-green-glow);
+            }
+
+            /* Update footer social icons */
+            footer .text-light {
+                color: var(--neon-green) !important;
+                transition: all 0.2s ease;
+            }
+
+            footer .text-light:hover {
+                color: var(--text-grey) !important;
+                text-shadow: 0 0 10px var(--neon-green-glow);
+            }
+
+            /* Add these styles for project overview section */
+            .project-overview ul {
+                font-size: 1.3rem;
+                line-height: 2;
+            }
+
+            .project-overview li {
+                margin-bottom: 1.5rem;
+            }
+
+            .project-overview p {
+                font-size: 1.3rem;
+            }
+
+            .project-overview .card-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .project-overview strong {
+                font-size: 1.3rem;
+            }
+
+            /* Update title styling */
+            .main-title {
+                position: relative;
+                display: inline-block;
+                padding: 20px 40px;
+                margin-bottom: 30px;
+                font-size: 3rem;
+                font-weight: 600;
+                color: var(--neon-green);
+                border: 2px solid var(--neon-green);
+                border-radius: 4px;
+                box-shadow: 0 0 20px var(--neon-green-glow);
+            }
+
+            .main-title::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: var(--dark-grey-1);
+                z-index: -1;
+                border-radius: 4px;
+            }
+
+            /* Add styles for cyan headings */
+            .section-title {
+                color: var(--neon-green);
+            }
+
+            .date-text {
+                color: var(--neon-green);
+                font-weight: 500;
             }
         </style>
     </head>
@@ -113,7 +392,7 @@
         <div class="container py-5">
             <!-- Header Section -->
             <header class="text-center mb-5">
-                <h1 class="animate__animated animate__fadeInDown">Automated Fluid Dispenser</h1>
+                <h1 class="main-title animate__animated animate__fadeInDown">Automated Fluid Dispenser</h1>
                 <p class="lead animate__animated animate__fadeInUp">A precise and reliable system designed for liquid and powder dispensing in scientific and medical applications.</p>
                 <p class="animate__animated animate__fadeInUp">
                     Team Members: <span class="collaborators">Olivia Hietanen, Annika de Salaberry, Lauren Turner, Ben Charbonneau</span>
@@ -122,176 +401,169 @@
 
             <!-- Content Section -->
             <div class="row">
-                <!-- Overview -->
-                <div class="col-md-12 mb-4">
-                    <h2>Project Overview</h2>
-                    <p><strong>Date:</strong> October 29th, 2023</p>
-                    <ul>
-                        <li>Designed to emulate the functionality of Narcan dispensing systems for medical-grade fluid distribution.</li>
-                        <li>Press of a button initiates a precise process to fill multiple test tubes with varying fluid and powder concentrations.</li>
-                        <li>Incorporates a motor-driven gearbox, peristaltic pump, and servo-controlled powder dispenser for accurate operation.</li>
-                        <li>Uses Arduino-based programming in C++ for seamless and repeatable automation.</li>
-                        <li>Features a modular design for easy adjustments and scalability.</li>
-                    </ul>
-                    <img src="images/DispensePic1.jpg" class="img-fluid rounded border mb-3" alt="Automated Fluid Dispenser">
+                <!-- Project Overview -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white project-overview">
+                        <div class="card-body">
+                            <h2 class="card-title">Project Overview</h2>
+                            <p><strong class="date-text">Date:</strong> October 29th, 2023</p>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <ul>
+                                        <li>Designed to emulate the functionality of Narcan dispensing systems for medical-grade fluid distribution.</li>
+                                        <li>Press of a button initiates a precise process to fill multiple test tubes with varying fluid and powder concentrations.</li>
+                                        <li>Incorporates a motor-driven gearbox, peristaltic pump, and servo-controlled powder dispenser.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="preview-image-container" onclick="openModal('images/DispensePic1.jpg')">
+                                        <img src="images/DispensePic1.jpg" class="preview-image img-fluid rounded" alt="Automated Fluid Dispenser" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Video of Operation -->
-                <div class="col-md-12 mb-4">
-                    <h2>Video of Operation (2x Speed)</h2>
-                    <p>Watch the system in action, demonstrating its efficient and accurate dispensing capabilities for fluid and powder substances.</p>
-                    <video controls class="w-100 border">
-                        <source src="images/Dispenser In Motion.mov" type="video/mp4">
-                    </video>
+                <!-- Key Features -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Key Features</h2>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Hardware Components</h4>
+                                    <ul>
+                                        <li><strong>Rotating Test Tube Rack:</strong> Ball bearing mounted acrylic holder</li>
+                                        <li><strong>Gearbox System:</strong> 1200:1 gear ratio for precise control</li>
+                                        <li><strong>Peristaltic Pump:</strong> For accurate liquid dispensing</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Control Features</h4>
+                                    <ul>
+                                        <li><strong>Arduino Control:</strong> Automated operation sequence</li>
+                                        <li><strong>Servo System:</strong> Precise powder dispensing</li>
+                                        <li><strong>IR Sensors:</strong> Test tube detection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- 3D Assembly -->
-                <div class="col-md-12 mb-4">
-                    <h2>3D SolidWorks Assembly</h2>
-                    <p>Explore the detailed 3D assembly in SolidWorks, highlighting the precise arrangement of components and mechanisms.</p>
-                    <video controls autoplay loop muted class="w-100 border">
-                        <source src="images/Dispenser_Motion Study.mov" type="video/mp4">
-                    </video>
+                <!-- Replace Website Section with Operation Demo -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Video of Operation (2x Speed)</h2>
+                            <p>Watch the system in action, demonstrating its efficient and accurate dispensing capabilities for fluid and powder substances.</p>
+                            <div class="embed-responsive">
+                                <video controls class="w-100 border">
+                                    <source src="images/Dispenser In Motion.mov" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Features Section -->
-                <div class="col-md-12 mb-4">
-                    <h2>Features of the Design</h2>
-
-                    <!-- Rotating Test Tube Rack -->
-                    <h4>Rotating Test Tube Rack</h4>
-                    <ul>
-                        <li>Acrylic test tube holder mounted on a ball bearing for smooth and precise rotation.</li>
-                        <li>Driven by a gearbox for controlled alignment of test tubes under the dispensing nozzles.</li>
-                    </ul>
-                    <img src="images/Turntable.jpg" class="img-fluid rounded border mb-3" alt="Rotating Test Tube Rack" style="max-width: 60%;">
-
-                    <!-- Motor and Gearbox -->
-                    <h4>Motor and Gearbox</h4>
-                    <ul>
-                        <li>Features a 1200:1 gear ratio to ensure stable and gradual motion during operation.</li>
-                        <li>Prevents splashing and ensures consistent filling by completing one rotation in five seconds.</li>
-                    </ul>
-                    <img src="images/Gearbox.jpg" class="img-fluid rounded border mb-3" alt="Gearbox" style="max-width: 60%;">
-
-                    <!-- Liquid and Powder Dispensers -->
-                    <h4>Liquid and Powder Dispensers</h4>
-                    <ul>
-                        <li>Peristaltic pump delivers precise liquid volumes with minimal waste and contamination risk.</li>
-                        <li>Servo-driven powder dispenser uses a sliding trap door mechanism for controlled powder release.</li>
-                    </ul>
-                    <img src="images/Dispensing.jpg" class="img-fluid rounded border mb-3" alt="Liquid and Powder Dispensers" style="max-width: 60%;">
+                <!-- 3D Assembly Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">3D SolidWorks Assembly</h2>
+                            <p>Explore the detailed 3D assembly in SolidWorks, highlighting the precise arrangement of components and mechanisms.</p>
+                            <div class="embed-responsive">
+                                <video controls autoplay loop muted class="w-100 border">
+                                    <source src="images/Dispenser_Motion Study.mov" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Arduino Code -->
-                <div class="col-md-12 mb-4">
-                    <h4>Arduino C++ Code</h4>
-                    <p>The Arduino sketch precisely controls all processes, ensuring the correct sequence and volume for fluid and powder dispensing.</p>
-                    <details>
-                        <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
-                        <pre class="code"><code>
-#include &lt;Servo.h&gt;
-#include &lt;AFMotor.h&gt;
-    
-// Pin definitions
-#define IRpin A0
-#define LIMIT_SWITCH A3
+                <!-- Detailed Features Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Features of the Design</h2>
 
-// Motor and Servo declarations
-AF_DCMotor motor(1);
-AF_DCMotor pump(4);
-Servo servo;
+                            <!-- Rotating Test Tube Rack -->
+                            <h4 class="section-title">Rotating Test Tube Rack</h4>
+                            <ul>
+                                <li>Acrylic test tube holder mounted on a ball bearing for smooth and precise rotation.</li>
+                                <li>Driven by a gearbox for controlled alignment of test tubes under the dispensing nozzles.</li>
+                            </ul>
+                            <div class="preview-image-container" onclick="openModal('images/Turntable.jpg')">
+                                <img src="images/Turntable.jpg" class="preview-image img-fluid rounded border mb-3" alt="Rotating Test Tube Rack" style="width: 50%; height: auto;">
+                            </div>
 
-// State variables
-int IRval;
-bool isDispensing = false;
+                            <!-- Motor and Gearbox -->
+                            <h4 class="section-title">Motor and Gearbox</h4>
+                            <ul>
+                                <li>Features a 1200:1 gear ratio to ensure stable and gradual motion during operation.</li>
+                                <li>Prevents splashing and ensures consistent filling by completing one rotation in five seconds.</li>
+                            </ul>
+                            <div class="preview-image-container" onclick="openModal('images/Gearbox.jpg')">
+                                <img src="images/Gearbox.jpg" class="preview-image img-fluid rounded border mb-3" alt="Gearbox" style="width: 50%; height: auto;">
+                            </div>
 
-void setup() {
-    pinMode(IRpin, INPUT);
-    pinMode(LIMIT_SWITCH, INPUT_PULLUP);
-    motor.run(RELEASE);
-    pump.run(RELEASE);
-    servo.attach(9);
-    servo.write(0); // Ensure the servo starts in its initial position
-    Serial.begin(9600);
-}
-
-void loop() {
-    IRval = digitalRead(IRpin);
-    
-    // Detect test tube and start dispensing process
-    if (IRval == LOW && !isDispensing) {
-        Serial.println("Test tube detected. Starting dispensing process...");
-        isDispensing = true;
-
-        // Rotate platform to align test tube
-        rotatePlatform();
-
-        // Dispense liquid
-        dispenseLiquid();
-
-        // Dispense powder
-        dispensePowder();
-
-        isDispensing = false;
-        Serial.println("Dispensing process completed.");
-    }
-}
-
-// Rotate the platform to align the test tube
-void rotatePlatform() {
-    motor.setSpeed(80); // Set motor speed
-    motor.run(FORWARD); // Rotate forward
-    delay(1000);        // Allow time for alignment
-    motor.run(RELEASE); // Stop motor
-    Serial.println("Platform rotated to next test tube.");
-}
-
-// Dispense liquid into the test tube
-void dispenseLiquid() {
-    pump.setSpeed(200); // Set pump speed
-    pump.run(FORWARD);  // Activate pump
-    delay(3000);        // Pump for 3 seconds
-    pump.run(RELEASE);  // Stop pump
-    Serial.println("Liquid dispensed.");
-}
-
-// Dispense powder into the test tube
-void dispensePowder() {
-    for (int i = 0; i < 2; i++) { // Dispense twice for accurate amount
-        servo.write(30); // Open powder door
-        delay(500);      // Wait for powder to drop
-        servo.write(0);  // Close powder door
-        delay(500);      // Ensure door is closed before next cycle
-    }
-    Serial.println("Powder dispensed.");
-}
-                                    </code></pre>
-                                </details>
-                        </code></pre>
-                    </details>
+                            <!-- Liquid and Powder Dispensers -->
+                            <h4 class="section-title">Liquid and Powder Dispensers</h4>
+                            <ul>
+                                <li>Peristaltic pump delivers precise liquid volumes with minimal waste and contamination risk.</li>
+                                <li>Servo-driven powder dispenser uses a sliding trap door mechanism for controlled powder release.</li>
+                            </ul>
+                            <div class="preview-image-container" onclick="openModal('images/Dispensing.jpg')">
+                                <img src="images/Dispensing.jpg" class="preview-image img-fluid rounded border mb-3" alt="Liquid and Powder Dispensers" style="width: 50%; height: auto;">
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Arduino Code Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Arduino C++ Code</h2>
+                            <p>The Arduino sketch precisely controls all processes, ensuring the correct sequence and volume for fluid and powder dispensing.</p>
+                            <div class="mt-4 mb-4">
+                                <a href="https://github.com/LorenzoDeMarni/Programming-Projects/blob/main/liquid_dispenser.cpp" 
+                                   class="btn btn-outline-light" 
+                                   target="_blank">
+                                    <i class="fab fa-github"></i> View Source Code on GitHub
+                                </a>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                
+                
+                
             </div>
-
+            
             <hr class="my-5">
 
             <!-- Navigation Links -->
             <section>
-                <h4 class="text-center">Navigation</h4>
+                <h3 class="text-center">Navigation</h3>
                 <div class="d-grid gap-2">
                     <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
                     <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
                     <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
                 </div>
             </section>
+            </div>
         </div>
-
+        
         <!-- Footer -->
-        <footer class="py-4 text-center">
+        <footer class="py-4 text-center w-100">
             <div class="container">
                 <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
                 <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2023 Lorenzo DeMarni's Portfolio. All rights reserved.</p>
+                <p>&copy; 2023 Lorenzo DeMarni Portfolio. All rights reserved.</p>
                 <div>
                     <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
@@ -301,5 +573,50 @@ void dispensePowder() {
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+        <div id="imageModal" class="image-modal" onclick="closeModal()">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+        <div id="videoModal" class="image-modal" onclick="closeVideoModal()">
+            <span class="modal-close">&times;</span>
+            <video class="modal-content video" controls autoplay loop>
+                <source src="" type="video/mp4">
+            </video>
+        </div>
+        <script>
+            function openModal(imageSrc) {
+                const modal = document.getElementById('imageModal');
+                const modalImg = document.getElementById('modalImage');
+                modal.style.display = "block";
+                modalImg.src = imageSrc;
+            }
+
+            function closeModal() {
+                document.getElementById('imageModal').style.display = "none";
+            }
+
+            function openVideoModal(videoSrc) {
+                const modal = document.getElementById('videoModal');
+                const modalVideo = modal.querySelector('video source');
+                modalVideo.src = videoSrc;
+                modal.querySelector('video').load(); // Reload video with new source
+                modal.style.display = "block";
+            }
+
+            function closeVideoModal() {
+                const modal = document.getElementById('videoModal');
+                const video = modal.querySelector('video');
+                video.pause(); // Pause the video when closing
+                modal.style.display = "none";
+            }
+
+            // Close modal with escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                    closeVideoModal();
+                }
+            });
+        </script>
     </body>
 </html>

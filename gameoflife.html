@@ -3,19 +3,35 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-        <title>Game of Life - Lorenzo DeMarni</title>
+        <title>Automated Package Lock-Box - Lorenzo DeMarni</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <style>
-            /* Futuristic Background */
-            body {
-                background: linear-gradient(135deg, #000000, #090913) fixed, 
-                            repeating-linear-gradient(90deg, rgba(39, 67, 67, 0) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%), 
-                            repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 50%);
-                background-size: 120px 120px, 3px 3px, 3px 3px;
-                color: #ffffff;
+            /* Color variables */
+            :root {
+                --dark-grey-1: #0a0c10;  /* Darker background, similar to GitHub dark theme */
+                --dark-grey-2: #0d1117;  /* Slightly lighter for cards */
+                --dark-grey-3: #161b22;  /* For hover states and borders */
+                --text-grey: #c9d1d9;    /* Better contrast text color */
+                --neon-green: #00ffd5;   /* Changed from #39ff14 to a cyan color */
+                --neon-green-glow: rgba(0, 255, 213, 0.15);  /* Updated glow color to match */
             }
+
+            /* Add Fira Code font import first */
+            @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap');
+
+            /* Update base font */
+            body {
+                background: var(--dark-grey-1);
+                color: var(--text-grey);
+                font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 1.6;
+                letter-spacing: -0.02em;
+            }
+
             /* Glow Effects */
             body::after {
                 content: "";
@@ -24,22 +40,26 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.137), transparent 70%), 
-                            radial-gradient(circle at 50% 50%, rgba(202, 9, 202, 0.075), transparent 80%);
+                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.07), transparent 70%), 
+                            radial-gradient(circle at 50% 50%, rgba(0, 255, 213, 0.03), transparent 80%);
                 z-index: -1;
             }
 
             footer {
-                background-color: rgba(16, 16, 20, 0.883);
+                background: var(--dark-grey-2);
                 color: #fff;
+                border-top: 1px solid var(--dark-grey-3);
             }
             .btn-primary {
-                background-color: #007bff;
-                border-color: #007bff;
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                color: var(--text-grey);
             }
             .btn-primary:hover {
-                background-color: #0056b3;
-                border-color: #004085;
+                background: var(--dark-grey-3);
+                border-color: var(--neon-green);
+                color: var(--neon-green);
+                box-shadow: 0 0 10px var(--neon-green-glow);
             }
             hr {
                 border-color: #969696;
@@ -47,16 +67,18 @@
 
             /* Custom Header Colors */
             header  {
-                color: #ffffff; /* Cyan color for the main header */
-                text-shadow: 0px 0px 10px #696969, 0px 0px 20px #eeffff; /* Adds glowing effect */
-                border-bottom: 1px solid #444; /* Dark border on the bottom */
+                color: var(--text-grey);
+                text-shadow: 0 0 10px var(--neon-green-glow);
+                border-bottom: 1px solid var(--dark-grey-3);
             }
             .collaborators {
-                color: #4da8da;
-                text-shadow: 0px 0px 10px #00f, 0px 0px 20px #00f;
+                color: var(--neon-green);
+                text-shadow: 0 0 10px var(--neon-green-glow);
             }
             .code {
-                color: #ff43a7; /* Slightly darker pink for text */
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                color: var(--neon-green);
                 font-family: "Courier New", Courier, monospace; /* Monospace font for code */
                 padding: 10px; /* Add padding for better readability */
                 border-radius: 5px; /* Rounded corners */
@@ -79,6 +101,264 @@
                 height: 100%;
                 border: 0;
             }
+
+            /* Update headings */
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-weight: 500;
+                letter-spacing: -0.03em;
+            }
+
+            /* Update monospace elements */
+            .code, pre, code, .card-title, .navbar-brand {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-weight: 400;
+            }
+
+            /* Update paragraph and list styling */
+            p, li {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Card body text */
+            .card-body {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            /* Update navigation */
+            .nav-link {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-size: 13px;
+                font-weight: 400;
+                letter-spacing: -0.01em;
+            }
+
+            /* Update buttons */
+            .btn {
+                font-family: 'Fira Code', 'Cascadia Code', monospace;
+                font-size: 13px;
+                font-weight: 400;
+                letter-spacing: -0.01em;
+            }
+
+            /* Update card styling */
+            .card {
+                background: var(--dark-grey-2);
+                border: 1px solid var(--dark-grey-3);
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .card:hover {
+                border-color: var(--neon-green-glow);
+                box-shadow: 0 0 25px var(--neon-green-glow);
+            }
+
+            /* Navigation styling */
+            .navbar {
+                background: var(--dark-grey-2) !important;
+                border-bottom: 1px solid var(--dark-grey-3);
+            }
+
+            /* List styling */
+            .list-group-item {
+                background: var(--dark-grey-2);
+                border-color: var(--dark-grey-3);
+                color: var(--text-grey);
+            }
+
+            .list-group-item:hover {
+                background: var(--dark-grey-3);
+                border-left: 2px solid var(--neon-green);
+            }
+
+            /* Links */
+            a {
+                color: var(--text-grey);
+                transition: all 0.2s ease;
+            }
+
+            a:hover {
+                color: var(--neon-green);
+                text-decoration: none;
+            }
+
+            /* Section headers with subtle green underline */
+            h2::after {
+                content: '';
+                display: block;
+                width: 60px;
+                height: 2px;
+                background: var(--neon-green);
+                margin-top: 8px;
+                opacity: 0.5;
+            }
+
+            /* Card secondary */
+            .card.bg-secondary {
+                background: var(--dark-grey-2) !important;
+                border: 1px solid var(--dark-grey-3);
+            }
+
+            /* Card text contrast fix */
+            .card .small {
+                color: var(--text-grey);
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+
+            /* Image container styling */
+            .preview-image-container {
+                cursor: pointer;
+                transition: transform 0.2s ease;
+            }
+
+            .preview-image-container:hover {
+                transform: scale(1.02);
+            }
+
+            .preview-image {
+                width: 100%;
+                height: auto;
+                border: 2px solid var(--dark-grey-3);
+                border-radius: 4px;
+            }
+
+            /* Modal styling */
+            .image-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                z-index: 1000;
+                cursor: pointer;
+            }
+
+            .modal-content {
+                max-width: 90%;
+                max-height: 90vh;
+                margin: auto;
+                display: block;
+                position: relative;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .modal-content.video {
+                width: 80vw;
+                height: 45vw; /* 16:9 aspect ratio */
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 15px;
+                right: 35px;
+                color: var(--text-grey);
+                font-size: 40px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            /* Increase card size and spacing */
+            .card.bg-secondary {
+                margin-bottom: 20px;
+                min-height: 300px;
+            }
+
+            .card.bg-secondary h5 {
+                color: var(--neon-green);
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+
+            /* Add these styles for the social media buttons */
+            .btn-outline-light {
+                border-color: var(--neon-green);
+                color: var(--neon-green);
+                background: transparent;
+                transition: all 0.2s ease;
+            }
+
+            .btn-outline-light:hover {
+                background-color: var(--neon-green);
+                border-color: var(--neon-green);
+                color: var(--dark-grey-1);
+                box-shadow: 0 0 15px var(--neon-green-glow);
+            }
+
+            /* Update footer social icons */
+            footer .text-light {
+                color: var(--neon-green) !important;
+                transition: all 0.2s ease;
+            }
+
+            footer .text-light:hover {
+                color: var(--text-grey) !important;
+                text-shadow: 0 0 10px var(--neon-green-glow);
+            }
+
+            /* Add these styles for project overview section */
+            .project-overview ul {
+                font-size: 1.3rem;
+                line-height: 2;
+            }
+
+            .project-overview li {
+                margin-bottom: 1.5rem;
+            }
+
+            .project-overview p {
+                font-size: 1.3rem;
+            }
+
+            .project-overview .card-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .project-overview strong {
+                font-size: 1.3rem;
+            }
+
+            /* Update title styling */
+            .main-title {
+                position: relative;
+                display: inline-block;
+                padding: 20px 40px;
+                margin-bottom: 30px;
+                font-size: 3rem;
+                font-weight: 600;
+                color: var(--neon-green);
+                border: 2px solid var(--neon-green);
+                border-radius: 4px;
+                box-shadow: 0 0 20px var(--neon-green-glow);
+            }
+
+            .main-title::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: var(--dark-grey-1);
+                z-index: -1;
+                border-radius: 4px;
+            }
+
+            /* Add styles for cyan headings */
+            .section-title {
+                color: var(--neon-green);
+            }
+
+            .date-text {
+                color: var(--neon-green);
+                font-weight: 500;
+            }
         </style>
     </head>
     <body>
@@ -93,7 +373,7 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
-                        <li class="nav-item"><a class="nav-link " href="projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
                         <li class="nav-item"><a class="nav-link active" href="programming.html">Programming</a></li>
                     </ul>
                     <div class="d-flex">
@@ -112,261 +392,78 @@
         <div class="container py-5">
             <!-- Header Section -->
             <header class="text-center mb-5">
-                <h1 class="animate__animated animate__fadeInDown">Conway's Game of Life</h1>
+                <h1 class="main-title animate__animated animate__fadeInDown">Conway's Game of Life</h1>
                 <p class="lead animate__animated animate__fadeInUp">A mesmerizing simulation of automated cell evolution, exploring the principles of life and evolution in a grid.</p>
             </header>
 
-            <!-- Project Overview -->
+            <!-- Content Section -->
             <div class="row">
-                <div class="col-md-12 mb-4">
-                    <h2>Project Overview</h2>
-                    <p><strong>Date:</strong> May 20th, 2023</p>
-                    <ul>
-                        <li>Conway's Game of Life is a zero-player game that simulates the evolution of cells based on initial conditions.</li>
-                        <li>Implemented in C++ using the FLTK library for a modern, interactive GUI.</li>
-                        <li>Allows for custom patterns, random initialization, and real-time simulation control.</li>
-                        <li>Built to demonstrate computational creativity and logic through cellular automata.</li>
-                    </ul>
-                </div>
-                <!-- Demonstration -->
-                <div class="col-md-12 mb-4">
-                    <h2>Demonstration</h2>
-                    <p>
-                        Watch the simulation of Conway's Game of Life in action, where cells evolve based on rules of survival, reproduction, and death.
-                    </p>
-                    <div class="my-4">
-                        <video controls autoplay loop muted class="w-100 border">
-                            <source src="images/GameofLife.mov" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
+                <!-- Project Overview -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white project-overview">
+                        <div class="card-body">
+                            <h2 class="card-title">Project Overview</h2>
+                            <p><strong class="date-text">Date:</strong> May 20th, 2023</p>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <ul>
+                                        <li>Conway's Game of Life is a zero-player game that simulates the evolution of cells based on initial conditions.</li>
+                                        <li>Implemented in C++ using the FLTK library for a modern, interactive GUI.</li>
+                                        <li>Allows for custom patterns, random initialization, and real-time simulation control.</li>
+                                        <li>Built to demonstrate computational creativity and logic through cellular automata.</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="preview-image-container" onclick="openVideoModal('images/GameofLife.mov')">
+                                        <video class="preview-image img-fluid rounded" autoplay loop muted >
+                                            <source src="images/GameofLife.mov" type="video/mp4">
+                                        </video>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
                 <!-- Rules Section -->
-                <div class="col-md-12 mb-4">
-                    <h2>Rules of Conway's Game of Life</h2>
-                    <p>
-                        Conway's Game of Life is governed by a simple set of rules that determine the evolution of cells in the grid. These rules simulate real-life processes like survival, reproduction, and death:
-                    </p>
-                    <ol>
-                        <li>
-                            <strong>Underpopulation:</strong> Any live cell with fewer than two live neighbors dies, as if caused by underpopulation.
-                        </li>
-                        <li>
-                            <strong>Survival:</strong> Any live cell with two or three live neighbors survives to the next generation.
-                        </li>
-                        <li>
-                            <strong>Overpopulation:</strong> Any live cell with more than three live neighbors dies, as if by overpopulation.
-                        </li>
-                        <li>
-                            <strong>Reproduction:</strong> Any dead cell with exactly three live neighbors becomes a live cell, as if by reproduction.
-                        </li>
-                    </ol>
-                    <p>
-                        The game is played in iterations (generations), with the grid updating simultaneously for all cells based on these rules.
-                    </p>
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Rules of Conway's Game of Life</h2>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p>Conway's Game of Life is governed by a simple set of rules that determine the evolution of cells in the grid:</p>
+                                    <ol>
+                                        <li><strong style="color: var(--neon-green)">Underpopulation:</strong> Any live cell with fewer than two live neighbors dies</li>
+                                        <li><strong style="color: var(--neon-green)">Survival:</strong> Any live cell with two or three live neighbors survives</li>
+                                        <li><strong style="color: var(--neon-green)">Overpopulation:</strong> Any live cell with more than three live neighbors dies</li>
+                                        <li><strong style="color: var(--neon-green)">Reproduction:</strong> Any dead cell with exactly three live neighbors becomes alive</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                
-
-                <!-- Code -->
-                <div class="col-md-12 mb-4">
-                    <h4>C++ Code</h4>
-                    <details>
-                        <summary style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">Click to view code</summary>
-                        <pre class="code"><code>
-#include &lt;FL/Fl.H>
-#include &lt;FL/Fl_Double_Window.H>
-#include &lt;FL/Fl_Button.H>
-#include &lt;FL/Fl_Light_Button.H>
-#include &lt;vector>
-#include &lt;iostream>
-#include &lt;cstdlib>
-#include &lt;ctime>
-
-class Life : public Fl_Double_Window {
-private:
-    std::vector<Fl_Button*> buttons;
-    std::vector<int> init_list;
-    std::vector<int> new_list;
-    Fl_Light_Button* start_button;
-    Fl_Button* reset_button;
-    Fl_Button* glider_button;
-    Fl_Button* random_button;
-    std::vector<int> not_border_list;
-    int generation;
-
-    // Predefined glider pattern centered
-    const std::vector<int> glider = {162, 243, 244, 164, 84};
-
-public:
-    Life(int width, int height) : Fl_Double_Window(width, height, "Conway's Game of Life") {
-        generation = 0;
-        std::srand(std::time(0)); // Initialize random seed
-        begin();
-
-        // Create grid buttons
-        for (int row = 0; row < 80; ++row) {
-            for (int col = 0; col < 80; ++col) {
-                auto* btn = new Fl_Button(col * 10, row * 10, 10, 10);
-                btn->box(FL_FLAT_BOX);
-                btn->color(FL_WHITE);
-                btn->callback(button_callback, this);
-                buttons.push_back(btn);
-                init_list.push_back(0);
-            }
-        }
-
-        // Create control buttons
-        start_button = new Fl_Light_Button(850, 50, 70, 40, "Start");
-        start_button->color(FL_GREEN);
-        start_button->callback(start_callback, this);
-
-        reset_button = new Fl_Button(850, 100, 70, 40, "Reset");
-        reset_button->color(FL_RED);
-        reset_button->callback(reset_callback, this);
-
-        glider_button = new Fl_Button(850, 150, 70, 40, "Glider");
-        glider_button->color(FL_CYAN);
-        glider_button->callback(glider_callback, this);
-
-        random_button = new Fl_Button(850, 200, 70, 40, "Random");
-        random_button->color(FL_YELLOW);
-        random_button->callback(random_callback, this);
-
-        // Define non-border cells
-        for (int i = 0; i < 6400; ++i) {
-            if (i > 80 && i < 6319 && i % 80 != 79 && i % 80 != 0) {
-                not_border_list.push_back(i);
-            }
-        }
-
-        end();
-    }
-
-    static void button_callback(Fl_Widget* w, void* data) {
-        auto* self = (Life*)data;
-        auto* btn = (Fl_Button*)w;
-        int index = std::distance(self->buttons.begin(), std::find(self->buttons.begin(), self->buttons.end(), btn));
-
-        if (self->not_border_list.end() != std::find(self->not_border_list.begin(), self->not_border_list.end(), index)) {
-            if (self->init_list[index] == 1) {
-                btn->color(FL_WHITE);
-                self->init_list[index] = 0;
-            }
-            else {
-                btn->color(FL_BLACK);
-                self->init_list[index] = 1;
-            }
-            btn->redraw();
-        }
-    }
-
-    static void start_callback(Fl_Widget* w, void* data) {
-        auto* self = (Life*)data;
-        if (self->start_button->value()) {
-            self->reset_button->deactivate();
-            self->glider_button->deactivate();
-            self->random_button->deactivate();
-            while (self->start_button->value()) {
-                self->simulate();
-                Fl::check();
-                Fl::wait(0.05); // Faster simulation
-            }
-        }
-        else {
-            self->reset_button->activate();
-            self->glider_button->activate();
-            self->random_button->activate();
-        }
-    }
-
-    static void reset_callback(Fl_Widget* w, void* data) {
-        auto* self = (Life*)data;
-        self->init_list.assign(6400, 0);
-        for (auto* btn : self->buttons) {
-            btn->color(FL_WHITE);
-            btn->redraw();
-        }
-        self->generation = 0;
-        std::cout << "Reset simulation!" << std::endl;
-    }
-
-    static void glider_callback(Fl_Widget* w, void* data) {
-        auto* self = (Life*)data;
-        for (int i : self->glider) {
-            self->init_list[i] = 1;
-            self->buttons[i]->color(FL_BLACK);
-            self->buttons[i]->redraw();
-        }
-        std::cout << "Glider pattern set!" << std::endl;
-    }
-
-    static void random_callback(Fl_Widget* w, void* data) {
-        auto* self = (Life*)data;
-        self->init_list.assign(6400, 0);
-        for (auto* btn : self->buttons) {
-            btn->color(FL_WHITE);
-        }
-
-        for (int i : self->not_border_list) {
-            if (std::rand() % 2) {
-                self->init_list[i] = 1;
-                self->buttons[i]->color(FL_BLACK);
-            }
-        }
-
-        for (auto* btn : self->buttons) {
-            btn->redraw();
-        }
-
-        std::cout << "Random pattern generated!" << std::endl;
-    }
-
-    void simulate() {
-        new_list.assign(6400, 0);
-        for (int i : not_border_list) {
-            int neighbors = init_list[i - 1] + init_list[i + 1] + init_list[i - 80] + init_list[i + 80] +
-                init_list[i - 81] + init_list[i - 79] + init_list[i + 79] + init_list[i + 81];
-
-            if (init_list[i] == 1) {
-                new_list[i] = (neighbors == 2 || neighbors == 3) ? 1 : 0;
-            }
-            else {
-                new_list[i] = (neighbors == 3) ? 1 : 0;
-            }
-        }
-
-        for (int i = 0; i < 6400; ++i) {
-            if (new_list[i] == 1) {
-                buttons[i]->color(FL_BLACK);
-            }
-            else {
-                buttons[i]->color(FL_WHITE);
-            }
-            buttons[i]->redraw();
-        }
-
-        init_list = new_list;
-        ++generation;
-        std::cout << "Generation: " << generation << std::endl;
-    }
-
-    void show_game() {
-        show();
-        Fl::run();
-    }
-};
-
-int main() {
-    Life game(1000, 800);
-    game.show_game();
-    return 0;
-}
-                        </code></pre>
-                    </details>
+                <!-- Code Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">C++ Source Code</h2>
+                            <p class="mb-4">
+                                <a href="https://github.com/LorenzoDeMarni/Programming-Projects/blob/main/life.cpp" 
+                                   class="btn btn-outline-light"
+                                   target="_blank">
+                                    <i class="fab fa-github"></i> View on GitHub
+                                </a>
+                            </p>
+                            
+                        </div>
+                    </div>
                 </div>
+
             </div>
-
+            
             <hr class="my-5">
 
             <!-- Navigation Links -->
@@ -385,11 +482,60 @@ int main() {
             <div class="container">
                 <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
                 <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2024 Lorenzo DeMarni Portfolio. All rights reserved.</p>
+                <p>&copy; 2023 Lorenzo DeMarni Portfolio. All rights reserved.</p>
+                <div>
+                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
+                </div>
             </div>
         </footer>
 
+        <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+        <div id="imageModal" class="image-modal" onclick="closeModal()">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+        <div id="videoModal" class="image-modal" onclick="closeVideoModal()">
+            <span class="modal-close">&times;</span>
+            <video class="modal-content video" controls autoplay loop>
+                <source src="" type="video/mp4">
+            </video>
+        </div>
+        <script>
+            function openModal(imageSrc) {
+                const modal = document.getElementById('imageModal');
+                const modalImg = document.getElementById('modalImage');
+                modal.style.display = "block";
+                modalImg.src = imageSrc;
+            }
+
+            function closeModal() {
+                document.getElementById('imageModal').style.display = "none";
+            }
+
+            function openVideoModal(videoSrc) {
+                const modal = document.getElementById('videoModal');
+                const modalVideo = modal.querySelector('video source');
+                modalVideo.src = videoSrc;
+                modal.querySelector('video').load(); // Reload video with new source
+                modal.style.display = "block";
+            }
+
+            function closeVideoModal() {
+                const modal = document.getElementById('videoModal');
+                const video = modal.querySelector('video');
+                video.pause(); // Pause the video when closing
+                modal.style.display = "none";
+            }
+
+            // Close modal with escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === "Escape") {
+                    closeModal();
+                    closeVideoModal();
+                }
+            });
+        </script>
     </body>
 </html>
- 
