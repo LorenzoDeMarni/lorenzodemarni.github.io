@@ -387,22 +387,27 @@
                 text-align: center;
                 width: 90%;
                 max-width: 800px;
+                max-height: 250px; /* Added to ensure containment within header */
+                overflow: hidden; /* Added to prevent overflow */
             }
 
             .typing-container {
                 display: inline-block;
                 position: relative;
+                max-width: 100%; /* Added to ensure text wrapping */
             }
 
             .typewriter-text {
                 display: inline-block;
                 color: white;
                 font-family: 'Fira Code', monospace;
-                font-size: 1.6rem;
-                line-height: 1.6;
+                font-size: clamp(1rem, 2vw, 1.6rem); /* Responsive font size */
+                line-height: 1.4;
                 margin: 0;
                 white-space: pre-wrap;
                 text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+                word-wrap: break-word; /* Added to ensure text wrapping */
+                max-width: 100%; /* Added to ensure text stays within container */
             }
         </style>
     </head>
@@ -457,7 +462,7 @@
                             <h2 class="card-title">Lorenzo DeMarni</h2>
                             <p class="text-muted"><span style="color: var(--neon-green)">🍝 Certified Italian</span> <img src="https://flagcdn.com/w320/it.png" alt="Italy Flag" width="20"></p>
                             <div class="queens-logo mt-2">
-                                <img src="images/smith-eng.png" alt="Queen's Smith School Logo" style="width: 300px; height: auto;">
+                                <img src="images/smith-eng.png" alt="Queen's Smith School Logo" style="width: 100%; max-width: 300px; height: auto;">
                             </div>
                         </div>
                     </div>
