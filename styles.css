@@ -147,6 +147,44 @@ p, li {
     box-shadow: 0 0 25px var(--neon-green-glow);
 }
 
+/* Custom card image aspect ratio */
+.card-img-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.card-img-top {
+    width: 100%;
+    object-fit: cover; /* This will maintain aspect ratio while covering the container */
+    object-position: center; /* Center the image */
+}
+
+/* Project cards in grid */
+.project-card-container {
+    width: 100%;
+    max-width: 400px; /* Limit max width to make cards smaller */
+    margin: 0 auto 2rem; /* Center cards and add bottom margin */
+}
+
+/* Mobile specific card spacing */
+@media (max-width: 767px) {
+    .project-card {
+        padding-left: 30px;
+        padding-right: 30px;
+        margin-bottom: 15px;
+    }
+    
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .card-img-top {
+        border-radius: 6px 6px 0 0;
+    }
+}
+
 /* Navigation styling */
 .navbar {
     background: var(--dark-grey-2) !important;
@@ -407,63 +445,4 @@ footer .text-light:hover {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
     word-wrap: break-word; /* Added to ensure text wrapping */
     max-width: 100%; /* Added to ensure text stays within container */
-}
-
-/* Project card image styling */
-.card-img-top {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover; /* Maintains aspect ratio while filling the container */
-    object-position: center; /* Centers the image */
-}
-
-/* Ensure consistent card sizing */
-.project-card .card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease;
-}
-
-.project-card .card:hover {
-    transform: translateY(-5px);
-    border-color: var(--neon-green-glow);
-    box-shadow: 0 0 25px var(--neon-green-glow);
-}
-
-.project-card .card-body {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.project-card .btn {
-    margin-top: auto;
-}
-
-/* Additional responsive adjustments */
-@media (max-width: 992px) {
-    .project-card .card-title {
-        font-size: 1.1rem;
-    }
-    
-    .project-card .card-text {
-        font-size: 0.9rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .project-card .card-title {
-        font-size: 1.2rem;
-    }
-    
-    .project-card .card-text {
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .card-img-top {
-        height: 240px;
-    }
 }
