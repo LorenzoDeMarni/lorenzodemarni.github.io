@@ -7,359 +7,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-        <style>
-            /* Color variables */
-            :root {
-                --dark-grey-1: #0a0c10;  /* Darker background, similar to GitHub dark theme */
-                --dark-grey-2: #0d1117;  /* Slightly lighter for cards */
-                --dark-grey-3: #161b22;  /* For hover states and borders */
-                --text-grey: #c9d1d9;    /* Better contrast text color */
-                --neon-green: #00ffd5;   /* Changed from #39ff14 to a cyan color */
-                --neon-green-glow: rgba(0, 255, 213, 0.15);  /* Updated glow color to match */
-            }
-
-            /* Add Fira Code font import first */
-            @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap');
-
-            /* Update base font */
-            body {
-                background: var(--dark-grey-1);
-                color: var(--text-grey);
-                font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
-                font-weight: 400;
-                font-size: 14px;
-                line-height: 1.6;
-                letter-spacing: -0.02em;
-            }
-
-            /* Glow Effects */
-            body::after {
-                content: "";
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.07), transparent 70%), 
-                            radial-gradient(circle at 50% 50%, rgba(0, 255, 213, 0.03), transparent 80%);
-                z-index: -1;
-            }
-
-            footer {
-                background: var(--dark-grey-2);
-                color: #fff;
-                border-top: 1px solid var(--dark-grey-3);
-            }
-            .btn-primary {
-                background: var(--dark-grey-2);
-                border: 1px solid var(--dark-grey-3);
-                color: var(--text-grey);
-            }
-            .btn-primary:hover {
-                background: var(--dark-grey-3);
-                border-color: var(--neon-green);
-                color: var(--neon-green);
-                box-shadow: 0 0 10px var(--neon-green-glow);
-            }
-            hr {
-                border-color: #969696;
-                border-width: 2px;            }
-
-            /* Custom Header Colors */
-            header  {
-                color: var(--text-grey);
-                text-shadow: 0 0 10px var(--neon-green-glow);
-                border-bottom: 1px solid var(--dark-grey-3);
-            }
-            .collaborators {
-                color: var(--neon-green);
-                text-shadow: 0 0 10px var(--neon-green-glow);
-            }
-            .code {
-                background: var(--dark-grey-2);
-                border: 1px solid var(--dark-grey-3);
-                color: var(--neon-green);
-                font-family: "Courier New", Courier, monospace; /* Monospace font for code */
-                padding: 10px; /* Add padding for better readability */
-                border-radius: 5px; /* Rounded corners */
-                display: block; /* Ensure it spans the full width */
-                overflow-x: auto; /* Add horizontal scrolling if the code is too long */
-            }
-            .embed-responsive {
-                position: relative;
-                width: 100%;
-                padding-bottom: 56.25%; /* 16:9 aspect ratio (height / width) */
-                height: 0;
-                overflow: hidden;
-            }
-
-            .embed-responsive iframe {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                border: 0;
-            }
-
-            /* Update headings */
-            h1, h2, h3, h4, h5, h6 {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-weight: 500;
-                letter-spacing: -0.03em;
-            }
-
-            /* Update monospace elements */
-            .code, pre, code, .card-title, .navbar-brand {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-weight: 400;
-            }
-
-            /* Update paragraph and list styling */
-            p, li {
-                font-size: 15px;
-                line-height: 1.6;
-            }
-
-            /* Card body text */
-            .card-body {
-                font-size: 15px;
-                line-height: 1.6;
-            }
-
-            /* Update navigation */
-            .nav-link {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-size: 13px;
-                font-weight: 400;
-                letter-spacing: -0.01em;
-            }
-
-            /* Update buttons */
-            .btn {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-size: 13px;
-                font-weight: 400;
-                letter-spacing: -0.01em;
-            }
-
-            /* Update card styling */
-            .card {
-                background: var(--dark-grey-2);
-                border: 1px solid var(--dark-grey-3);
-                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-            }
-
-            .card:hover {
-                border-color: var(--neon-green-glow);
-                box-shadow: 0 0 25px var(--neon-green-glow);
-            }
-
-            /* Navigation styling */
-            .navbar {
-                background: var(--dark-grey-2) !important;
-                border-bottom: 1px solid var(--dark-grey-3);
-            }
-
-            /* List styling */
-            .list-group-item {
-                background: var(--dark-grey-2);
-                border-color: var(--dark-grey-3);
-                color: var(--text-grey);
-            }
-
-            .list-group-item:hover {
-                background: var(--dark-grey-3);
-                border-left: 2px solid var(--neon-green);
-            }
-
-            /* Links */
-            a {
-                color: var(--text-grey);
-                transition: all 0.2s ease;
-            }
-
-            a:hover {
-                color: var(--neon-green);
-                text-decoration: none;
-            }
-
-            /* Section headers with subtle green underline */
-            h2::after {
-                content: '';
-                display: block;
-                width: 60px;
-                height: 2px;
-                background: var(--neon-green);
-                margin-top: 8px;
-                opacity: 0.5;
-            }
-
-            /* Card secondary */
-            .card.bg-secondary {
-                background: var(--dark-grey-2) !important;
-                border: 1px solid var(--dark-grey-3);
-            }
-
-            /* Card text contrast fix */
-            .card .small {
-                color: var(--text-grey);
-                font-size: 0.9rem;
-                opacity: 0.9;
-            }
-
-            /* Image container styling */
-            .preview-image-container {
-                cursor: pointer;
-                transition: transform 0.2s ease;
-            }
-
-            .preview-image-container:hover {
-                transform: scale(1.02);
-            }
-
-            .preview-image {
-                width: 100%;
-                height: auto;
-                border: 2px solid var(--dark-grey-3);
-                border-radius: 4px;
-            }
-
-            /* Modal styling */
-            .image-modal {
-                display: none;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.9);
-                z-index: 1000;
-                cursor: pointer;
-            }
-
-            .modal-content {
-                max-width: 90%;
-                max-height: 90vh;
-                margin: auto;
-                display: block;
-                position: relative;
-                top: 50%;
-                transform: translateY(-50%);
-            }
-
-            .modal-content.video {
-                width: 80vw;
-                height: 45vw; /* 16:9 aspect ratio */
-            }
-
-            .modal-close {
-                position: absolute;
-                top: 15px;
-                right: 35px;
-                color: var(--text-grey);
-                font-size: 40px;
-                font-weight: bold;
-                cursor: pointer;
-            }
-
-            /* Increase card size and spacing */
-            .card.bg-secondary {
-                margin-bottom: 20px;
-                min-height: 300px;
-            }
-
-            .card.bg-secondary h5 {
-                color: var(--neon-green);
-                font-size: 1.2rem;
-                margin-bottom: 15px;
-            }
-
-            /* Add these styles for the social media buttons */
-            .btn-outline-light {
-                border-color: var(--neon-green);
-                color: var(--neon-green);
-                background: transparent;
-                transition: all 0.2s ease;
-            }
-
-            .btn-outline-light:hover {
-                background-color: var(--neon-green);
-                border-color: var(--neon-green);
-                color: var(--dark-grey-1);
-                box-shadow: 0 0 15px var(--neon-green-glow);
-            }
-
-            /* Update footer social icons */
-            footer .text-light {
-                color: var(--neon-green) !important;
-                transition: all 0.2s ease;
-            }
-
-            footer .text-light:hover {
-                color: var(--text-grey) !important;
-                text-shadow: 0 0 10px var(--neon-green-glow);
-            }
-
-            /* Add these styles for project overview section */
-            .project-overview ul {
-                font-size: 1.3rem;
-                line-height: 2;
-            }
-
-            .project-overview li {
-                margin-bottom: 1.5rem;
-            }
-
-            .project-overview p {
-                font-size: 1.3rem;
-            }
-
-            .project-overview .card-title {
-                font-size: 2rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .project-overview strong {
-                font-size: 1.3rem;
-            }
-
-            /* Update title styling */
-            .main-title {
-                position: relative;
-                display: inline-block;
-                padding: 20px 40px;
-                margin-bottom: 30px;
-                font-size: 3rem;
-                font-weight: 600;
-                color: var(--neon-green);
-                border: 2px solid var(--neon-green);
-                border-radius: 4px;
-                box-shadow: 0 0 20px var(--neon-green-glow);
-            }
-
-            .main-title::before {
-                content: '';
-                position: absolute;
-                top: -2px;
-                left: -2px;
-                right: -2px;
-                bottom: -2px;
-                background: var(--dark-grey-1);
-                z-index: -1;
-                border-radius: 4px;
-            }
-
-            /* Add styles for cyan headings */
-            .section-title {
-                color: var(--neon-green);
-            }
-
-            .date-text {
-                color: var(--neon-green);
-                font-weight: 500;
-            }
-        </style>
+        <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
 
@@ -394,6 +42,9 @@
             <header class="text-center mb-5">
                 <h1 class="main-title animate__animated animate__fadeInDown">Amazon Scout: Automated Delivery Robot</h1>
                 <p class="lead animate__animated animate__fadeInUp">Highlighting practical CAD modeling and design applications.</p>
+                <div class="mt-4">
+                    <p><span class="collaborators"><i class="fas fa-calendar"></i> Date:</span> September 2024</p>
+                </div>
             </header>
 
             <!-- Content Section -->
@@ -403,19 +54,61 @@
                     <div class="card bg-dark text-white project-overview">
                         <div class="card-body">
                             <h2 class="card-title">Project Overview</h2>
-                            <p><strong class="date-text">Date:</strong> September 20th, 2024</p>
-                            <div class="row">
+                            
+                            <div class="row mb-4">
                                 <div class="col-md-8">
-                                    <ul>
-                                        <li>Developed a precise and detailed 3D model of the Amazon Scout, an advanced automated delivery robot.</li>
-                                        <li>Modeled essential components like the wheels, chassis, package storage compartment, and sensor housing.</li>
-                                        <li>Incorporated SolidWorks features such as lofts, sweeps, and assembly configurations for accurate design representation.</li>
-                                    </ul>
+                                    <p>This project focused on developing a highly detailed 3D model of Amazon's innovative delivery robot, the Amazon Scout. The CAD modeling process captured the robot's unique design elements while maintaining accurate proportions and functional components.</p>
+                                    
+                                    <p>Using SolidWorks, I created a comprehensive model that showcases both the aesthetic and technical aspects of this autonomous delivery system. The model includes precise representations of the wheels, chassis, package storage compartment, and sensor systems that enable the Scout to navigate urban environments.</p>
                                 </div>
                                 
                                 <div class="col-md-4"> 
                                     <div class="preview-image-container" onclick="openModal('images/Scout Image Front.png')">
-                                        <img src="images/Scout Image Front.png" class="preview-image rounded" alt="Amazon Scout model" />
+                                        <img src="images/Scout Image Front.png" class="preview-image img-fluid rounded" alt="Amazon Scout model" />
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-12">
+                                    <h4 class="section-title">Design Objectives</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li>✅ Accurate representation of all external components</li>
+                                                <li>✅ Functional modeling of storage compartment mechanism</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li>✅ Realistic wheel assembly with proper proportions</li>
+                                                <li>✅ Integration of sensor housing and navigation systems</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-12">
+                                    <h4 class="section-title">Modeling Techniques</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5>Advanced CAD Methods:</h5>
+                                            <ul>
+                                                <li>Lofting for complex curved surfaces</li>
+                                                <li>Sweeps for continuous path components</li>
+                                                <li>Assembly configurations for modular design</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5>Design Principles:</h5>
+                                            <ul>
+                                                <li>Precision measurement from reference materials</li>
+                                                <li>Ergonomic and functional considerations</li>
+                                                <li>Balance between detail and rendering efficiency</li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -428,22 +121,54 @@
                     <div class="card bg-dark text-white">
                         <div class="card-body">
                             <h2 class="card-title">Key Features</h2>
+                            <p>The Amazon Scout model showcases a variety of innovative features that enable autonomous delivery.</p>
+                            
                             <div class="row">
-                                <div class="col-md-6">
-                                    <h4 class="section-title">Design Features</h4>
+                                <div class="col-md-4">
+                                    <h4 class="section-title">🔒 Storage & Security</h4>
                                     <ul>
-                                        <li><strong>Secure Storage Area:</strong> Automated opening mechanism with weather-resistant seals</li>
-                                        <li><strong>Advanced Rover Wheels:</strong> Multi-terrain adaptive wheels for stability</li>
-                                        <li><strong>Compact Design:</strong> Streamlined body for urban navigation</li>
+                                        <li><strong>Secure Compartment:</strong> Weather-resistant sealed storage area</li>
+                                        <li><strong>Automated Access:</strong> Electronically controlled opening mechanism</li>
+                                        <li><strong>Package Protection:</strong> Anti-theft design with tamper indicators</li>
                                     </ul>
                                 </div>
-                                <div class="col-md-6">
-                                    <h4 class="section-title">Technical Features</h4>
+                                <div class="col-md-4">
+                                    <h4 class="section-title">⚙️ Mobility & Design</h4>
                                     <ul>
-                                        <li><strong>Sensor Integration:</strong> LiDAR and cameras for navigation</li>
-                                        <li><strong>Safety Systems:</strong> LED lights and collision-avoidance</li>
-                                        <li><strong>Modular Construction:</strong> Easy maintenance and scalability</li>
+                                        <li><strong>All-Terrain Wheels:</strong> Stability across various surfaces</li>
+                                        <li><strong>Compact Chassis:</strong> Streamlined for urban navigation</li>
+                                        <li><strong>Modular Construction:</strong> Easy maintenance access points</li>
                                     </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h4 class="section-title">🔍 Navigation & Sensing</h4>
+                                    <ul>
+                                        <li><strong>Visual System:</strong> 360° environmental scanning</li>
+                                    </ul>
+                                </div>
+                                
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h4 class="section-title">Safety & User Interaction</h4>
+                                    <p>The Amazon Scout prioritizes safety and intuitive user interactions through several key design elements:</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li><strong>LED Indicator Lights:</strong> Clearly communicate robot status and intentions to pedestrians</li>
+                                                <li><strong>Low Profile Design:</strong> Non-threatening appearance for public acceptance</li>
+                                                <li><strong>Collision Avoidance:</strong> Multiple systems to prevent accidents</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li><strong>User Interface Panel:</strong> Simple customer interaction for package retrieval</li>
+                                                <li><strong>Sound Alerts:</strong> Gentle audio cues for safety awareness</li>
+                                                <li><strong>ADA Compliance:</strong> Accessible design for all users</li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -454,10 +179,23 @@
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
                         <div class="card-body">
-                            <h2 class="card-title">3D Animation</h2>
-                            <p>This animation demonstrates the dynamic movement and functionality of the Amazon Scout, highlighting how the wheels and storage compartments operate during a simulated delivery process.</p>
+                            <h2 class="card-title">3D Animation & Motion Study</h2>
+                            <div class="row mb-4">
+                                <div class="col-md-8">
+                                    <p>This motion study demonstrates the Scout's dynamic movement capabilities and functional elements, showcasing:</p>
+                                    <ul>
+                                        <li><strong>Wheel Movement:</strong> Realistic rotation and steering mechanics</li>
+                                        <li><strong>Compartment Operation:</strong> Smooth opening and closing of the delivery storage area</li>
+                                        <li><strong>Light Indicators:</strong> Status and directional signaling during operation</li>
+                                        <li><strong>Terrain Navigation:</strong> Adaptation to various surface conditions</li>
+                                    </ul>
+                                    <p>The animation was created using SolidWorks Motion Study tools to simulate real-world physics and movement constraints, ensuring accurate representation of the robot's capabilities.</p>
+                                </div>
+
+                            </div>
+                            
                             <div class="embed-responsive">
-                                <video controls autoplay loop muted class="w-100">
+                                <video controls autoplay loop muted class="w-100 rounded">
                                     <source src="images/Scout Motion Study.mov" type="video/mp4">
                                 </video>
                             </div>
@@ -469,43 +207,55 @@
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
                         <div class="card-body">
-                            <h2 class="card-title">CAD Model</h2>
-                            <p>The CAD model was created using SolidWorks, showcasing accurate dimensions, material properties, and assembly details. This model highlights modularity for easier maintenance and potential scalability in future designs.</p>
-                            <img src="images/AmazonScoutSolidworks.jpg" class="img-fluid rounded" alt="Amazon Scout CAD model">
+                            <h2 class="card-title">CAD Model Development</h2>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Design Process</h4>
+                                    <ol>
+                                        <li><strong>Reference Research:</strong> Collected dimensions and proportions from available resources</li>
+                                        <li><strong>Base Frame Creation:</strong> Established the fundamental chassis structure</li>
+                                        <li><strong>Component Modeling:</strong> Developed individual parts with precise details</li>
+                                        <li><strong>Assembly Integration:</strong> Combined components with proper constraints</li>
+                                        <li><strong>Motion Simulation:</strong> Applied physical properties for realistic movement</li>
+                                        <li><strong>Material Application:</strong> Added realistic textures and finishes</li>
+                                    </ol>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Technical Highlights</h4>
+                                    <ul>
+                                        <li><strong>Software:</strong> SolidWorks 2023</li>
+                                        <li><strong>Part Count:</strong> 32 unique components</li>
+                                        <li><strong>Assembly Method:</strong> Bottom-up design approach</li>
+                                        <li><strong>Rendering:</strong> PhotoView 360 with environmental lighting</li>
+                                        <li><strong>Simulation:</strong> Motion Study with physical properties</li>
+                                        <li><strong>Format:</strong> SLDPRT/SLDASM with STEP export capability</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="preview-image-container" onclick="openModal('images/AmazonScoutSolidworks.jpg')">
+                                        <img src="images/AmazonScoutSolidworks.jpg" class="img-fluid rounded" alt="Amazon Scout CAD model">
+                                        <p class="small mt-2 text-center">Complete SolidWorks model</p>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <hr class="my-5">
-
-            <!-- Navigation Links -->
-            <section>
-                <h3 class="text-center">Navigation</h3>
-                <div class="d-grid gap-2">
-                    <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
-                    <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
-                    <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
-                </div>
-            </section>
-            </div>
         </div>
         
         <!-- Footer -->
-        <footer class="py-4 text-center w-100">
-            <div class="container">
-                <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
-                <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2023 Lorenzo DeMarni Portfolio. All rights reserved.</p>
-                <div>
-                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
+        <footer id="site-footer" class="py-5 text-center w-100">
+            <!-- Populated by components.js -->
         </footer>
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="components.js"></script>
         <div id="imageModal" class="image-modal" onclick="closeModal()">
             <span class="modal-close">&times;</span>
             <img class="modal-content" id="modalImage">

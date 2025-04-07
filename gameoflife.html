@@ -7,359 +7,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-        <style>
-            /* Color variables */
-            :root {
-                --dark-grey-1: #0a0c10;  /* Darker background, similar to GitHub dark theme */
-                --dark-grey-2: #0d1117;  /* Slightly lighter for cards */
-                --dark-grey-3: #161b22;  /* For hover states and borders */
-                --text-grey: #c9d1d9;    /* Better contrast text color */
-                --neon-green: #00ffd5;   /* Changed from #39ff14 to a cyan color */
-                --neon-green-glow: rgba(0, 255, 213, 0.15);  /* Updated glow color to match */
-            }
-
-            /* Add Fira Code font import first */
-            @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap');
-
-            /* Update base font */
-            body {
-                background: var(--dark-grey-1);
-                color: var(--text-grey);
-                font-family: 'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace;
-                font-weight: 400;
-                font-size: 14px;
-                line-height: 1.6;
-                letter-spacing: -0.02em;
-            }
-
-            /* Glow Effects */
-            body::after {
-                content: "";
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: radial-gradient(circle at 50% 50%, rgba(13, 126, 126, 0.07), transparent 70%), 
-                            radial-gradient(circle at 50% 50%, rgba(0, 255, 213, 0.03), transparent 80%);
-                z-index: -1;
-            }
-
-            footer {
-                background: var(--dark-grey-2);
-                color: #fff;
-                border-top: 1px solid var(--dark-grey-3);
-            }
-            .btn-primary {
-                background: var(--dark-grey-2);
-                border: 1px solid var(--dark-grey-3);
-                color: var(--text-grey);
-            }
-            .btn-primary:hover {
-                background: var(--dark-grey-3);
-                border-color: var(--neon-green);
-                color: var(--neon-green);
-                box-shadow: 0 0 10px var(--neon-green-glow);
-            }
-            hr {
-                border-color: #969696;
-                border-width: 2px;            }
-
-            /* Custom Header Colors */
-            header  {
-                color: var(--text-grey);
-                text-shadow: 0 0 10px var(--neon-green-glow);
-                border-bottom: 1px solid var(--dark-grey-3);
-            }
-            .collaborators {
-                color: var(--neon-green);
-                text-shadow: 0 0 10px var(--neon-green-glow);
-            }
-            .code {
-                background: var(--dark-grey-2);
-                border: 1px solid var(--dark-grey-3);
-                color: var(--neon-green);
-                font-family: "Courier New", Courier, monospace; /* Monospace font for code */
-                padding: 10px; /* Add padding for better readability */
-                border-radius: 5px; /* Rounded corners */
-                display: block; /* Ensure it spans the full width */
-                overflow-x: auto; /* Add horizontal scrolling if the code is too long */
-            }
-            .embed-responsive {
-                position: relative;
-                width: 100%;
-                padding-bottom: 56.25%; /* 16:9 aspect ratio (height / width) */
-                height: 0;
-                overflow: hidden;
-            }
-
-            .embed-responsive iframe {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                border: 0;
-            }
-
-            /* Update headings */
-            h1, h2, h3, h4, h5, h6 {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-weight: 500;
-                letter-spacing: -0.03em;
-            }
-
-            /* Update monospace elements */
-            .code, pre, code, .card-title, .navbar-brand {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-weight: 400;
-            }
-
-            /* Update paragraph and list styling */
-            p, li {
-                font-size: 15px;
-                line-height: 1.6;
-            }
-
-            /* Card body text */
-            .card-body {
-                font-size: 15px;
-                line-height: 1.6;
-            }
-
-            /* Update navigation */
-            .nav-link {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-size: 13px;
-                font-weight: 400;
-                letter-spacing: -0.01em;
-            }
-
-            /* Update buttons */
-            .btn {
-                font-family: 'Fira Code', 'Cascadia Code', monospace;
-                font-size: 13px;
-                font-weight: 400;
-                letter-spacing: -0.01em;
-            }
-
-            /* Update card styling */
-            .card {
-                background: var(--dark-grey-2);
-                border: 1px solid var(--dark-grey-3);
-                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-            }
-
-            .card:hover {
-                border-color: var(--neon-green-glow);
-                box-shadow: 0 0 25px var(--neon-green-glow);
-            }
-
-            /* Navigation styling */
-            .navbar {
-                background: var(--dark-grey-2) !important;
-                border-bottom: 1px solid var(--dark-grey-3);
-            }
-
-            /* List styling */
-            .list-group-item {
-                background: var(--dark-grey-2);
-                border-color: var(--dark-grey-3);
-                color: var(--text-grey);
-            }
-
-            .list-group-item:hover {
-                background: var(--dark-grey-3);
-                border-left: 2px solid var(--neon-green);
-            }
-
-            /* Links */
-            a {
-                color: var(--text-grey);
-                transition: all 0.2s ease;
-            }
-
-            a:hover {
-                color: var(--neon-green);
-                text-decoration: none;
-            }
-
-            /* Section headers with subtle green underline */
-            h2::after {
-                content: '';
-                display: block;
-                width: 60px;
-                height: 2px;
-                background: var(--neon-green);
-                margin-top: 8px;
-                opacity: 0.5;
-            }
-
-            /* Card secondary */
-            .card.bg-secondary {
-                background: var(--dark-grey-2) !important;
-                border: 1px solid var(--dark-grey-3);
-            }
-
-            /* Card text contrast fix */
-            .card .small {
-                color: var(--text-grey);
-                font-size: 0.9rem;
-                opacity: 0.9;
-            }
-
-            /* Image container styling */
-            .preview-image-container {
-                cursor: pointer;
-                transition: transform 0.2s ease;
-            }
-
-            .preview-image-container:hover {
-                transform: scale(1.02);
-            }
-
-            .preview-image {
-                width: 100%;
-                height: auto;
-                border: 2px solid var(--dark-grey-3);
-                border-radius: 4px;
-            }
-
-            /* Modal styling */
-            .image-modal {
-                display: none;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.9);
-                z-index: 1000;
-                cursor: pointer;
-            }
-
-            .modal-content {
-                max-width: 90%;
-                max-height: 90vh;
-                margin: auto;
-                display: block;
-                position: relative;
-                top: 50%;
-                transform: translateY(-50%);
-            }
-
-            .modal-content.video {
-                width: 80vw;
-                height: 45vw; /* 16:9 aspect ratio */
-            }
-
-            .modal-close {
-                position: absolute;
-                top: 15px;
-                right: 35px;
-                color: var(--text-grey);
-                font-size: 40px;
-                font-weight: bold;
-                cursor: pointer;
-            }
-
-            /* Increase card size and spacing */
-            .card.bg-secondary {
-                margin-bottom: 20px;
-                min-height: 300px;
-            }
-
-            .card.bg-secondary h5 {
-                color: var(--neon-green);
-                font-size: 1.2rem;
-                margin-bottom: 15px;
-            }
-
-            /* Add these styles for the social media buttons */
-            .btn-outline-light {
-                border-color: var(--neon-green);
-                color: var(--neon-green);
-                background: transparent;
-                transition: all 0.2s ease;
-            }
-
-            .btn-outline-light:hover {
-                background-color: var(--neon-green);
-                border-color: var(--neon-green);
-                color: var(--dark-grey-1);
-                box-shadow: 0 0 15px var(--neon-green-glow);
-            }
-
-            /* Update footer social icons */
-            footer .text-light {
-                color: var(--neon-green) !important;
-                transition: all 0.2s ease;
-            }
-
-            footer .text-light:hover {
-                color: var(--text-grey) !important;
-                text-shadow: 0 0 10px var(--neon-green-glow);
-            }
-
-            /* Add these styles for project overview section */
-            .project-overview ul {
-                font-size: 1.3rem;
-                line-height: 2;
-            }
-
-            .project-overview li {
-                margin-bottom: 1.5rem;
-            }
-
-            .project-overview p {
-                font-size: 1.3rem;
-            }
-
-            .project-overview .card-title {
-                font-size: 2rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .project-overview strong {
-                font-size: 1.3rem;
-            }
-
-            /* Update title styling */
-            .main-title {
-                position: relative;
-                display: inline-block;
-                padding: 20px 40px;
-                margin-bottom: 30px;
-                font-size: 3rem;
-                font-weight: 600;
-                color: var(--neon-green);
-                border: 2px solid var(--neon-green);
-                border-radius: 4px;
-                box-shadow: 0 0 20px var(--neon-green-glow);
-            }
-
-            .main-title::before {
-                content: '';
-                position: absolute;
-                top: -2px;
-                left: -2px;
-                right: -2px;
-                bottom: -2px;
-                background: var(--dark-grey-1);
-                z-index: -1;
-                border-radius: 4px;
-            }
-
-            /* Add styles for cyan headings */
-            .section-title {
-                color: var(--neon-green);
-            }
-
-            .date-text {
-                color: var(--neon-green);
-                font-weight: 500;
-            }
-        </style>
+        <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
 
@@ -394,6 +42,9 @@
             <header class="text-center mb-5">
                 <h1 class="main-title animate__animated animate__fadeInDown">Conway's Game of Life</h1>
                 <p class="lead animate__animated animate__fadeInUp">A mesmerizing simulation of automated cell evolution, exploring the principles of life and evolution in a grid.</p>
+                <div class="mt-4">
+                    <p><span class="collaborators"><i class="fas fa-calendar"></i> Date:</span> May 2023</p>
+                </div>
             </header>
 
             <!-- Content Section -->
@@ -403,22 +54,38 @@
                     <div class="card bg-dark text-white project-overview">
                         <div class="card-body">
                             <h2 class="card-title">Project Overview</h2>
-                            <p><strong class="date-text">Date:</strong> May 20th, 2023</p>
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <ul>
-                                        <li>Conway's Game of Life is a zero-player game that simulates the evolution of cells based on initial conditions.</li>
-                                        <li>Implemented in C++ using the FLTK library for a modern, interactive GUI.</li>
-                                        <li>Allows for custom patterns, random initialization, and real-time simulation control.</li>
-                                        <li>Built to demonstrate computational creativity and logic through cellular automata.</li>
-                                    </ul>
+                            <div class="row mb-4">
+                                <div class="col-md-7">
+                                    <p>Conway's Game of Life is a cellular automaton simulation where cells live, die, or reproduce based on simple rules. This C++ implementation with FLTK creates a visually striking representation of emergent complexity and self-organizing patterns from simple rules.</p>
+                                    
+                                    <div class="row mt-3">
+                                        <div class="col-md-6">
+                                            <h4 class="section-title">🧬 Simulation Features</h4>
+                                            <ul>
+                                                <li><strong>Pattern Library:</strong> Classic patterns like Glider, Pulsar</li>
+                                                <li><strong>Simulation Controls:</strong> Play, pause, step, reset</li>
+                                                <li><strong>Speed Control:</strong> Adjustable simulation speed</li>
+                                                <li><strong>Interactive Grid:</strong> Click to toggle cells on/off</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h4 class="section-title">💡 Technical Learning</h4>
+                                            <ul>
+                                                <li>Cellular automata principles</li>
+                                                <li>2D grid-based simulations</li>
+                                                <li>State machine implementation</li>
+                                                <li>Real-time visualization</li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-5">
                                     <div class="preview-image-container" onclick="openVideoModal('images/GameofLife.mov')">
-                                        <video class="preview-image img-fluid rounded" autoplay loop muted >
+                                        <video class="preview-image img-fluid rounded" autoplay loop muted style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); border-radius: 8px;">
                                             <source src="images/GameofLife.mov" type="video/mp4">
                                         </video>
                                     </div>
+                                    <p class="small mt-2 text-center">Simulation showing pattern evolution and emergent complexity</p>
                                 </div>
                             </div>
                         </div>
@@ -429,69 +96,214 @@
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
                         <div class="card-body">
-                            <h2 class="card-title">Rules of Conway's Game of Life</h2>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <p>Conway's Game of Life is governed by a simple set of rules that determine the evolution of cells in the grid:</p>
-                                    <ol>
-                                        <li><strong style="color: var(--neon-green)">Underpopulation:</strong> Any live cell with fewer than two live neighbors dies</li>
-                                        <li><strong style="color: var(--neon-green)">Survival:</strong> Any live cell with two or three live neighbors survives</li>
-                                        <li><strong style="color: var(--neon-green)">Overpopulation:</strong> Any live cell with more than three live neighbors dies</li>
-                                        <li><strong style="color: var(--neon-green)">Reproduction:</strong> Any dead cell with exactly three live neighbors becomes alive</li>
-                                    </ol>
+                            <h2 class="card-title">Cellular Automaton Rules</h2>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <p>Conway's Game of Life operates on a grid where each cell follows these four fundamental rules:</p>
+                                    <div class="card bg-secondary p-3 mb-3">
+                                        <ol style="color: var(--text-grey);">
+                                            <li><strong style="color: var(--neon-green)">Underpopulation:</strong> <span style="color: var(--text-grey);">Any live cell with fewer than two live neighbors dies</span></li>
+                                            <li><strong style="color: var(--neon-green)">Survival:</strong> <span style="color: var(--text-grey);">Any live cell with two or three live neighbors survives</span></li>
+                                            <li><strong style="color: var(--neon-green)">Overpopulation:</strong> <span style="color: var(--text-grey);">Any live cell with more than three live neighbors dies</span></li>
+                                            <li><strong style="color: var(--neon-green)">Reproduction:</strong> <span style="color: var(--text-grey);">Any dead cell with exactly three live neighbors becomes alive</span></li>
+                                        </ol>
+                                    </div>
+                                    <p>These simple rules create complex emergent behaviors including stable patterns, oscillators, and gliders that appear to move across the grid.</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">Notable Patterns</h4>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <div class="card bg-secondary p-2 mb-2">
+                                                <h5>Still Life</h5>
+                                                <ul class="mb-0">
+                                                    <li style="color: var(--text-grey);">Block</li>
+                                                    <li style="color: var(--text-grey);">Beehive</li>
+                                                    <li style="color: var(--text-grey);">Loaf</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="card bg-secondary p-2 mb-2">
+                                                <h5>Oscillators</h5>
+                                                <ul class="mb-0">
+                                                    <li style="color: var(--text-grey);">Blinker</li>
+                                                    <li style="color: var(--text-grey);">Toad</li>
+                                                    <li style="color: var(--text-grey);">Pulsar</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="card bg-secondary p-2 mb-2">
+                                                <h5>Spaceships</h5>
+                                                <ul class="mb-0">
+                                                    <li style="color: var(--text-grey);">Glider</li>
+                                                    <li style="color: var(--text-grey);">Lightweight ship</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="card bg-secondary p-2 mb-2">
+                                                <h5>Methuselahs</h5>
+                                                <ul class="mb-0">
+                                                    <li style="color: var(--text-grey);">R-pentomino</li>
+                                                    <li style="color: var(--text-grey);">Diehard</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Code Section -->
+                <!-- Pattern Evolution Section - replaces Ghost AI -->
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
                         <div class="card-body">
-                            <h2 class="card-title">C++ Source Code</h2>
-                            <p class="mb-4">
-                                <a href="https://github.com/LorenzoDeMarni/Programming-Projects/blob/main/life.cpp" 
-                                   class="btn btn-outline-light"
-                                   target="_blank">
-                                    <i class="fab fa-github"></i> View on GitHub
-                                </a>
-                            </p>
-                            
+                            <h2 class="card-title">Pattern Evolution</h2>
+                            <div class="row mb-4">
+                                <div class="col-md-7">
+                                    <p>The Game of Life creates fascinating emergent behaviors from simple rules. Patterns evolve in surprising ways:</p>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card bg-secondary p-3 mb-3">
+                                                <h5 style="color: var(--neon-green);">Stabilization</h5>
+                                                <p class="small mb-0" style="color: var(--text-grey);">Many random patterns eventually stabilize into collections of still lifes and oscillators after sufficient generations.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card bg-secondary p-3 mb-3">
+                                                <h5 style="color: var(--neon-green);">Extinction</h5>
+                                                <p class="small mb-0" style="color: var(--text-grey);">Some patterns completely disappear after several generations due to underpopulation or overcrowding.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card bg-secondary p-3 mb-3">
+                                                <h5 style="color: var(--neon-green);">Growth</h5>
+                                                <p class="small mb-0" style="color: var(--text-grey);">Certain patterns like the "R-pentomino" grow extensively, creating many gliders and other structures before stabilizing.</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card bg-secondary p-3 mb-3">
+                                                <h5 style="color: var(--neon-green);">Self-Replication</h5>
+                                                <p class="small mb-0" style="color: var(--text-grey);">Some complex patterns can create copies of themselves, demonstrating primitive self-replication behavior.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-5">
+                                    <h4 class="section-title mb-3">Generation Update Logic</h4>
+                                    <div class="code-container p-3 mb-3" style="background-color: #1e1e1e; border-radius: 8px; height: 230px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.5; box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);">
+                                        <pre style="color: #d4d4d4; margin: 0;"><span style="color: #569cd6;">int</span> <span style="color: #dcdcaa;">count_neighbors</span>(<span style="color: #569cd6;">int</span> row, <span style="color: #569cd6;">int</span> col) {
+  <span style="color: #569cd6;">int</span> count = 0;
+  
+  <span style="color: #6a9955;">// Check all 8 neighboring cells</span>
+  <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i = -1; i <= 1; i++) {
+    <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> j = -1; j <= 1; j++) {
+      <span style="color: #c586c0;">if</span> (i == 0 && j == 0) <span style="color: #c586c0;">continue</span>; <span style="color: #6a9955;">// Skip self</span>
+      
+      <span style="color: #569cd6;">int</span> r = row + i;
+      <span style="color: #569cd6;">int</span> c = col + j;
+      
+      <span style="color: #6a9955;">// Check boundary conditions</span>
+      <span style="color: #c586c0;">if</span> (r >= 0 && r < GRID_SIZE && 
+          c >= 0 && c < GRID_SIZE) {
+        <span style="color: #c586c0;">if</span> (grid[r][c]) count++;
+      }
+    }
+  }
+  
+  <span style="color: #c586c0;">return</span> count;
+}</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Implementation Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Implementation Details</h2>
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h4 class="section-title">🔍 Core Algorithm</h4>
+                                    <div class="code-container p-3 mb-3" style="background-color: #1e1e1e; border-radius: 8px; height: 200px; overflow-y: auto; font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.5; box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);">
+                                        <pre style="color: #d4d4d4; margin: 0;"><span style="color: #569cd6;">void</span> <span style="color: #dcdcaa;">evolve_generation</span>() {
+  <span style="color: #6a9955;">// Create a copy of the current grid</span>
+  <span style="color: #569cd6;">bool</span> temp_grid[GRID_SIZE][GRID_SIZE];
+  <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i = <span style="color: #b5cea8;">0</span>; i < GRID_SIZE; i++) {
+    <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> j = <span style="color: #b5cea8;">0</span>; j < GRID_SIZE; j++) {
+      <span style="color: #569cd6;">int</span> neighbors = <span style="color: #dcdcaa;">count_neighbors</span>(i, j);
+      
+      <span style="color: #c586c0;">if</span> (grid[i][j]) { <span style="color: #6a9955;">// Cell is alive</span>
+        temp_grid[i][j] = (neighbors == <span style="color: #b5cea8;">2</span> || neighbors == <span style="color: #b5cea8;">3</span>);
+      } <span style="color: #c586c0;">else</span> { <span style="color: #6a9955;">// Cell is dead</span>
+        temp_grid[i][j] = (neighbors == <span style="color: #b5cea8;">3</span>);
+      }
+    }
+  }
+  
+  <span style="color: #6a9955;">// Update the main grid</span>
+  <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i = <span style="color: #b5cea8;">0</span>; i < GRID_SIZE; i++) {
+    <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> j = <span style="color: #b5cea8;">0</span>; j < GRID_SIZE; j++) {
+      grid[i][j] = temp_grid[i][j];
+    }
+  }
+}</pre>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">⚙️ Technical Details</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5>Development Tools:</h5>
+                                            <ul>
+                                                <li><strong>C++17</strong> for core logic</li>
+                                                <li><strong>FLTK 1.3.7</strong> for UI</li>
+                                                <li><strong>CMake</strong> for build system</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5>Key Components:</h5>
+                                            <ul>
+                                                <li>Double-buffered grid for state updates</li>
+                                                <li>Timed callback for animation</li>
+                                                <li>Efficient neighborhood counting</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 text-center">
+                                        <a href="https://github.com/LorenzoDeMarni/conway-s_game_of_life" 
+                                           class="btn btn-outline-light"
+                                           target="_blank">
+                                            <i class="fab fa-github"></i> View Full Source Code on GitHub
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
             </div>
             
-            <hr class="my-5">
-
-            <!-- Navigation Links -->
-            <section>
-                <h3 class="text-center">Navigation</h3>
-                <div class="d-grid gap-2">
-                    <a href="index.html" class="btn btn-primary btn-wide">Profile</a>
-                    <a href="projects.html" class="btn btn-primary btn-wide">Projects</a>
-                    <a href="programming.html" class="btn btn-primary btn-wide">Programming</a>
-                </div>
-            </section>
         </div>
 
         <!-- Footer -->
-        <footer class="py-4 text-center w-100">
-            <div class="container">
-                <p>Phone: <a href="tel:+17789982664" class="text-light">1+ 778 998 2664</a></p>
-                <p>Email: <a href="mailto:lorenzodemarni123@gmail.com" class="text-light">lorenzodemarni123@gmail.com</a></p>
-                <p>&copy; 2023 Lorenzo DeMarni Portfolio. All rights reserved.</p>
-                <div>
-                    <a href="https://github.com/LorenzoDeMarni" class="text-light me-3"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="text-light"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
+        <footer id="site-footer" class="py-5 text-center w-100">
+            <!-- Populated by components.js -->
         </footer>
 
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="components.js"></script>
         <div id="imageModal" class="image-modal" onclick="closeModal()">
             <span class="modal-close">&times;</span>
             <img class="modal-content" id="modalImage">
