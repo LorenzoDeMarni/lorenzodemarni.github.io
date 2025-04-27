@@ -21,8 +21,7 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
-                        <li class="nav-item"><a class="nav-link" href="programming.html">Programming</a></li>
+                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
                     </ul>
                     <div class="d-flex">
                         <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
@@ -41,9 +40,9 @@
             <!-- Header Section -->
             <header class="text-center mb-5">
                 <h1 class="main-title animate__animated animate__fadeInDown">Walking vs. Jumping Activity Classifier</h1>
-                <p class="lead animate__animated animate__fadeInUp">An Accelerometer-Based Machine Learning Project</p>
+                <p class="lead animate__animated animate__fadeInUp">Real-time movement classification using smartphone sensor data and ML algorithms</p>
                 <div class="mt-4">
-                    <p><span class="collaborators"><i class="fas fa-calendar"></i> Date:</span> March 2023</p>
+                    <p><span class="collaborators"><i class="fas fa-calendar"></i> Date:</span> March 2024</p>
                 </div>
             </header>
 
@@ -74,6 +73,49 @@
                     </div>
                 </div>
 
+                <!-- How It Works -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">How It Works</h2>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="section-title">📱 Data Collection</h4>
+                                    <ul>
+                                        <li>Smartphone accelerometer data is recorded using the Phyphox app</li>
+                                        <li>Data is stored in CSV format, capturing x, y, z, and absolute acceleration over time</li>
+                                        <li>Different movement patterns create distinctive acceleration signatures</li>
+                                    </ul>
+                                    
+                                    <h4 class="section-title mt-4">📊 Preprocessing & Features</h4>
+                                    <ul>
+                                        <li>Noise filtering using moving average filter</li>
+                                        <li>Segmentation: Data is split into 5-second windows</li>
+                                        <li>Extraction of statistical and time-domain features</li>
+                                        <li>Feature set includes mean, standard deviation, min/max, range, variance, median, RMS, kurtosis, skewness</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="section-title">🧠 Machine Learning Model</h4>
+                                    <ul>
+                                        <li>Logistic regression classifier implementation</li>
+                                        <li>90/10 train-test split for evaluation</li>
+                                        <li>Feature selection uses all four axes: x, y, z, and absolute acceleration</li>
+                                        <li>Analysis of accuracy, recall, and AUC-ROC curve</li>
+                                    </ul>
+                                    
+                                    <h4 class="section-title mt-4">🌐 Web & Desktop Deployment</h4>
+                                    <ul>
+                                        <li>Flask API hosted on Render for real-time classification</li>
+                                        <li>Tkinter-based desktop GUI for local file analysis</li>
+                                        <li>Selenium integration for live data scraping and classification</li>
+                                        <li>User-friendly interfaces with instant feedback</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Process Roadmap -->
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
@@ -84,7 +126,7 @@
                                 <div class="row mb-4">
                                     <div class="col-md-6">
                                         <h4 class="section-title">1. Raw Data Collection</h4>
-                                        <p>Raw accelerometer data captured using Phyphox app showing characteristic patterns for walking and jumping activities. Motion data includes x, y, z acceleration over time recorded with smartphone sensors.</p>
+                                        <p>Raw accelerometer data captured using Phyphox app showing characteristic patterns for walking and jumping activities. Motion data includes x, y, z, absolute acceleration over time recorded with smartphone sensors.</p>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="preview-image-container" onclick="openModal('images/raw_data.png')">
@@ -97,7 +139,7 @@
                                 <div class="row mb-4">
                                     <div class="col-md-6">
                                         <h4 class="section-title">2. Data Processing</h4>
-                                        <p>Application of noise filtering using rolling mean and segmentation of data into 5-second windows for feature extraction. HDF5 file format used for structured storage of raw, preprocessed, and segmented data.</p>
+                                        <p>Application of noise filtering using rolling mean and segmentation of data into 51-frame windows for feature extraction. HDF5 file format used for structured storage of raw, preprocessed, and segmented data.</p>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="preview-image-container" onclick="openModal('images/processed_data.png')">
@@ -110,11 +152,45 @@
                                 <div class="row mb-4">
                                     <div class="col-md-6">
                                         <h4 class="section-title">3. Feature Extraction & Analysis</h4>
-                                        <p>Extraction of statistical features including mean, standard deviation, min/max, range, variance, median, RMS, kurtosis, skewness. Distribution and importance of extracted features in classification decision-making.</p>
+                                        <p>Extraction of statistical features including mean, standard deviation, min/max, range, variance, median, RMS, kurtosis, skewness.</p>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="preview-image-container" onclick="openModal('images/feature_distribution.png')">
-                                            <img src="images/feature_distribution.png" class="preview-image img-fluid rounded" alt="Feature Distribution" />
+                                        <div class="preview-image-container" onclick="openModal('images/feature_extraction.png')">
+                                            <img src="images/feature_extraction.png" class="preview-image img-fluid rounded" alt="Feature Distribution" />
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Feature Extraction Code -->
+                                <div class="row mb-4">
+                                    <div class="col-md-12">
+                                        <div class="card bg-secondary p-3">
+                                            <h5 class="section-title">Feature Extraction Code</h5>
+                                            <pre class="code">
+<span class="code-comment"># Sample Python code for feature extraction</span>
+<span class="code-keyword">def</span> <span class="code-function">extract_features</span>(segment):
+    features = {}
+    
+    <span class="code-comment"># Extract features for all axes (x, y, z, abs)</span>
+    <span class="code-keyword">for</span> axis <span class="code-keyword">in</span> [<span class="code-string">'x'</span>, <span class="code-string">'y'</span>, <span class="code-string">'z'</span>, <span class="code-string">'abs'</span>]:
+        axis_data = segment[axis].values
+        
+        <span class="code-comment"># Basic statistics</span>
+        features[<span class="code-string">f'{axis}_mean'</span>] = np.mean(axis_data)
+        features[<span class="code-string">f'{axis}_std'</span>] = np.std(axis_data)
+        features[<span class="code-string">f'{axis}_min'</span>] = np.min(axis_data)
+        features[<span class="code-string">f'{axis}_max'</span>] = np.max(axis_data)
+        features[<span class="code-string">f'{axis}_range'</span>] = np.max(axis_data) - np.min(axis_data)
+        features[<span class="code-string">f'{axis}_var'</span>] = np.var(axis_data)
+        features[<span class="code-string">f'{axis}_median'</span>] = np.median(axis_data)
+        features[<span class="code-string">f'{axis}_rms'</span>] = np.sqrt(np.mean(np.square(axis_data)))
+        
+        <span class="code-comment"># Advanced statistics</span>
+        features[<span class="code-string">f'{axis}_kurtosis'</span>] = stats.kurtosis(axis_data)
+        features[<span class="code-string">f'{axis}_skew'</span>] = stats.skew(axis_data)
+    
+    <span class="code-keyword">return</span> features
+                                            </pre>
                                         </div>
                                     </div>
                                 </div>
@@ -124,6 +200,8 @@
                                     <div class="col-md-6">
                                         <h4 class="section-title">4. Model Training & Evaluation</h4>
                                         <p>Implementation of a Logistic Regression classifier with 90/10 train-test split for evaluation. Analysis using confusion matrix, accuracy, recall, and AUC-ROC curve to ensure model generalization.</p>
+                                    </div>
+                                    <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="preview-image-container" onclick="openModal('images/confusion_matrix.png')">
@@ -139,9 +217,15 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+
+                                <!-- Feature Importance -->
+                                <div class="row mb-4">
                                     <div class="col-md-6">
                                         <h4 class="section-title">5. Feature Importance & Deployment</h4>
-                                        <p>Identification of the most relevant features for classification and model deployment as a Flask API hosted on Render for global accessibility.</p>
+                                        <p>Visualization of the most influential features contributing to the model’s classification decisions.</p>
+                                    </div>
+                                    <div class="col-md-6">
                                         <div class="preview-image-container" onclick="openModal('images/feature_importance.png')">
                                             <img src="images/feature_importance.png" class="preview-image img-fluid rounded" alt="Feature Importance" />
                                         </div>
@@ -149,12 +233,16 @@
                                 </div>
                                 
                                 <!-- GUI & API Development -->
-                                <div class="row">
-                                    <div class="col-md-6">
+                                <div class="row mb-4">
+                                    <div class="col-md-9">
                                         <h4 class="section-title">6. GUI Development</h4>
                                         <p>Creation of a Tkinter-based desktop application for local classification of accelerometer data with real-time prediction display and user-friendly interface.</p>
                                     </div>
-                                    <div class="col-md-6">
+                                    
+                                </div>
+                                <!-- GUI & API Development -->
+                                <div class="row mb-6">
+                                    <div class="col-md-9">
                                         <h4 class="section-title">7. Live Motion Classification</h4>
                                         <p>Implementation of real-time motion detection using Selenium WebDriver to scrape data from the Phyphox app and apply ML classification dynamically.</p>
                                     </div>
@@ -182,7 +270,7 @@
                                     <h5 class="mt-3">📊 Feature Extraction</h5>
                                     <ul>
                                         <li>Extracted statistical features from segmented accelerometer data</li>
-                                        <li>Focus on absolute acceleration (m/s²) across x, y, and z axes</li>
+                                        <li>Includes all four axes: x, y, z, and absolute acceleration (m/s²)</li>
                                         <li>Features include mean, std, min/max, range, variance, median, RMS, kurtosis, skewness</li>
                                     </ul>
                                 </div>
@@ -244,16 +332,16 @@
                             <div class="row mt-4">
                                 <div class="col-md-12">
                                     <h4 class="section-title">5️⃣ Bonus: Live Motion Classification with Selenium</h4>
-                                    <h5>🎥 Real-Time Motion Detection</h5>
                                     <div class="row">
                                         <div class="col-md-6">
+                                            <h5>🎥 Real-Time Motion Detection</h5>
                                             <ul>
                                                 <li>Uses Selenium WebDriver to scrape data live from the Phyphox app</li>
-                                                <li>Captures x, y, z acceleration and applies ML classification</li>
+                                                <li>Captures x, y, z, and absolute acceleration and applies ML classification</li>
                                             </ul>
                                         </div>
                                         <div class="col-md-6">
-                                            <h5>🔄 Live Classification Pipeline:</h5>
+                                            <h5>🔄 Live Classification</h5>
                                             <ul>
                                                 <li>Scrapes accelerometer values in real-time</li>
                                                 <li>Segments incoming data into 5s windows</li>
@@ -263,82 +351,31 @@
                                             </ul>
                                         </div>
                                     </div>
+                                    
+                                    <!-- Added bonus video -->
+                                    <div class="row justify-content-center mt-4">
+                                        <div class="col-md-8">
+                                            <div class="embed-responsive">
+                                                <video controls autoplay loop muted class="w-100 rounded" style="max-width: 85%; margin: 0 auto; display: block;">
+                                                    <source src="images/Classifier_Bonus.mp4" type="video/mp4">
+                                                </video>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             
                             <div class="mt-4">
                                 <div class="card bg-secondary p-3">
                                     <h5 class="section-title">🧠 Implementation Details</h5>
-                                    <pre class="code text-wrap">
-# Sample Python code for feature extraction
-def extract_features(segment):
-    features = {}
-    # Basic statistics
-    features['mean'] = np.mean(segment)
-    features['std'] = np.std(segment)
-    features['min'] = np.min(segment)
-    features['max'] = np.max(segment)
-    features['range'] = np.max(segment) - np.min(segment)
-    features['var'] = np.var(segment)
-    features['median'] = np.median(segment)
-    features['rms'] = np.sqrt(np.mean(np.square(segment)))
-    
-    # Advanced statistics if length permits
-    if len(segment) > 5:
-        features['kurtosis'] = stats.kurtosis(segment)
-        features['skew'] = stats.skew(segment)
-    
-    return features
-                                    </pre>
+                                    <p>The feature extraction algorithm processes raw accelerometer data to create a rich set of statistical features for the machine learning model. The extracted features help distinguish between different movement patterns by capturing the characteristic signatures of walking and jumping activities.</p>
+                                    <p>This approach allows the model to learn important patterns without requiring deep learning techniques, providing accurate classification with minimal computational resources.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- How It Works -->
-                <div class="col-md-12 mb-5">
-                    <div class="card bg-dark text-white">
-                        <div class="card-body">
-                            <h2 class="card-title">How It Works</h2>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h4 class="section-title">📱 Data Collection</h4>
-                                    <ul>
-                                        <li>Smartphone accelerometer data is recorded using the Phyphox app</li>
-                                        <li>Data is stored in CSV format, capturing x, y, z acceleration over time</li>
-                                        <li>Different movement patterns create distinctive acceleration signatures</li>
-                                    </ul>
-                                    
-                                    <h4 class="section-title mt-4">📊 Preprocessing & Features</h4>
-                                    <ul>
-                                        <li>Noise filtering using moving average filter</li>
-                                        <li>Segmentation: Data is split into 5-second windows</li>
-                                        <li>Extraction of statistical and time-domain features</li>
-                                        <li>Feature set includes mean, standard deviation, min/max, range, variance, median, RMS, kurtosis, skewness</li>
-                                    </ul>
-                                </div>
-                                <div class="col-md-6">
-                                    <h4 class="section-title">🧠 Machine Learning Model</h4>
-                                    <ul>
-                                        <li>Logistic regression classifier implementation</li>
-                                        <li>90/10 train-test split for evaluation</li>
-                                        <li>Feature selection focuses on absolute acceleration values</li>
-                                        <li>Analysis of accuracy, recall, and AUC-ROC curve</li>
-                                    </ul>
-                                    
-                                    <h4 class="section-title mt-4">🌐 Web & Desktop Deployment</h4>
-                                    <ul>
-                                        <li>Flask API hosted on Render for real-time classification</li>
-                                        <li>Tkinter-based desktop GUI for local file analysis</li>
-                                        <li>Selenium integration for live data scraping and classification</li>
-                                        <li>User-friendly interfaces with instant feedback</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Web Interface Section -->
                 <div class="col-md-12 mb-5">
@@ -347,6 +384,7 @@ def extract_features(segment):
                             <h2 class="card-title">Activity Classifier Interface</h2>
                             <p>Upload your accelerometer data CSV file to classify walking and jumping activities using our machine learning model.</p>
                             <ul>
+                                <li>🕒 May take up to 30 seconds to classify!</li>
                                 <li>☁️ Cloud-based service built with Flask</li>
                                 <li>🚀 Hosted on Render for global accessibility</li>
                                 <li>🔍 Analyzes 5-second segments of motion data</li>
@@ -355,14 +393,14 @@ def extract_features(segment):
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="card bg-secondary">
-                                        <div class="card-body">
-                                            <h5>File Upload</h5>
-                                            <form id="uploadForm" class="mt-3">
-                                                <div class="mb-3">
+                                        <div class="card-body py-3">
+                                            <h5 class="mb-2">File Upload</h5>
+                                            <form id="uploadForm" class="mt-2">
+                                                <div class="mb-2">
                                                     <input type="file" class="form-control" id="csvFile" accept=".csv" required>
-                                                    <small class="text-muted">Upload a CSV file with x, y, z acceleration data</small>
+                                                    <small class="text-muted">Upload a CSV file with header: time, x, y, z, abs</small>
                                                 </div>
-                                                <button type="submit" class="btn btn-outline-light">
+                                                <button type="submit" class="btn btn-outline-light btn-sm">
                                                     <i class="fas fa-upload"></i> Upload and Classify
                                                 </button>
                                             </form>
@@ -371,10 +409,10 @@ def extract_features(segment):
                                 </div>
                                 <div class="col-md-6">
                                     <div class="card bg-secondary">
-                                        <div class="card-body">
-                                            <h5>Classification Results</h5>
-                                            <div id="results" class="mt-3">
-                                                <div class="alert alert-info">
+                                        <div class="card-body py-3">
+                                            <h5 class="mb-2">Classification Results</h5>
+                                            <div id="results" class="mt-2">
+                                                <div class="alert alert-info py-2">
                                                     Upload a CSV file to see classification results
                                                 </div>
                                             </div>
@@ -385,28 +423,127 @@ def extract_features(segment):
                         </div>
                     </div>
                 </div>
-
+                <!-- API Screenshot Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">API Interface in Action</h2>
+                            <p>Here's what users see when classifying movement data with our web API:</p>
+                            <div class="row justify-content-center">
+                                <div class="col-md-10">
+                                    <div class="preview-image-container" onclick="openModal('images/Jump_ApiSS.png')">
+                                        <img src="images/Jump_ApiSS.png" class="preview-image img-fluid rounded" alt="API Interface Screenshot" />
+                                        <p class="text-center mt-2">Classification results for jumping activity</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Desktop GUI Section -->
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
                         <div class="card-body">
-                            <h2 class="card-title">Desktop Application</h2>
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <h4 class="section-title">Tkinter-based GUI Application</h4>
-                                    <p>In addition to the web interface, I developed a standalone desktop application using Tkinter that provides the same classification capabilities with a native interface.</p>
-                                    <ul>
-                                        <li><strong>File Selection:</strong> Browse and select accelerometer CSV files</li>
-                                        <li><strong>Data Visualization:</strong> View sample of the uploaded data</li>
-                                        <li><strong>Real-time Processing:</strong> Watch the classification process in action</li>
-                                        <li><strong>Detailed Results:</strong> Segment-by-segment classification with final verdict</li>
-                                    </ul>
-                                    <p>The desktop application leverages the same machine learning model but provides a more responsive experience for local data processing without requiring internet connectivity.</p>
+                            <h2 class="card-title">GUI Classifier Desktop Application</h2>
+                            <p>This standalone desktop application provides powerful classification capabilities with a native interface, processing accelerometer data locally for immediate results:</p>
+                            
+                            <div class="row justify-content-center mb-4">
+                                <div class="col-md-10">
+                                    <div class="video-thumbnail position-relative" onclick="openVideoModal('images/GUI_CLASSIFIER.mkv')">
+                                        <img src="images/GUI_screenshot.png" class="img-fluid w-100 rounded" alt="GUI Classifier Screenshot">
+                                        <div class="play-button-overlay">
+                                            <i class="fas fa-play-circle fa-4x"></i>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="preview-image-container" onclick="openModal('images/desktop_gui.png')">
-                                        <img src="images/desktop_gui.png" class="preview-image img-fluid rounded" alt="Desktop GUI" />
-                                        <p class="text-center mt-2">Tkinter Desktop Application</p>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-12">
+                                    <h4 class="section-title">Key Features</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li><strong>Offline Processing:</strong> Works without internet connection</li>
+                                                <li><strong>Visual Interface:</strong> Intuitive UI for data upload and analysis</li>
+                                                <li><strong>Data Visualization:</strong> Color-coded display of acceleration patterns</li>
+                                                <li><strong>Detailed Analytics:</strong> Segment-by-segment breakdown of movements</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul>
+                                                <li><strong>File Management:</strong> Easy CSV selection and result export</li>
+                                                <li><strong>Real-time Feedback:</strong> Immediate classification results</li>
+                                                <li><strong>Cross-platform:</strong> Runs on Windows, MacOS and Linux</li>
+                                                <li><strong>Low Resource Usage:</strong> Optimized for efficient processing</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <div class="card bg-secondary">
+                                        <div class="card-body">
+                                            <h5 class="section-title">Technical Implementation</h5>
+                                            <p>The desktop application is built with Python's Tkinter library for a responsive UI. It provides a complete workflow that allows users to:</p>
+                                            <ul>
+                                                <li>Select and load CSV files containing accelerometer data</li>
+                                                <li>Visualize the raw acceleration data with color-coded activity segments</li>
+                                                <li>View detailed segment-by-segment classification results with time ranges</li>
+                                                <li>Export classification results to a CSV file for further analysis</li>
+                                                <li>Process data through the same ML pipeline used in the web API for consistency</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Motion Classification Video Section -->
+                <div class="col-md-12 mb-5">
+                    <div class="card bg-dark text-white">
+                        <div class="card-body">
+                            <h2 class="card-title">Live Motion Classification Demo</h2>
+                            <p>This video demonstrates real-time motion classification using Selenium WebDriver to scrape accelerometer data and apply machine learning in a live environment:</p>
+                            
+                            <div class="row justify-content-center mb-4">
+                                <div class="col-md-10">
+                                    <div class="video-thumbnail position-relative" onclick="openVideoModal('images/Classifier_Bonus.mp4')">
+                                        <img src="images/motion_demo_thumb.png" class="img-fluid w-100 rounded" alt="Live Motion Classification Demo">
+                                        <div class="play-button-overlay">
+                                            <i class="fas fa-play-circle fa-4x"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-12">
+                                    <h4 class="section-title">How It Works</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h5>🎥 Real-Time Motion Detection</h5>
+                                            <ul>
+                                                <li>Uses Selenium WebDriver to scrape data live from the Phyphox app</li>
+                                                <li>Captures x, y, z, and absolute acceleration and applies ML classification</li>
+                                                <li>Processes data in real-time as movements occur</li>
+                                                <li>Demonstrates the model's ability to work in dynamic environments</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5>🔄 Live Classification Pipeline</h5>
+                                            <ul>
+                                                <li>Scrapes accelerometer values in real-time</li>
+                                                <li>Segments incoming data into 5s windows</li>
+                                                <li>Extracts statistical features on-the-fly</li>
+                                                <li>Predicts activity (walking/jumping) dynamically</li>
+                                                <li>Displays real-time classification output in terminal</li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -486,29 +623,6 @@ def extract_features(segment):
                     </div>
                 </div>
 
-                <div class="col-md-12 mb-4">
-                    <h2>Demonstration</h2>
-                    <p>
-                        This demonstration video showcases the full functionality of the Activity Classifier system. It begins with a brief overview of the project and explains the underlying machine learning concepts.
-                        <br><br>
-                        The video then demonstrates data collection using a smartphone accelerometer, followed by the preprocessing and feature extraction steps. Next, it shows the model training process and evaluation metrics.
-                        <br><br>
-                        Finally, the video demonstrates both the web interface and desktop application in action, classifying new accelerometer data in real-time and providing detailed results to the user.
-                        <br><br>
-                        The demonstration concludes with a look at the real-time motion classification using Selenium for live data scraping and analysis.
-                    </p>
-                
-                    <div class="embed-responsive">
-                        <iframe 
-                            src="https://www.youtube.com/embed/XwTAL8K1x4A" 
-                            title="YouTube video player" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                </div>
-                
                 <!-- GitHub Repository Section -->
                 <div class="col-md-12 mb-5">
                     <div class="card bg-dark text-white">
@@ -529,6 +643,8 @@ def extract_features(segment):
                         </div>
                     </div>
                 </div>
+
+                
             </div>
 
         </div>
@@ -598,7 +714,7 @@ def extract_features(segment):
                 
                 if (!file) {
                     resultsDiv.innerHTML = `
-                        <div class="alert alert-danger">
+                        <div class="alert alert-danger py-2">
                             Please select a file
                         </div>
                     `;
@@ -607,7 +723,7 @@ def extract_features(segment):
                 
                 if (!file.name.endsWith('.csv')) {
                     resultsDiv.innerHTML = `
-                        <div class="alert alert-danger">
+                        <div class="alert alert-danger py-2">
                             Please upload a CSV file
                         </div>
                     `;
@@ -616,13 +732,16 @@ def extract_features(segment):
                 
                 // Show loading state
                 resultsDiv.innerHTML = `
-                    <div class="alert alert-info">
+                    <div class="alert alert-info py-2">
                         <i class="fas fa-spinner fa-spin"></i> Processing your file...
                     </div>
                 `;
                 
                 const formData = new FormData();
                 formData.append('file', file);
+                
+                // Add a note about expected headers
+                formData.append('expected_headers', 'time,x,y,z,abs');
                 
                 try {
                     const response = await fetch('https://activity-classifier-api.onrender.com/upload', {
@@ -634,18 +753,18 @@ def extract_features(segment):
                     
                     if (response.ok) {
                         resultsDiv.innerHTML = `
-                            <div class="alert alert-success">
-                                <h6 class="mb-3">Final Classification: <strong>${data.final_classification}</strong></h6>
+                            <div class="alert alert-success py-2">
+                                <h6 class="mb-2">Final Classification: <strong>${data.final_classification}</strong></h6>
                                 <div class="row">
                                     <div class="col-6">
-                                        <p class="mb-1">Walking Segments: <strong>${data.walking_count}</strong></p>
+                                        <small class="mb-0">Walking: <strong>${data.walking_count}</strong></small>
                                     </div>
                                     <div class="col-6">
-                                        <p class="mb-1">Jumping Segments: <strong>${data.jumping_count}</strong></p>
+                                        <small class="mb-0">Jumping: <strong>${data.jumping_count}</strong></small>
                                     </div>
                                 </div>
                             </div>
-                            <div class="scrollable-table mt-3">
+                            <div class="scrollable-table mt-2">
                                 <table class="table table-dark table-hover mb-0">
                                     <thead>
                                         <tr>
@@ -669,7 +788,7 @@ def extract_features(segment):
                     }
                 } catch (error) {
                     resultsDiv.innerHTML = `
-                        <div class="alert alert-danger">
+                        <div class="alert alert-danger py-2">
                             <i class="fas fa-exclamation-triangle"></i> Error: ${error.message || 'Something went wrong'}
                         </div>
                     `;

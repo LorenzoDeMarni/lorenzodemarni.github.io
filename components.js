@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
                     <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="programming.html">Programming</a></li>
                 </ul>
                 <div class="d-flex">
                     <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
@@ -55,7 +54,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="d-flex flex-column align-items-center">
                         <a href="index.html" class="mb-2 text-light"><i class="fas fa-user me-2"></i>Profile</a>
                         <a href="projects.html" class="mb-2 text-light"><i class="fas fa-project-diagram me-2"></i>Projects</a>
-                        <a href="programming.html" class="mb-2 text-light"><i class="fas fa-code me-2"></i>Programming</a>
                     </div>
                 </div>
                 

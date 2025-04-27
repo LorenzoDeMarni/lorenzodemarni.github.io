@@ -8,7 +8,6 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
         <link rel="stylesheet" href="styles.css" />
-
     </head>
     <body>
         <!-- Navigation -->
@@ -22,7 +21,6 @@
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="index.html">Profile</a></li>
                         <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
-                        <li class="nav-item"><a class="nav-link" href="programming.html">Programming</a></li>
                     </ul>
                     <div class="d-flex">
                         <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
@@ -36,32 +34,161 @@
             </div>
         </nav>
 
-        
-
         <!-- Main Content -->
         <div class="container py-5">
             <!-- Intro Section -->
             <header class="text-center mb-5">
                 <h1 class="main-title animate__animated animate__fadeInDown">Projects</h1>
-                <p class="lead animate__animated animate__fadeInUp">Explore my recent projects showcasing engineering creativity.</p>
+                <p class="lead animate__animated animate__fadeInUp">Explore my recent projects showcasing engineering creativity and innovation</p>
             </header>
+            
+            <!-- Filter Buttons -->
             <div class="container text-center mb-4">
-                <div id="filter-buttons" class="d-flex flex-wrap justify-content-center">
-                    <!-- <button class="btn btn-outline-light filter-btn mx-2 my-1" data-tag="all">Show All</button>
-                    <button class="btn btn-outline-danger filter-btn mx-2 my-1" data-tag="C/C++">C/C++</button>
-                    <button class="btn btn-outline-info filter-btn mx-2 my-1" data-tag="OpenCV">OpenCV</button>
-
-                    <button class="btn btn-outline-warning filter-btn mx-2 my-1" data-tag="Machine Learning">Machine Learning</button>
-                    <button class="btn btn-outline-warning filter-btn mx-2 my-1" data-tag="Data Science">Data Science</button>
-                    <button class="btn btn-outline-warning filter-btn mx-2 my-1" data-tag="Computer Vision">Computer Vision</button>
-                    <button class="btn btn-outline-warning filter-btn mx-2 my-1" data-tag="Web Development">Web Development</button>
-                    <button class="btn btn-outline-warning filter-btn mx-2 my-1" data-tag="AI">AI</button> -->
-
+                <div id="filter-buttons" class="d-flex flex-wrap justify-content-center gap-2">
+              
+                  <!-- Show All Button -->
+                  <button class="btn btn-outline-primary filter-btn mx-2 my-1" data-tag="all">Show All</button>
+              
+                  <!-- Programming Languages Dropdown -->
+                  <div class="dropdown mx-2 my-1">
+                    <button class="btn btn-outline-danger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Programming Languages
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><button class="dropdown-item filter-btn" data-tag="C/C++">C/C++</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Python">Python</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Java">Java</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="SQL">SQL</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="HTML/CSS/JS">HTML/CSS/JS</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Typescript">Typescript</button></li>
+                    </ul>
+                  </div>
+              
+                  <!-- Technologies Dropdown -->
+                  <div class="dropdown mx-2 my-1">
+                    <button class="btn btn-outline-info dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Programming Technologies
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><button class="dropdown-item filter-btn" data-tag="Matlab">Matlab</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="OpenCV">OpenCV</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="scikit-learn">scikit-learn</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="TensorFlow">TensorFlow</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="pandas">pandas</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="numpy">numpy</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="React Native">React Native</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Expo">Expo</button></li>
+                    </ul>
+                  </div>
+                  <!-- Hardware Dropdown -->
+                  <div class="dropdown mx-2 my-1">
+                    <button class="btn btn-outline-danger dropdown-toggle" style="color: hotpink; border-color: hotpink;" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Hardware
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><button class="dropdown-item filter-btn" data-tag="Circuit Design">Circuit Design</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Soldering">Soldering</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Power Systems">Power Systems</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="PCB Design">PCB Design</button></li>
+                    </ul>
+                  </div>
+                  
+                  <!-- Areas of Focus Dropdown -->
+                  <div class="dropdown mx-2 my-1">
+                    <button class="btn btn-outline-warning dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Areas of Focus
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><button class="dropdown-item filter-btn" data-tag="Machine Learning">Machine Learning</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Data Science">Data Science</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Computer Vision">Computer Vision</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Web Development">Web Development</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Game Development">Game Development</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="AI">AI</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Mechanical Design">Mechanical Design</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="CAD">CAD</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="UX/UI Design">UX/UI Design</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="App Development">App Development</button></li>
+                    </ul>
+                  </div>
+              
+                  <!-- Soft Skills Dropdown -->
+                  <div class="dropdown mx-2 my-1">
+                    <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Soft Skills
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><button class="dropdown-item filter-btn" data-tag="Critical Thinking">Critical Thinking</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Teamwork">Teamwork</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Leadership">Leadership</button></li>
+                      <li><button class="dropdown-item filter-btn" data-tag="Problem Solving">Problem Solving</button></li>
+                    </ul>
+                  </div>
+              
                 </div>
-            </div>
+              </div>
+              
+            
             <!-- Projects Section -->
             <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4">
-                <div class="col project-card" data-tags="C/C++, Game Development, Object-Oriented Programming, Data Structures & Algorithms">
+                <!-- Pix-E - Smart Photo Management App -->
+                <div class="col project-card" data-tags="App Development, React Native, Computer Vision, AI, Machine Learning, UX/UI Design, Critical Thinking, Typescript, Expo">
+                    <div class="card mb-4 bg-dark text-white">
+                        <a href="pixe.html">
+                            <video 
+                                src="images/pixe_videocover.mp4" 
+                                class="card-img-top" 
+                                autoplay 
+                                muted 
+                                loop 
+                                playsinline 
+                                style="object-fit: cover; width: 100%; height: 400px; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem;">
+                            </video>
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title" style="font-size: 1.1rem;">PixE - Smart Photo Organizer (current)</h5>
+                            <p class="card-text" style="font-size: 0.75rem;">
+                                Developing an AI-powered photo management app that uses computer vision to detect blurry images, duplicates, and a variety of custom photo categories — helping users quickly organize and reclaim valuable phone storage.<p>
+                            <a href="pixe.html" class="btn btn-primary" style="font-size: 0.85rem;">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                
+
+
+                <!--  AC-DC Power Supply and Amplifier Project -->
+                <div class="col project-card" data-tags="Circuit Design, PCB Design, Power Systems, Soldering, Critical Thinking, Problem Solving, Teamwork, Leadership">
+                    <div class="card mb-4 bg-dark text-white">
+                        <a href="acdc_powersupply_amplifier.html">
+                            <img src="images/ACDC_cover.png" class="card-img-top" alt="ACDC Power Supply">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title"> AC-DC Power Supply and Amplifier (2024)</h5>
+                            <p class="card-text">Designed, tested, and built a 12V AC-DC power supply with a 120V AC input, using a transformer, rectifier, and filter.</p>
+                            <a href="acdc_powersupply_amplifier.html" class="btn btn-primary">View Project</a>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machine Learning Classifier Project -->
+                <div class="col project-card" data-tags="Machine Learning, Data Science, Python, pandas, numpy, matlab, scikit-learn, AI, Critical Thinking, Problem Solving">
+                    <div class="card mb-4 bg-dark text-white">
+                        <a href="ml_activity_classifier.html">
+                            <img src="images/ml_jump_classifier_cover.png" class="card-img-top" alt="ML Activity Classifier">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">Walking vs. Jumping Activity Classifier (2024)</h5>
+                            <p class="card-text">Machine learning system that classifies human activities using accelerometer data with >95% accuracy.</p>
+                            <a href="ml_activity_classifier.html" class="btn btn-primary">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/ML_activity_classifier" class="btn btn-outline-light me-2" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Smart Parcel Lock-Box Project -->
+                <div class="col project-card" data-tags="Mechanical Design, CAD, Python, C/C++, OpenCV, Circuit Design, Power Systems, Computer Vision, AI, SQL, Web Development, Teamwork, Problem Solving, Critical Thinking">
                     <div class="card mb-4 bg-dark text-white">
                         <a href="lockbox.html">
                             <img src="images/lockboxai.jpeg" class="card-img-top" alt="Smart Parcel Lock-Box">
@@ -70,10 +197,15 @@
                             <h5 class="card-title">Smart Parcel Lock-Box (2024)</h5>
                             <p class="card-text">A secure, automated package lock-box to prevent theft and ensure safe deliveries.</p>
                             <a href="lockbox.html" class="btn btn-primary">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/lockbox_facialrecognition" class="btn btn-outline-light me-2" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
-                <div class="col project-card" data-tags="C/C++, Game Development, Object-Oriented Programming, Data Structures & Algorithms">
+                
+                <!-- Amazon Scout Project -->
+                <div class="col project-card" data-tags="Mechanical Design, CAD, Critical Thinking">
                     <div class="card mb-4 bg-dark text-white">
                         <a href="amazonscout.html">
                             <img src="images/AmazonScoutFrontCover.jpeg" class="card-img-top" alt="Amazon Scout Delivery Robot">
@@ -85,7 +217,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col project-card" data-tags="C/C++, Game Development, Object-Oriented Programming, Data Structures & Algorithms">
+                
+                <!-- Sailboat Project -->
+                <div class="col project-card" data-tags="Mechanical Design, CAD">
                     <div class="card mb-4 bg-dark text-white">
                         <a href="sailboatproj.html">
                             <img src="images/sailboatmain.jpg" class="card-img-top" alt="Sailboat Drafting">
@@ -97,7 +231,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col project-card" data-tags="C/C++, Game Development, Object-Oriented Programming, Data Structures & Algorithms">
+                
+                <!-- Rover Traction Project -->
+                <div class="col project-card" data-tags="Mechanical Design, CAD, Critical Thinking, Problem Solving, Teamwork, Leadership, Circuit Design">
                     <div class="card mb-4 bg-dark text-white">
                         <a href="RoverProj.html">
                             <img src="images/RoverCover.webp" class="card-img-top" alt="Enhanced Rover Traction System">
@@ -109,7 +245,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col project-card" data-tags="C/C++, Game Development, Object-Oriented Programming, Data Structures & Algorithms">
+                
+                <!-- Fluid Dispenser Project -->
+                <div class="col project-card" data-tags="Mechanical Design, CAD, C/C++, Circuit Design, Teamwork, Leadership">
                     <div class="card mb-4 bg-dark text-white">
                         <a href="DispenseProj.html">
                             <img src="images/DispenserFrontCover.jpeg" class="card-img-top" alt="Automated Fluid Dispenser">
@@ -118,6 +256,58 @@
                             <h5 class="card-title">Automated Fluid and Powder Dispenser (2023)</h5>
                             <p class="card-text">Developed a system to dispense water and Kool-Aid, resembling a Narcan dispenser.</p>
                             <a href="DispenseProj.html" class="btn btn-primary">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/fluid_dispenser" class="btn btn-outline-light me-2" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pacman Game Project -->
+                <div class="col project-card" data-tags="C/C++, Game Development, Critical Thinking, Problem Solving">
+                    <div class="card mb-4 bg-dark text-white">
+                        <a href="pacman.html">
+                            <img src="images/pacman.png" class="card-img-top" alt="Pacman Game Cover Image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">Pacman (2023)</h5>
+                            <p class="card-text">A recreation of the classic Pacman game implemented in C, featuring ghost AI and score tracking.</p>
+                            <a href="pacman.html" class="btn btn-primary" aria-label="View Pacman Project">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/pacman" class="btn btn-outline-light me-2" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game of Life Project -->
+                <div class="col project-card" data-tags="C/C++, Game Development, Critical Thinking, Problem Solving">
+                    <div class="card mb-4 bg-dark text-white">
+                        <a href="gameoflife.html">
+                            <img src="images/LifeCover.png" class="card-img-top" alt="Conway's Game of Life Cover Image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">Conway's Game of Life (2023)</h5>
+                            <p class="card-text">A simulation implemented with FLTK to explore the evolution of life on a grid.</p>
+                            <a href="gameoflife.html" class="btn btn-primary" aria-label="View Conway's Game of Life Project">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/conway-s_game_of_life" class="btn btn-outline-light me-2" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floodit Game Project -->
+                <div class="col project-card" data-tags="C/C++, Game Development, Critical Thinking, Problem Solving">
+                    <div class="card mb-4 bg-dark text-white">
+                        <a href="floodit.html">
+                            <img src="images/FlooditCover.png" class="card-img-top" alt="Floodit Game Cover Image">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">Floodit (2022)</h5>
+                            <p class="card-text">An engaging color-filling puzzle game designed with FLTK, showcasing recursion and game logic.</p>
+                            <a href="floodit.html" class="btn btn-primary" aria-label="View Floodit Project">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/floodit" class="btn btn-outline-light me-2" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -138,6 +328,10 @@
             
                 filterButtons.forEach((button) => {
                     button.addEventListener("click", function () {
+                        // Highlight the active button
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                        
                         const selectedTag = this.getAttribute("data-tag").toLowerCase(); // Normalize case
                         
                         projectCards.forEach((card) => {
@@ -152,7 +346,6 @@
                     });
                 });
             });
-            
         </script>
     </body>
 </html>

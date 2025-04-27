@@ -392,10 +392,18 @@ footer .text-light:hover {
 
 /* Add this to your style section */
 .scrollable-table {
-    max-height: 200px;
+    max-height: 350px;
     overflow-y: auto;
     border-radius: 4px;
     background: var(--dark-grey-2);
+}
+
+.scrollable-table table {
+    font-size: 0.9rem;
+}
+
+.scrollable-table th, .scrollable-table td {
+    padding: 0.4rem 0.6rem;
 }
 
 .scrollable-table::-webkit-scrollbar {
@@ -414,7 +422,8 @@ footer .text-light:hover {
 
 .scrollable-table::-webkit-scrollbar-thumb:hover {
     background: var(--neon-green);
-} 
+}
+
 /* Update the typewriter styles */
 .typewriter-container {
     position: absolute;
@@ -445,4 +454,87 @@ footer .text-light:hover {
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
     word-wrap: break-word; /* Added to ensure text wrapping */
     max-width: 100%; /* Added to ensure text stays within container */
+}
+
+/* Code formatting */
+pre.code {
+    background: var(--dark-grey-2);
+    border: 1px solid var(--dark-grey-3);
+    color: var(--neon-green);
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+    padding: 15px;
+    border-radius: 5px;
+    display: block;
+    overflow-x: auto;
+    white-space: pre !important;
+    font-size: 14px;
+    line-height: 1.5;
+    tab-size: 4;
+    -moz-tab-size: 4;
+}
+
+.code-keyword {
+    color: #ff79c6;
+}
+
+.code-function {
+    color: #50fa7b;
+}
+
+.code-string {
+    color: #f1fa8c;
+}
+
+.code-comment {
+    color: #6272a4;
+}
+
+.code-number {
+    color: #bd93f9;
+}
+
+/* Make upload text white instead of grey */
+.text-muted {
+    color: white !important;
+}
+
+/* Video thumbnail styling */
+.video-thumbnail {
+    cursor: pointer;
+    transition: transform 0.2s;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.video-thumbnail:hover {
+    transform: scale(1.02);
+}
+
+.play-button-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--neon-green);
+    opacity: 0.8;
+    transition: opacity 0.3s, transform 0.3s;
+    text-shadow: 0 0 20px rgba(0, 255, 213, 0.5);
+}
+
+.video-thumbnail:hover .play-button-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Brighten text in secondary cards */
+.card.bg-secondary p,
+.card.bg-secondary ul li {
+    color: white !important;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.card.bg-secondary h5.section-title {
+    color: var(--neon-green);
+    margin-bottom: 15px;
 }
