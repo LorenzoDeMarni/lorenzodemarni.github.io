@@ -282,7 +282,7 @@
                                         <div class="card-body">
                                             <h5>Live Stream</h5>
                                             <div class="preview-image-container" onclick="openVideoModal('images/boxlivestreampage.mov')">
-                                                <video class="preview-image" autoplay loop muted>
+                                                <video class="preview-image" autoplay loop muted playsinline>
                                                     <source src="images/boxlivestreampage.mov" type="video/mp4">
                                                 </video>
                                             </div>
@@ -312,7 +312,7 @@
         </div>
         <div id="videoModal" class="image-modal" onclick="closeVideoModal()">
             <span class="modal-close">&times;</span>
-            <video class="modal-content video" controls autoplay loop>
+            <video class="modal-content video" controls autoplay loop playsinline>
                 <source src="" type="video/mp4">
             </video>
         </div>
