@@ -130,10 +130,13 @@
                                     </ul>
                                 </div>
                                 <div class="col-md-6">
-                                    <video controls autoplay loop muted style="width: 100%; display: block; border-radius: 8px;">
-                                        <source src="images/RoverAnimation.mov" type="video/mp4">
-                                    </video>
-                                    <p class="small mt-2 text-center">SolidWorks Motion Study animation showing the rover's enhanced movement capabilities</p>
+                                    
+                                    <div class="preview-image-container" onclick="openVideoModal('images/RoverAnimation.mov')">
+                                        <video class="preview-image img-fluid rounded" autoplay loop muted style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); border-radius: 8px;">
+                                            <source src="images/RoverAnimation.mov" type="video/mp4">
+                                        </video>
+                                        <p class="small mt-2 text-center">SolidWorks Motion Study animation showing the rover's enhanced movement capabilities</p>
+                                    </div>
                                 </div>
                             </div>
                             
@@ -182,10 +185,14 @@
                                     <p>The test was conducted on a simulated lunar terrain course with slope gradients ranging from 15° to 35°, demonstrating significant performance improvements over the baseline design.</p>
                                 </div>
                                 <div class="col-md-5">
-                                    <video controls autoplay loop muted style="width: 100%; display: block; border-radius: 8px; box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);">
-                                        <source src="images/RoverOperation.mov" type="video/mp4">
-                                    </video>
-                                    <p class="small mt-2 text-center">Live operation testing demonstrating enhanced performance capabilities</p>
+                                    
+                                    <div class="preview-image-container" onclick="openVideoModal('images/RoverOperation.mov')">
+                                        <video class="preview-image img-fluid rounded" autoplay loop muted style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); border-radius: 8px;">
+                                            <source src="images/RoverOperation.mov" type="video/mp4">
+                                        </video>
+                                        <p class="small mt-2 text-center">Live operation testing demonstrating enhanced performance capabilities</p>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>

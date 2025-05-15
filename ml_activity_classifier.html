@@ -352,26 +352,11 @@
                                         </div>
                                     </div>
                                     
-                                    <!-- Added bonus video -->
-                                    <div class="row justify-content-center mt-4">
-                                        <div class="col-md-8">
-                                            <div class="embed-responsive">
-                                                <video controls autoplay loop muted class="w-100 rounded" style="max-width: 85%; margin: 0 auto; display: block;">
-                                                    <source src="images/Classifier_Bonus.mp4" type="video/mp4">
-                                                </video>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                 </div>
                             </div>
                             
-                            <div class="mt-4">
-                                <div class="card bg-secondary p-3">
-                                    <h5 class="section-title">🧠 Implementation Details</h5>
-                                    <p>The feature extraction algorithm processes raw accelerometer data to create a rich set of statistical features for the machine learning model. The extracted features help distinguish between different movement patterns by capturing the characteristic signatures of walking and jumping activities.</p>
-                                    <p>This approach allows the model to learn important patterns without requiring deep learning techniques, providing accurate classification with minimal computational resources.</p>
-                                </div>
-                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -449,7 +434,7 @@
                             
                             <div class="row justify-content-center mb-4">
                                 <div class="col-md-10">
-                                    <div class="video-thumbnail position-relative" onclick="openVideoModal('images/GUI_CLASSIFIER.mkv')">
+                                    <div class="video-thumbnail position-relative" onclick="openVideoModal('images/GUI_CLASSIFIER.mov')">
                                         <img src="images/GUI_screenshot.png" class="img-fluid w-100 rounded" alt="GUI Classifier Screenshot">
                                         <div class="play-button-overlay">
                                             <i class="fas fa-play-circle fa-4x"></i>
@@ -512,11 +497,10 @@
                             
                             <div class="row justify-content-center mb-4">
                                 <div class="col-md-10">
-                                    <div class="video-thumbnail position-relative" onclick="openVideoModal('images/Classifier_Bonus.mp4')">
-                                        <img src="images/motion_demo_thumb.png" class="img-fluid w-100 rounded" alt="Live Motion Classification Demo">
-                                        <div class="play-button-overlay">
-                                            <i class="fas fa-play-circle fa-4x"></i>
-                                        </div>
+                                    <div class="preview-image-container" onclick="openVideoModal('images/Classifier_Bonus.mp4')">
+                                        <video class="preview-image img-fluid rounded" autoplay loop muted style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); border-radius: 8px;">
+                                            <source src="images/Classifier_Bonus.mp4" type="video/mp4">
+                                        </video>
                                     </div>
                                 </div>
                             </div>
