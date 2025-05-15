@@ -434,11 +434,11 @@
                             
                             <div class="row justify-content-center mb-4">
                                 <div class="col-md-10">
-                                    <div class="video-thumbnail position-relative" onclick="openVideoModal('images/GUI_CLASSIFIER.mov')">
-                                        <img src="images/GUI_screenshot.png" class="img-fluid w-100 rounded" alt="GUI Classifier Screenshot">
-                                        <div class="play-button-overlay">
-                                            <i class="fas fa-play-circle fa-4x"></i>
-                                        </div>
+                                    
+                                    <div class="preview-image-container" onclick="openVideoModal('images/GUI_CLASSIFIER.mov')">
+                                        <video class="preview-image img-fluid rounded" autoplay loop muted playsinline style="box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); border-radius: 8px;">
+                                            <source src="images/GUI_CLASSIFIER.mov" type="video/mp4">
+                                        </video>
                                     </div>
                                 </div>
                             </div>
