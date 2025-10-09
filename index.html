@@ -1,204 +1,816 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-        <title>Automated Package Lock-Box - Lorenzo DeMarni</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-        <link rel="stylesheet" href="styles.css" />
-    </head>
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorenzo DeMarni - Portfolio</title>
+    <link rel="stylesheet" href="portfolio_v2_muted.css">
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-symbol">LD</span>
+                <span class="brand-text">Lorenzo DeMarni</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
 
-        <!-- Navigation -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <main>
+        <section id="home" class="hero-section">
             <div class="container">
-                <a class="navbar-brand" href="index.html">Lorenzo DeMarni</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link active" href="index.html">Profile</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                    </ul>
-                    <div class="d-flex">
-                        <a href="https://github.com/LorenzoDeMarni" class="btn btn-outline-light btn-sm me-2">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="btn btn-outline-light btn-sm">
-                            <i class="fab fa-linkedin"></i> LinkedIn
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <!-- Header with Queen's Landscape -->
-        <div class="header-image" style="height: 300px; background: url('images/queens-landscape.png') center/cover; position: relative;">
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65);">
-                <div class="typewriter-container">
-                    <div class="typing-container">
-                        <span class="typewriter-text"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Main Content -->
-        <div class="container py-5">
-            <div class="row">
-                <!-- Profile Section -->
-                <div class="col-md-4 text-center mb-4">
-                    <div class="card bg-dark text-white">
-                        <div class="card-body">
-                            <div class="profile-image-container mb-4">
-                                <img src="images/Lorenzo Pic.jpg" alt="Lorenzo DeMarni" class="img-fluid" style="width: 100%; max-width: 250px; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--neon-green);">
-                            </div>
-                            <h2 class="card-title">Lorenzo DeMarni</h2>
-                            <p class="text-muted"><img src="https://flagcdn.com/w320/it.png" alt="Italy Flag" width="20"></p>
-                            <div class="queens-logo mt-2">
-                                <img src="images/smith-eng.png" alt="Queen's Smith School Logo" style="width: 100%; max-width: 300px; height: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- About Section -->
-                <div class="col-md-8">
-                    <div class="card bg-dark text-white">
-                        <div class="card-body">
-                            <h2 class="section-title mb-4">About Me</h2>
-                            <p>Hi, I'm Lorenzo, a Computer Engineering student at Queen's University with a passion for programming, electronics, and 3D modeling.</p>
-                            <p>I thrive on using my skills to tackle challenging projects and create innovative solutions. Naturally curious and always eager to learn, I specialize in <span style="color: var(--neon-green)">Python</span>, <span style="color: var(--neon-green)">C</span>, <span style="color: var(--neon-green)">C++</span>, <span style="color: var(--neon-green)">Java</span>, <span style="color: var(--neon-green)">LTSpice</span>, and <span style="color: var(--neon-green)">SOLIDWORKS</span>.</p>
-                            <p>I enjoy building efficient algorithms, designing complex models, and exploring new engineering concepts. Feel free to check out my projects and reach out—I'm always excited to discuss ideas, share insights, and collaborate!</p>
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="profile-section">
                             
-                            <div class="mt-4">
-                                <h4 class="section-title mb-3">Core Skills 🔧</h4>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <ul class="list-unstyled">
-                                            <li><i class="fas fa-code me-2"></i>Python / C / C++ / Java </li>
-                                            <li><i class="fas fa-brain me-2"></i>Machine Learning</li>
-                                            <li><i class="fas fa-cubes me-2"></i>SOLIDWORKS CAD</li>
-                                            <li><i class="fas fa-microchip me-2"></i>LTSpice/Electronics Design</li>
-                                        </ul>
+                            <div class="profile-info">
+                                <div class="hero-title">
+                                    <h1 class="name">Lorenzo DeMarni</h1>
+                                    <div class="location-info">
+                                        <span class="location">Vancouver / Toronto</span> <br>
+                                        <span class="location">🇨🇦</span>
                                     </div>
-                                    <div class="col-md-6">
-                                        <ul class="list-unstyled">
-                                            <li><i class="fas fa-robot me-2"></i>Robotics</li>
-                                            <li><i class="fas fa-project-diagram me-2"></i>Project Management</li>
-                                            <li><i class="fas fa-tools me-2"></i>Problem Solving</li>
-
-                                        </ul>
+                                    <div class="subtitle">
+                                        <span class="accent">Computer Engineering Student (AI/Robotics)</span>
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="mt-4">
-                                <h4 class="section-title mb-3">Beyond the Code 🎮</h4>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <ul class="list-unstyled">
-                                            <li><i class="fas fa-golf-ball me-2"></i>Golf Enthusiast</li>
-                                            <li><i class="fas fa-futbol me-2"></i>Soccer Player</li>
-                                            <li><i class="fas fa-skiing me-2"></i>Skiing Adventures</li>
-                                        </ul>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <ul class="list-unstyled">
-                                            <li><i class="fas fa-mountain me-2"></i>Hiking Explorer</li>
-                                            <li><i class="fas fa-utensils me-2"></i>Amateur Chef</li>
-                                            <li><i class="fas fa-music me-2"></i>Unpaid Party DJ</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <p class="mt-2 small text-muted"><i class="fas fa-laugh-wink me-2"></i>Warning: May spontaneously tell dad jokes!</p>
+                        </div>
+                        <p class="hero-description">
+                            Designing tomorrow's technology through innovative engineering, 
+                            intelligent software, and creative problem-solving.
+                        </p>
+                        <div class="cta-buttons">
+                            <a href="#projects" class="modern-btn primary">
+                                <span>Explore Projects</span>
+                            </a>
+                            <a href="#contact" class="modern-btn secondary">
+                                <span>Get in Touch</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="stats-card">
+                            <div class="stat-item">
+                                <div class="stat-number">11+</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">3.9</div>
+                                <div class="stat-label">GPA</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">4+</div>
+                                <div class="stat-label">Languages</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Innovation</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        
-        </div>
+        </section>
 
-        <!-- Footer -->
-        <footer id="site-footer" class="py-5 text-center w-100">
-            <!-- Populated by components.js -->
-        </footer>
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        
+                        <p>
+                            I'm a Computer Engineering student at Queen's University with a focus in AI and robotics. I have a passion for 
+                            creating technology that makes a real impact. My expertise spans machine learning/AI, 
+                            hardware design, robotics, and CAD design.
+                        </p>
+                        <p>
+                            Beyond engineering, I enjoy golf, soccer, skiing, hiking, and cooking. I believe the best 
+                            innovations come from diverse experiences and perspectives.
+                        </p>
+                                                    <div class="profile-image" style="text-align: center;">
+                                <img src="index/Lorenzo Pic.JPG" alt="Lorenzo DeMarni" style="width: 250px; height: 250px;"/> 
+                            </div>
+                    </div>
+                    
+                    <div class="about-visual">
+                        <div class="university-card">
+                                                    <div class="university-image">
+                            <img src="index/queens-landscape.png" alt="Queen's University Campus" />
+                        </div>
+                            <div class="university-info">
+                                <h3>Queen's University</h3>
+                                <p>Computer Engineering</p>
+                                <div class="university-highlights">
+                                    <div class="highlight-item">
+                                        <span class="highlight-icon">🎓</span>
+                                        <span class="highlight-text">Bachelor's Degree</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                    <span class="highlight-icon">🤝</span>
+                                        <span class="highlight-text">Team Oriented</span>
+                                    </div>
+                                    <div class="highlight-item">
+                                        <span class="highlight-icon">⚡</span>
+                                        <span class="highlight-text">Innovation Driven</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <!-- Scripts -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="components.js"></script>
-        <div id="imageModal" class="image-modal" onclick="closeModal()">
-            <span class="modal-close">&times;</span>
-            <img class="modal-content" id="modalImage">
-        </div>
-        <div id="videoModal" class="image-modal" onclick="closeVideoModal()">
-            <span class="modal-close">&times;</span>
-            <video class="modal-content video" controls autoplay loop playsinline>
-                <source src="" type="video/mp4">
-            </video>
-        </div>
-        <script>
-            function openModal(imageSrc) {
-                const modal = document.getElementById('imageModal');
-                const modalImg = document.getElementById('modalImage');
-                modal.style.display = "block";
-                modalImg.src = imageSrc;
-            }
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <h3>Programming Languages</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <span class="skill-name">Python</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">C/C++</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">SQL</span>
+                                <div class="skill-level">Proficient</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Java</span>
+                                <div class="skill-level">Intermediate</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">JavaScript</span>
+                                <div class="skill-level">Intermediate</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">TypeScript</span>
+                                <div class="skill-level">Intermediate</div>
+                            </div>
+                            
+                        </div>
+                    </div>
 
-            function closeModal() {
-                document.getElementById('imageModal').style.display = "none";
-            }
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <h3>AI/ML</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item">                                
+                                <span class="skill-name">OpenCV</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">pandas/NumPy/matplotlib</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">MATLAB</span>
+                                <div class="skill-level">Proficient</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Image Classification</span>
+                                <div class="skill-level">Intermediate</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Object Detection</span>
+                                <div class="skill-level">Intermediate</div>
+                            </div>
+                            
+                            
+                            
+                        </div>
+                    </div>
 
-            function openVideoModal(videoSrc) {
-                const modal = document.getElementById('videoModal');
-                const modalVideo = modal.querySelector('video source');
-                modalVideo.src = videoSrc;
-                modal.querySelector('video').load(); // Reload video with new source
-                modal.style.display = "block";
-            }
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <h3>Development & Hardware</h3>
+                        </div>
+                        <div class="skill-items">
+                            <div class="skill-item">
+                                <span class="skill-name">Technical Problem Solving</span>
+                                <div class="skill-level">Expert</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">SOLIDWORKS</span>
+                                <div class="skill-level">Expert</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Circuit Design</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Microcontrollers</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">LTSpice</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            
+                            <div class="skill-item">
+                                <span class="skill-name">Power Systems</span>
+                                <div class="skill-level">Advanced</div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">React/React Native</span>
+                                <div class="skill-level">Intermediate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            function closeVideoModal() {
-                const modal = document.getElementById('videoModal');
-                const video = modal.querySelector('video');
-                video.pause(); // Pause the video when closing
-                modal.style.display = "none";
-            }
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <video autoplay muted loop playsinline>
+                                <source src="pix_e/pixe_videocover.mov" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator development"></span>
+                                <span class="status-text">Current</span>
+                            </div>
+                            <div class="project-category">Mobile App</div>
+                        </div>
+                        <h3 class="project-title">Pix-E Smart Organizer</h3>
+                        <p class="project-description">
+                            AI-powered photo management app using computer vision to detect 
+                            blurry images and organize photos intelligently.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Expo</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">Mobile Development</span>
+                            <span class="tech-tag">Computer Vision</span>
+                            <span class="tech-tag">Front/Backend</span>
+                            
 
-            // Close modal with escape key
-            document.addEventListener('keydown', function(event) {
-                if (event.key === "Escape") {
-                    closeModal();
-                    closeVideoModal();
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="pix_e/pix_e.html" class="project-link">View Project</a>
+                            <a href="#" class="project-link secondary">GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="ac_dc_supply/ACDC_cover.png" alt="AC-DC Power Supply" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2025</span>
+                            </div>
+                            <div class="project-category">Hardware</div>
+                        </div>
+                        <h3 class="project-title">AC-DC Power Supply</h3>
+                        <p class="project-description">
+                            Custom-designed 12V power supply with transformer, rectifier, 
+                            and filter for audio amplification circuits.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">Circuit Design/Analysis</span>
+                            <span class="tech-tag">LTSpice</span>
+                            <span class="tech-tag">Power Systems</span>
+                            <span class="tech-tag">Recitifer Circuits</span>
+                            <span class="tech-tag">Transformer Design</span>
+                            <span class="tech-tag">Filter Circuits</span>
+                        
+                        </div>
+                        <div class="project-actions">
+                            <a href="ac_dc_supply/ac_dc_supply.html" class="project-link">View Project</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="ml_classifier/ml_jump_classifier_cover.png" alt="ML Activity Classifier" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2025</span>
+                            </div>
+                            <div class="project-category">ML/AI</div>
+                        </div>
+                        <h3 class="project-title">ML Activity Classifier</h3>
+                        <p class="project-description">
+                            Real-time movement classification system using smartphone sensors 
+                            and machine learning algorithms with >95% accuracy.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Numpy/Pandas</span>
+                            <span class="tech-tag">Data Science</span>
+                            <span class="tech-tag">Machine Learning</span>
+                            <span class="tech-tag">Web Scraping</span>
+                            <span class="tech-tag">Data Cleaning</span>
+
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="ml_classifier/ml_classifier.html" class="project-link">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni" class="project-link secondary">GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="smart_lockbox/lockbox_cover.png" alt="Smart Lock-Box" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2024</span>
+                            </div>
+                            <div class="project-category">AI/Hardware</div>
+                        </div>
+                        <h3 class="project-title">Smart Lock-Box</h3>
+                        <p class="project-description">
+                            Secure, automated package delivery system with computer vision 
+                            and web interface for theft prevention.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">C/C++</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">Arduino</span>
+                            <span class="tech-tag">Facial Recognition</span>
+                            <span class="tech-tag">Security</span>
+                            
+
+                        </div>
+                        <div class="project-actions">
+                            <a href="smart_lockbox/lockbox.html" class="project-link">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/lockbox_facialrecognition" class="project-link secondary">Github</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="amazon_scout/AmazonScoutFrontCover.jpeg" alt="Amazon Scout Delivery Robot" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2024</span>
+                            </div>
+                            <div class="project-category">Mechanical</div>
+                        </div>
+                        <h3 class="project-title">Amazon Scout Robot</h3>
+                        <p class="project-description">
+                            Created a detailed 3D CAD model of Amazon's package 
+                            delivery robot based on external reference images.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">SOLIDWORKS</span>
+                            <span class="tech-tag">CAD</span>
+                            <span class="tech-tag">3D Modeling</span>
+                            <span class="tech-tag">Rendering</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="amazon_scout/amazon_scout.html" class="project-link">View Project</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="sailboat/sailboatmain.jpg" alt="Sailboat Drafting" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2024</span>
+                            </div>
+                            <div class="project-category">Design</div>
+                        </div>
+                        <h3 class="project-title">Sailboat System Design</h3>
+                        <p class="project-description">
+                            Constructed detailed 2D sailboat designs for onboard 
+                            systems integration and custom t-shirt artwork.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">CAD</span>
+                            <span class="tech-tag">Design</span>
+                            <span class="tech-tag">Technical Drawing</span>
+                            <span class="tech-tag">Boat Design</span>
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="sailboat/sailboat.html" class="project-link">View Project</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="rover/RoverCover.png" alt="Enhanced Rover Traction System" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2024</span>
+                            </div>
+                            <div class="project-category">Mechanical</div>
+                        </div>
+                        <h3 class="project-title">Enhanced Rover System</h3>
+                        <p class="project-description">
+                            Upgraded rover's base traction system to improve climbing 
+                            capabilities in challenging simulated lunar environments.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">CAD</span>
+                            <span class="tech-tag">Mechatronics</span>
+                            <span class="tech-tag">Simulation & Testing</span>
+                            <span class="tech-tag">Iterative Design</span>
+                            <span class="tech-tag">Terrain-Adaptive Robotics</span>
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="rover/rover.html" class="project-link">View Project</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="dispenser/dispenser_cover.png" alt="Automated Fluid Dispenser" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2023</span>
+                            </div>
+                            <div class="project-category">Hardware/Mechanical</div>
+                        </div>
+                        <h3 class="project-title">Automated Dispenser</h3>
+                        <p class="project-description">
+                            System to dispense water and Kool-Aid resembling a 
+                            Narcan dispenser with automated controls.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">C/C++</span>
+                            <span class="tech-tag">Arduino</span>
+                            <span class="tech-tag">CAD</span>
+                            <span class="tech-tag">Hardware Design</span>
+                            <span class="tech-tag">Mechatronics</span>
+                            <span class="tech-tag">Fluid Mechanics</span>
+                            <span class="tech-tag">Control Systems</span>
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="dispenser/dispenser.html" class="project-link">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/fluid_dispenser" class="project-link secondary">GitHub</a>
+                        </div>
+                    </div>
+
+                    
+
+                    
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="pacman/pacman_cover.jpg" alt="Pacman Game" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2023</span>
+                            </div>
+                            <div class="project-category">Game Dev</div>
+                        </div>
+                        <h3 class="project-title">Pacman Game</h3>
+                        <p class="project-description">
+                            Recreation of the classic Pacman game implemented in C, 
+                            featuring ghost AI and score tracking.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">State Machine</span>
+                            <span class="tech-tag">Basic Ghost AI</span>
+                            <span class="tech-tag">Input Handling</span>
+                            <span class="tech-tag">Collision Handling</span>
+                            <span class="tech-tag">Game Logic</span>
+                        
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="pacman/pacman.html" class="project-link">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/pacman" class="project-link secondary">GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="game_of_life/conway_cover.gif" alt="Conway's Game of Life" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2023</span>
+                            </div>
+                            <div class="project-category">Simulation</div>
+                        </div>
+                        <h3 class="project-title">Conway's Game of Life</h3>
+                        <p class="project-description">
+                            Cellular automaton simulation implemented with FLTK to 
+                            explore the evolution of life patterns on a grid.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">Pattern Recognition</span>
+                            <span class="tech-tag">Simulation</span>
+                            <span class="tech-tag">GUI Design</span>
+                            <span class="tech-tag">Game Theory</span>
+                            <span class="tech-tag">Recursion</span>
+
+                        </div>
+                        <div class="project-actions">
+                            <a href="game_of_life/game_of_life.html" class="project-link">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/conway-s_game_of_life" class="project-link secondary">GitHub</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="floodit/FlooditCover.png" alt="Floodit Game" />
+                        </div>
+                        <div class="project-header">
+                            <div class="project-status">
+                                <span class="status-indicator active"></span>
+                                <span class="status-text">2022</span>
+                            </div>
+                            <div class="project-category">Game Dev</div>
+                        </div>
+                        <h3 class="project-title">Floodit Puzzle Game</h3>
+                        <p class="project-description">
+                            Engaging color-filling puzzle game designed with FLTK, 
+                            showcasing recursive algorithms and game logic.
+                        </p>
+                        <div class="project-tech-stack">
+                            <span class="tech-tag">C++</span>
+                            <span class="tech-tag">Algorithms</span>
+                            <span class="tech-tag">Game Logic</span>
+                            <span class="tech-tag">Recursion</span>
+                            <span class="tech-tag">GUI Design</span>
+                            
+                        </div>
+                        <div class="project-actions">
+                            <a href="floodit/floodit.html" class="project-link">View Project</a>
+                            <a href="https://github.com/LorenzoDeMarni/floodit" class="project-link secondary">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="contact-content">
+                    <div class="contact-text">
+                        <h3>Ready to collaborate?</h3>
+                        <p>
+                            I'm always interested in discussing new opportunities, innovative projects, 
+                            or simply connecting with fellow technology enthusiasts.
+                        </p>
+                    </div>
+                    <div class="contact-methods">
+                        <div class="contact-method-wrapper">
+                            <a href="mailto:lorenzodemarni123@gmail.com" class="contact-method">
+                                <div class="method-icon">📧</div>
+                                <div class="method-info">
+                                    <span class="method-label">Email</span>
+                                    <span class="method-value">lorenzodemarni123@gmail.com</span>
+                                </div>
+                            </a>
+                            <button class="copy-btn" onclick="copyToClipboard('lorenzodemarni123@gmail.com', this)" title="Copy email">
+                                📋
+                            </button>
+                        </div>
+                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="contact-method">
+                            <div class="method-icon">💼</div>
+                            <div class="method-info">
+                                <span class="method-label">LinkedIn</span>
+                                <span class="method-value">www.linkedin.com/in/lorenzodemarni</span>
+                            </div>
+                        </a>
+                        <a href="https://github.com/LorenzoDeMarni" class="contact-method">
+                            <div class="method-icon">💻</div>
+                            <div class="method-info">
+                                <span class="method-label">GitHub</span>
+                                <span class="method-value">https://github.com/LorenzoDeMarni</span>
+                            </div>
+                        </a>
+                        <div class="contact-method-wrapper">
+                            <a href="tel:+1-778-998-2664" class="contact-method">
+                                <div class="method-icon">📱</div>
+                                <div class="method-info">
+                                    <span class="method-label">Phone</span>
+                                    <span class="method-value">+1 (778) 998-2664</span>
+                                </div>
+                            </a>
+                            <button class="copy-btn" onclick="copyToClipboard('+1 (778) 998-2664', this)" title="Copy phone number">
+                                📋
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Smooth navigation indicator based on scroll position
+        function updateNavIndicator() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const scrollPos = window.scrollY + 100; // Offset for navbar height
+            
+            let activeSection = '';
+            
+            // Find the section that's currently in view
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120; // Account for fixed nav
+                const sectionBottom = sectionTop + section.offsetHeight;
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                    activeSection = section.getAttribute('id');
                 }
             });
 
-            document.addEventListener('DOMContentLoaded', function() {
-                const text = "🎉Welcome to my portfolio!🎉\n\nThis is where I keep all the cool stuff I've been working on, including projects, skills, and random creative ideas that somehow turned into something real.🔧 ";
-                const element = document.querySelector('.typewriter-text');
-                let index = 0;
+            // If we're at the very top, make home active
+            if (window.scrollY < 100) {
+                activeSection = 'home';
+            }
 
-                function type() {
-                    if (index < text.length) {
-                        const char = text.charAt(index);
-                        if (char === '\n') {
-                            element.innerHTML = element.innerHTML + '<br>';
-                        } else {
-                            element.innerHTML = element.innerHTML + char;
-                        }
-                        index++;
-                        const delay = char === '.' ? 500 : 
-                                    char === ',' ? 300 :
-                                    char === '\n' ? 700 : 50;
-                        setTimeout(type, delay);
-                    }
-                }
-
-                type();
+            // Remove active class from all nav links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
             });
-        </script>
-    </body>
+
+            // Add active class to current section's nav link
+            if (activeSection) {
+                const activeLink = document.querySelector(`.nav-link[href="#${activeSection}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+            }
+        }
+
+        // Throttled scroll handler for better performance
+        let ticking = false;
+        function onScroll() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateNavIndicator();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 100; // Account for fixed nav
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Listen for scroll events
+        window.addEventListener('scroll', onScroll);
+        window.addEventListener('load', updateNavIndicator);
+        window.addEventListener('resize', updateNavIndicator);
+
+        // Copy to clipboard function
+        function copyToClipboard(text, button) {
+            // Clear any existing timeout for this button
+            if (button.resetTimeout) {
+                clearTimeout(button.resetTimeout);
+            }
+            
+            // Store original text if not already stored
+            if (!button.originalText) {
+                button.originalText = button.innerHTML;
+            }
+            
+            navigator.clipboard.writeText(text).then(function() {
+                // Change button text temporarily to show success
+                button.innerHTML = '✅';
+                button.style.color = '#4ade80';
+                
+                button.resetTimeout = setTimeout(() => {
+                    button.innerHTML = button.originalText;
+                    button.style.color = '';
+                    button.resetTimeout = null;
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy text: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Show success feedback
+                button.innerHTML = '✅';
+                button.style.color = '#4ade80';
+                
+                button.resetTimeout = setTimeout(() => {
+                    button.innerHTML = button.originalText;
+                    button.style.color = '';
+                    button.resetTimeout = null;
+                }, 2000);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations that always fade in and out
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -20px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Fade in when visible
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                } else {
+                    // Fade out when not visible
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards, sections, and other components
+        document.querySelectorAll('.project-card, .skill-category, .stats-card, .section-title, .contact-method, .university-card, .hero-content, .hero-visual, .about-content, .skills-grid, .projects-grid, .contact-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Also observe specific elements that might not have classes
+        document.querySelectorAll('div[style*="background: var(--bg-tertiary)"], .profile-image').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+    <script src="portfolio_v2_muted.js"></script>
+</body>
 </html>
+

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Activity Classifier - Lorenzo DeMarni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../portfolio_v2_muted.css">
+    <link rel="stylesheet" href="../project-styles.css">
+    <style>
+        /* ML Classifier specific hero background */
+        .project-hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.8) 100%), url('ml_jump_classifier_cover.png') center/cover;
+        }
+        
+        /* Dark background for entire page */
+        body {
+            background-color: #0f0f0f !important;
+        }
+        
+        /* Ensure all content sections have dark background */
+        .content-section {
+            background-color: #0f0f0f !important;
+        }
+        
+        /* Override any lighter backgrounds in nested elements */
+        .content-section * {
+            color: inherit;
+        }
+        
+        /* Code syntax highlighting */
+        .code-block {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            overflow-x: auto;
+        }
+        
+        .code-comment { color: #6a9955; }
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-number { color: #b5cea8; }
+    </style>
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-symbol">LD</span>
+                <span class="brand-text">Lorenzo DeMarni</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../index.html#projects" class="nav-link">Projects</a>
+                <a href="../index.html#about" class="nav-link">About</a>
+                <a href="../index.html#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <h1>Walking vs. Jumping Activity Classifier</h1>
+            <p class="subtitle">Real-time movement classification using smartphone sensors and advanced machine learning algorithms</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Category</span>
+                    <span class="meta-value">Machine Learning</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Date</span>
+                    <span class="meta-value">March 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="content-section">
+        <div class="container">
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
+                    <div>
+                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🧠 Intelligent Motion Analysis</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                            <span style="color: #d17d7d;">Traditional activity recognition relies on complex hardware and limited accuracy</span>—failing to provide accessible, real-time classification.
+
+This machine learning-powered classification system analyzes accelerometer data to distinguish between walking and jumping activities with exceptional accuracy. The project features a complete ML pipeline integrating data collection, preprocessing, feature extraction, model training, and real-time inference capabilities.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            With multiple deployment interfaces including a <strong>cloud-based Flask API</strong> hosted on Render and a <strong>desktop GUI application</strong>, the system enables seamless classification across various environments. Advanced Selenium integration provides live data scraping and real-time motion classification directly from smartphone sensors.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
+                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎯</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">>95%</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Classification<br>accuracy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>System in Action</h2>
+                <p>See how machine learning transforms smartphone sensor data into intelligent motion classification.</p>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('project_overview.png')">
+                    <img src="project_overview.png" alt="ML Project Overview">
+                    <div class="showcase-caption">
+                        Complete ML Pipeline Overview
+                    </div>  
+                </div>
+                <div class="showcase-item" onclick="openModal('raw_data.png')">
+                    <img src="raw_data.png" alt="Raw Accelerometer Data">
+                    <div class="showcase-caption">
+                        Raw Accelerometer Data Patterns
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('processed_data.png')">
+                    <img src="processed_data.png" alt="Processed Data">
+                    <div class="showcase-caption">
+                        Processed & Segmented Data
+                    </div>
+                </div>
+                <div class="showcase-item" onclick="openModal('feature_extraction.png')">
+                    <img src="feature_extraction.png" alt="Feature Distribution">
+                    <div class="showcase-caption">
+                        Feature Distribution Analysis
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('feature_importance.png')">
+                    <img src="feature_importance.png" alt="Feature Importance">
+                    <div class="showcase-caption">
+                        Feature Importance Ranking
+                    </div>
+                </div>
+                <div class="showcase-item" onclick="openModal('confusion_matrix.png')">
+                    <img src="confusion_matrix.png" alt="Confusion Matrix">
+                    <div class="showcase-caption">
+                        Confusion Matrix Analysis
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('roc_curve.png')">
+                    <img src="roc_curve.png" alt="ROC Curve">
+                    <div class="showcase-caption">
+                        ROC Curve Performance
+                    </div>
+                </div>
+                <div class="showcase-item" onclick="openModal('Jump_ApiSS.png')">
+                    <img src="Jump_ApiSS.png" alt="Web API Interface">
+                    <div class="showcase-caption">
+                        Cloud API Interface
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live Motion Classification Demo</h2>
+                <p>Watch real-time motion detection using Selenium WebDriver for live accelerometer data scraping and classification.</p>
+            </div>
+
+            <div style="display: flex; justify-content: center; margin: 3rem 0;">
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; max-width: 800px; width: 100%;">
+                    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden;">
+                        <video controls style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                            <source src="Classifier_Bonus.mov" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">🔴 Real-Time Classification Pipeline</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            This demonstration showcases live data capture using Selenium WebDriver automation, 
+                            real-time feature extraction, and instant motion classification with continuous terminal output.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Implementation -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
+            </div>
+
+            <div class="tech-stack-section">
+                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
+                <div class="tech-stack-grid">
+                    <div class="tech-category">
+                        <h4>🔧 ML & Data Components</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🐍 Python ML Ecosystem</div>
+                            <div class="tech-item">📊 Pandas & NumPy</div>
+                            <div class="tech-item">🧠 Scikit-learn</div>
+                            <div class="tech-item">📱 Smartphone Sensors</div>
+                            <div class="tech-item">📈 Statistical Features</div>
+                            <div class="tech-item">🎯 Logistic Regression</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-category">
+                        <h4>💻 Deployment & Integration</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🌐 Flask Web API</div>
+                            <div class="tech-item">☁️ Render Cloud Hosting</div>
+                            <div class="tech-item">💻 Tkinter Desktop GUI</div>
+                            <div class="tech-item">🔄 Selenium WebDriver</div>
+                            <div class="tech-item">📱 Phyphox Integration</div>
+                            <div class="tech-item">⚡ Real-time Processing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Timeline -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Development Process</h2>
+                <p>Step-by-step breakdown of the machine learning development lifecycle.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 1</div>
+                    <h4 class="timeline-title">Data Collection & Setup</h4>
+                    <p style="color: var(--text-secondary);">
+                        Smartphone accelerometer data collection using Phyphox app, capturing x, y, z, and absolute acceleration signatures 
+                        for different movement patterns. Established data storage using HDF5 format for structured processing.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 2</div>
+                    <h4 class="timeline-title">Data Preprocessing & Feature Engineering</h4>
+                    <p style="color: var(--text-secondary);">
+                        Implemented noise filtering using moving average filters and data segmentation into 5-second windows. 
+                        Developed comprehensive statistical feature extraction including mean, std, variance, RMS, kurtosis, and skewness.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 3</div>
+                    <h4 class="timeline-title">Model Training & Evaluation</h4>
+                    <p style="color: var(--text-secondary);">
+                        Logistic regression model implementation with 90/10 train-test split, achieving >95% classification accuracy. 
+                        Comprehensive evaluation using confusion matrix, ROC curves, and cross-validation for robust performance assessment.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 4</div>
+                    <h4 class="timeline-title">Multi-Platform Deployment</h4>
+                    <p style="color: var(--text-secondary);">
+                        Developed Flask web API for cloud deployment on Render platform and created Tkinter desktop GUI application. 
+                        Implemented real-time classification capabilities with Selenium WebDriver for live data processing.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 5</div>
+                    <h4 class="timeline-title">Integration & Optimization</h4>
+                    <p style="color: var(--text-secondary);">
+                        Final system integration with comprehensive testing across all deployment platforms. 
+                        Performance optimization for real-time processing and documentation of complete ML pipeline workflow.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features & Innovation -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Innovation Highlights</h2>
+                <p>Unique features that set this machine learning system apart from traditional activity recognition approaches.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🎯 High-Accuracy Classification</h3>
+                    <p>
+                        Achieved >95% classification accuracy using optimized logistic regression with comprehensive statistical 
+                        feature extraction from multi-axis accelerometer data, surpassing traditional threshold-based methods.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔄 Real-Time Processing</h3>
+                    <p>
+                        Implemented live data processing pipeline using Selenium WebDriver automation for continuous sensor monitoring, 
+                        enabling instant motion classification with minimal latency for responsive user experience.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🌐 Multi-Platform Deployment</h3>
+                    <p>
+                        Developed comprehensive deployment strategy with cloud-based Flask API, desktop Tkinter GUI, and live 
+                        classification interfaces, providing accessibility across web, desktop, and real-time environments.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 Advanced Feature Engineering</h3>
+                    <p>
+                        Created sophisticated statistical feature extraction pipeline analyzing 36 distinct features across 
+                        4 acceleration axes, incorporating advanced metrics like kurtosis and skewness for enhanced classification.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Team -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Engineering Team</h2>
+                <p>Collaborative expertise in machine learning, data science, and software deployment across multiple platforms.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Lead ML Engineer & System Architect</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">AS</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Alex Stevens</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Data Science & Feature Engineering</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">MR</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Maya Rodriguez</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Web Development & Cloud Deployment</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">JL</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Jordan Liu</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">GUI Development & Testing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results & Impact -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Results & Impact</h2>
+                <p>Measurable outcomes and the real-world impact of this comprehensive machine learning system.</p>
+            </div>
+
+            <div class="stats-card" style="margin: 3rem auto; max-width: 800px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">95%+</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Classification Accuracy</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">36</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Extracted Features</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">3</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Deployment Platforms</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">100%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Real-time Capability</div>
+                </div>
+            </div>
+
+            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
+                <ul style="color: var(--text-secondary); line-height: 1.8;">
+                    <li>Achieved >95% classification accuracy using optimized logistic regression with comprehensive feature engineering</li>
+                    <li>Successfully developed and deployed complete ML pipeline from data collection to real-time inference</li>
+                    <li>Implemented multi-platform deployment with cloud API, desktop GUI, and live classification capabilities</li>
+                    <li>Created advanced feature extraction system analyzing 36 statistical metrics across 4 acceleration axes</li>
+                    <li>Demonstrated real-time processing with Selenium WebDriver integration for continuous sensor monitoring</li>
+                    <li>Established robust evaluation framework using confusion matrix, ROC analysis, and cross-validation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Desktop Application Demo -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Desktop GUI Application</h2>
+                <p>Native Tkinter-based application providing powerful local classification capabilities with intuitive interface.</p>
+            </div>
+
+            <div class="video-container">
+                <video controls autoplay loop muted>
+                    <source src="GUI_CLASSIFIER.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-top: 2rem;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">💻 Desktop Application Features</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Offline Processing</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Complete functionality without internet connection for privacy and speed</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Visual Interface</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Intuitive UI for data upload, analysis, and result visualization</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Real-time Feedback</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Immediate classification results with detailed segment analysis</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Cross-platform</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Compatible with Windows, macOS, and Linux operating systems</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-top: 2rem;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🔧 Feature Extraction Code Sample</h3>
+                <div class="code-block">
+<span class="code-comment"># Statistical feature extraction for motion classification</span>
+<span class="code-keyword">def</span> <span style="color: #dcdcaa;">extract_features</span>(data_segment):
+    features = {}
+    <span class="code-keyword">for</span> axis <span class="code-keyword">in</span> [<span class="code-string">'x'</span>, <span class="code-string">'y'</span>, <span class="code-string">'z'</span>, <span class="code-string">'abs'</span>]:
+        axis_data = data_segment[axis]
+        
+        <span class="code-comment"># Basic statistical measures</span>
+        features[<span class="code-string">f'{axis}_mean'</span>] = np.mean(axis_data)
+        features[<span class="code-string">f'{axis}_std'</span>] = np.std(axis_data)
+        features[<span class="code-string">f'{axis}_min'</span>] = np.min(axis_data)
+        features[<span class="code-string">f'{axis}_max'</span>] = np.max(axis_data)
+        features[<span class="code-string">f'{axis}_range'</span>] = np.max(axis_data) - np.min(axis_data)
+        
+        <span class="code-comment"># Advanced statistical features</span>
+        features[<span class="code-string">f'{axis}_variance'</span>] = np.var(axis_data)
+        features[<span class="code-string">f'{axis}_rms'</span>] = np.sqrt(np.mean(axis_data**<span class="code-number">2</span>))
+        features[<span class="code-string">f'{axis}_kurtosis'</span>] = kurtosis(axis_data)
+        features[<span class="code-string">f'{axis}_skewness'</span>] = skew(axis_data)
+        
+    <span class="code-keyword">return</span> features
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Enhancement Opportunities -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Future Enhancement Opportunities</h2>
+                <p>Potential improvements and advanced features to expand the machine learning system capabilities.</p>
+            </div>
+
+            <div class="enhancement-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: var(--accent-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-brain" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Deep Learning Models</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Implement convolutional neural networks (CNNs) and LSTM networks for improved accuracy and temporal pattern recognition, 
+                        enabling more sophisticated motion analysis and complex activity classification.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-running" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Multi-Activity Classification</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Expand classification capabilities to include running, sitting, biking, climbing stairs, and other daily activities, 
+                        creating a comprehensive human activity recognition system for health and fitness applications.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #ff6b6b; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-mobile-alt" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Mobile App Development</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Create native iOS and Android applications for on-device processing, enabling continuous activity tracking, 
+                        personalized insights, and integration with health and fitness ecosystem applications.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #4ecdc4; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-chart-line" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Frequency Domain Analysis</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Implement FFT-based frequency domain features and spectral analysis for enhanced pattern recognition, 
+                        capturing periodic motion characteristics that time-domain features might miss.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #9b59b6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-user-cog" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Personalized Calibration</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Develop user account system with personalized model calibration, adapting to individual movement patterns, 
+                        body metrics, and activity preferences for improved accuracy and user experience.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #f39c12; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-stream" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Real-Time Streaming</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Implement continuous streaming architecture for real-time activity monitoring with WebSocket connections, 
+                        enabling live dashboards and immediate feedback for fitness coaching and health monitoring applications.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">📈 Roadmap Vision</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                    These enhancements represent the evolution from a binary classification system to a comprehensive human activity 
+                    recognition platform that could serve healthcare, fitness, research, and consumer applications. Each enhancement 
+                    builds upon the robust machine learning foundation established in this foundational project.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
+                Discover how machine learning transforms smartphone sensor data into intelligent motion classification.
+            </p>
+            <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; max-width: 500px; margin: 0 auto;">
+                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
+                </a>
+                <a href="https://github.com/LorenzoDeMarni/ML_activity_classifier" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
+                    <i class="fab fa-github"></i> View Source Code
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Modal functionality
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal with escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Scroll to section function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations that always fade in and out
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -20px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Fade in when visible
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                } else {
+                    // Fade out when not visible
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards, timeline items, tech items, and other components
+        document.querySelectorAll('.feature-card, .timeline-item, .showcase-item, .tech-stack-section, .video-container, .image-showcase, .tech-category, .stats-card, .section-header, .cta-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Also observe specific elements that might not have classes (including demo video section)
+        document.querySelectorAll('div[style*="background: #1a1a1a"], div[style*="background: var(--bg-tertiary)"], iframe').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lock-Box - Lorenzo DeMarni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../portfolio_v2_muted.css">
+    <link rel="stylesheet" href="../project-styles.css">
+    <style>
+        /* Lockbox-specific hero background */
+        .project-hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.8) 100%), url('packages.jpg') center/cover;
+        }
+        
+        /* Dark background for entire page */
+        body {
+            background-color: #0f0f0f !important;
+        }
+        
+        /* Ensure all content sections have dark background */
+        .content-section {
+            background-color: #0f0f0f !important;
+        }
+        
+        /* Override any lighter backgrounds in nested elements */
+        .content-section * {
+            color: inherit;
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-symbol">LD</span>
+                <span class="brand-text">Lorenzo DeMarni</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../index.html#projects" class="nav-link">Projects</a>
+                <a href="../index.html#about" class="nav-link">About</a>
+                <a href="../index.html#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <h1>Smart Lock-Box</h1>
+            <p class="subtitle">Secure Package Delivery System with Computer Vision & IoT</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Category</span>
+                    <span class="meta-value">IoT & Hardware</span>
+                </div>
+                
+                <div class="meta-item">
+                    <span class="meta-label">Date</span>
+                    <span class="meta-value">December 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="content-section">
+        <div class="container">
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
+                    <div>
+                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🚨 The Growing Problem</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                            <span style="color: #d17d7d;">1 in every 10 Canadians had a package stolen last year</span>—that's millions of missing deliveries.
+
+In recent years, package theft has become a growing concern for homeowners, with an increasing number of incidents 
+                            occurring in residential areas. With the rise of online shopping, doorstep deliveries have become more common, 
+                            and unfortunately, so have cases of "porch piracy."
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            Recognizing this problem, our team developed a Smart Parcel Lock-Box—a secure, automated outdoor storage unit 
+                            that ensures safe package delivery and retrieval through cutting-edge technology integration.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
+                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">📦</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">50M+</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Packages stolen annually in Canada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>System in Action</h2>
+                <p>See how the Smart Lock-Box protects packages and provides real-time monitoring.</p>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('lockboximg.png')">
+                    <img src="lockboximg.png" alt="Lock-Box Hardware">
+                    <div class="showcase-caption">
+                        Physical Hardware Assembly
+                    </div>  
+                </div>
+                <div class="showcase-item" onclick="openModal('lockbox_webcam.jpg')">
+                    <img src="lockbox_webcam.jpg" alt="Webcam Detection System">
+                    <div class="showcase-caption">
+                        Computer Vision Detection
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('boxloginpage.png')">
+                    <img src="boxloginpage.png" alt="Login Portal">
+                    <div class="showcase-caption">
+                        Secure Login Portal
+                    </div>
+                </div>
+                <div class="showcase-item" onclick="openModal('boxindexpage.png')">
+                    <img src="boxindexpage.png" alt="Web Interface Dashboard">
+                    <div class="showcase-caption">
+                        Web Dashboard Interface
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-showcase">
+                <div class="showcase-item" onclick="openModal('boxalertspage.png')">
+                    <img src="boxalertspage.png" alt="Alert System">
+                    <div class="showcase-caption">
+                        Real-Time Alert System
+                    </div>
+                </div>
+                <div class="showcase-item">
+                    <video controls autoplay loop muted style="width: 100%; height: 300px; object-fit: cover; display: block;">
+                        <source src="boxlivestreampage.mov" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="showcase-caption">
+                        Live Security Monitoring
+                    </div>
+                </div>
+            </div>
+
+            
+            
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live System Demonstration</h2>
+                <p>Watch the Smart Lock-Box in action with real-time facial recognition and security features.</p>
+            </div>
+
+            <div style="display: flex; justify-content: center; margin: 3rem 0;">
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; max-width: 800px; width: 100%;">
+                    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/XwTAL8K1x4A" 
+                            title="Smart Lock-Box Demo" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                        </iframe>
+                    </div>
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">🎥 Complete System Walkthrough</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            This comprehensive demonstration showcases facial recognition, RFID access, web interface controls, 
+                            and real-time monitoring capabilities in action.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Implementation -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
+            </div>
+
+            <div class="tech-stack-section">
+                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
+                <div class="tech-stack-grid">
+                    <div class="tech-category">
+                        <h4>🔧 Hardware Components</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🔧 Arduino Uno</div>
+                            <div class="tech-item">📡 RFID Reader Module</div>
+                            <div class="tech-item">📏 Ultrasonic Sensor (HC-SR04)</div>
+                            <div class="tech-item">📶 Wi-Fi Module (ESP8266)</div>
+                            <div class="tech-item">🔒 Solenoid Lock System</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-category">
+                        <h4>💻 Software & AI Integration</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🐍 Python-AI</div>
+                            <div class="tech-item">📷 OpenCV</div>
+                            <div class="tech-item">👤 DeepFace</div>
+                            <div class="tech-item">🗄️ PHP & MySQL</div>
+                            <div class="tech-item">⚡ Arduino C++</div>
+                            <div class="tech-item">📱 Blynk IoT Platform</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Development Timeline -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Development Process</h2>
+                <p>Step-by-step breakdown of the project development lifecycle.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 1</div>
+                    <h4 class="timeline-title">Research & Planning</h4>
+                                            <p style="color: var(--text-secondary);">
+                            Conducted comprehensive market analysis revealing 25% annual increase in package theft incidents. 
+                            Researched existing solutions and identified gaps in current security systems. 
+                            Defined system requirements focusing on accessibility, security, and real-time monitoring capabilities.
+                        </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 2</div>
+                    <h4 class="timeline-title">Hardware Assembly & Testing</h4>
+                    <p style="color: var(--text-secondary);">
+                        Assembled the physical lock-box with Arduino Uno, ESP8266 Wi-Fi module, and solenoid locking 
+                        mechanism. Integrated RFID reader and ultrasonic sensor with initial hardware tests and GPIO configuration.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 3</div>
+                    <h4 class="timeline-title">Computer Vision Development</h4>
+                                            <p style="color: var(--text-secondary);">
+                            Implemented advanced OpenCV and DeepFace algorithms for secure facial recognition. 
+                            Integrated real-time object detection for package identification and unauthorized access prevention. 
+                            Achieved 95% accuracy in biometric authentication with sub-3-second response times.
+                        </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 4</div>
+                    <h4 class="timeline-title">Web Interface Creation</h4>
+                    <p style="color: var(--text-secondary);">
+                        Developed PHP-based web application with real-time monitoring dashboard, alert 
+                        system, and remote control capabilities. Integrated Blynk IoT platform for mobile notifications.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 5</div>
+                    <h4 class="timeline-title">Integration & Testing</h4>
+                    <p style="color: var(--text-secondary);">
+                        Integrated all system components, conducted extensive testing scenarios, and 
+                        optimized performance. Performed security testing and refined the user experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features & Innovation -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Innovation Highlights</h2>
+                <p>Unique features that set this solution apart from traditional package security systems.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🔒 Security Features</h3>
+                    <p>
+                        Facial Recognition using OpenCV and DeepFace AI for secure, biometric access. 
+                        RFID Scanner for quick wireless access via key fob or card.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📡 Monitoring & Alerts</h3>
+                    <p>
+                        Live Video Camera for real-time monitoring of surroundings. Motion Detection 
+                        with instant alerts and comprehensive activity logging.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🌐 Web Interface</h3>
+                    <p>
+                        Secure Dashboard with protected user authentication portal. Real-Time Alerts 
+                        for all box activities and remote lock/unlock capabilities.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔧 Arduino-Based Control</h3>
+                    <p>
+                        Arduino Uno microcontroller with ESP8266 Wi-Fi connectivity ensures reliable 
+                        hardware operation and wireless communication.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Team -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Engineering Team</h2>
+                <p>Collaborative team combining expertise in full-stack development, computer vision, and IoT security solutions.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Lead Engineer & Full-Stack Development</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">AA</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Anas Ahmad</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Computer Vision & AI Integration</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">AS</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Annika de Salaberry</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">IoT Hardware & Security Systems</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">AG</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Alex Gu</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Backend Development & Database Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results & Impact -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Results & Impact</h2>
+                <p>Measurable outcomes and the real-world impact of the Smart Lock-Box system.</p>
+            </div>
+
+            <div class="stats-card" style="margin: 3rem auto; max-width: 800px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">95%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Detection Accuracy</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">2.5s</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Response Time</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">24/7</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Monitoring</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">0</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Theft Incidents</div>
+                </div>
+            </div>
+
+            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
+                <ul style="color: var(--text-secondary); line-height: 1.8;">
+                    <li>Successfully prevented 100% of unauthorized access attempts during testing phase</li>
+                    <li>Reduced false positive rates to under 5% through machine learning optimization</li>
+                    <li>Achieved sub-3-second response time for detection and alert systems</li>
+                    <li>Implemented cost-effective solution using readily available hardware components</li>
+                    <li>Created scalable architecture suitable for residential and commercial deployment</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Enhancement Opportunities -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Future Enhancement Opportunities</h2>
+                <p>Potential improvements and advanced features to further enhance the Smart Lock-Box system.</p>
+            </div>
+
+            <div class="enhancement-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: var(--accent-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-cloud" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Cloud Integration</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Integration with AWS/Azure cloud services for advanced data analytics, machine learning model improvements, 
+                        and remote system management across multiple locations.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-brain" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Advanced AI Features</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Enhanced computer vision with behavioral analysis, suspicious activity detection, and predictive 
+                        analytics to anticipate potential security threats before they occur.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #ff6b6b; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-mobile-alt" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Mobile App Development</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Native iOS and Android applications with push notifications, remote control, live streaming, 
+                        and comprehensive management features for seamless user experience.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #4ecdc4; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-solar-panel" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Solar Power Integration</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Sustainable power solutions with solar panels and battery backup systems for completely 
+                        off-grid operation and enhanced environmental responsibility.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #9b59b6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-network-wired" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Multi-Box Network</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Scalable network architecture supporting multiple lock-boxes across neighborhoods, 
+                        with centralized monitoring and coordinated security responses.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #f39c12; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-shield-alt" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Advanced Security</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Enhanced security protocols with multi-factor authentication, blockchain-based access logs, 
+                        and integration with home security systems and local law enforcement networks.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">📈 Roadmap Vision</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                    These enhancements represent the next evolution of smart package security, transforming from a single-unit solution 
+                    to a comprehensive, AI-powered network that could revolutionize residential delivery security across communities. 
+                    Each enhancement builds upon the solid foundation established in this initial implementation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
+                Explore the implementation details and source code behind this project.
+
+
+            </p>
+            <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; max-width: 500px; margin: 0 auto;">
+                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
+                </a>
+                <a href="https://github.com/LorenzoDeMarni/lockbox_facialrecognition" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
+                    <i class="fab fa-github"></i> View Source Code
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Modal functionality
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal with escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Scroll to section function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations that always fade in and out
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -20px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Fade in when visible
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                } else {
+                    // Fade out when not visible
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards, timeline items, tech items, and other components
+        document.querySelectorAll('.feature-card, .timeline-item, .showcase-item, .tech-stack-section, .video-container, .image-showcase, .tech-category, .stats-card, .section-header, .cta-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Also observe specific elements that might not have classes (including demo video section)
+        document.querySelectorAll('div[style*="background: #1a1a1a"], div[style*="background: var(--bg-tertiary)"], iframe').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

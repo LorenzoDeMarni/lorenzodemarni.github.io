@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC-DC Power Supply & Amplifier - Lorenzo DeMarni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../portfolio_v2_muted.css">
+    <link rel="stylesheet" href="../project-styles.css">
+    <style>
+        /* AC DC Power Supply specific hero background */
+        .project-hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.9) 100%), url('ACDC_cover.png') center/cover;
+        }
+        
+        /* Dark background for entire page */
+        body {
+            background-color: #0f0f0f !important;
+        }
+        
+        /* Ensure all content sections have dark background */
+        .content-section {
+            background-color: #0f0f0f !important;
+        }
+        
+        /* Override any lighter backgrounds in nested elements */
+        .content-section * {
+            color: inherit;
+        }
+        
+        /* Coming soon overlay styling */
+        .coming-soon-overlay {
+            position: relative;
+            opacity: 0.7;
+        }
+        
+        .coming-soon-overlay::after {
+            content: '📋 Documentation In Progress';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .progress-indicator {
+            background: linear-gradient(90deg, var(--accent-primary), #ff9500);
+            height: 3px;
+            border-radius: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-symbol">LD</span>
+                <span class="brand-text">Lorenzo DeMarni</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../index.html#projects" class="nav-link">Projects</a>
+                <a href="../index.html#about" class="nav-link">About</a>
+                <a href="../index.html#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <h1>AC-DC Power Supply & Amplifier</h1>
+            <p class="subtitle">Advanced power electronics with integrated amplification and precise voltage regulation</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Category</span>
+                    <span class="meta-value">Circuit Design</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Date</span>
+                    <span class="meta-value">May 2024</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="content-section">
+        <div class="container">
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
+                    <div>
+                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">⚡ Advanced Power Electronics Design</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+                            <span style="color: #d17d7d;">Traditional power supply designs often lack integration and precise control</span>—limiting performance and efficiency.
+
+This comprehensive AC-DC power supply and amplifier project represents a complete power electronics solution featuring advanced voltage regulation, integrated audio amplification, and robust protection circuitry. The design emphasizes efficiency, stability, and modularity for versatile applications.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            Through collaborative engineering excellence, the project delivers precision power conversion with integrated amplification capabilities. Advanced circuit design techniques ensure optimal performance across varying load conditions while maintaining strict safety and efficiency standards.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
+                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">⚡</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">95%</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Power conversion<br>efficiency</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: var(--accent-primary); color: white; padding: 1rem; border-radius: 8px; margin: 2rem 0; text-align: center;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                    <div style="font-size: 1.5rem;">📋</div>
+                    <div>
+                        <strong>Documentation Status:</strong> Project completed - Comprehensive technical documentation in preparation
+                    </div>
+                </div>
+                <div class="progress-indicator" style="margin-top: 1rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>System in Action</h2>
+                <p>See the comprehensive power electronics system featuring precision regulation and integrated amplification.</p>
+            </div>
+
+            <div class="coming-soon-overlay">
+                <div class="image-showcase">
+                    <div class="showcase-item">
+                        <div style="background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: 12px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-primary);">⚡</div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Circuit Schematic</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Complete circuit diagram coming soon</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item">
+                        <div style="background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: 12px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-primary);">📱</div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">PCB Layout</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Professional PCB design documentation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-showcase">
+                    <div class="showcase-item">
+                        <div style="background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: 12px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-primary);">📊</div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Performance Analysis</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Comprehensive testing and validation results</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item">
+                        <div style="background: var(--bg-secondary); border: 2px dashed var(--border-color); border-radius: 12px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-primary);">🔧</div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Assembly Process</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Step-by-step construction documentation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Circuit Performance Demonstration</h2>
+                <p>Watch comprehensive testing and validation of the complete power supply and amplifier system.</p>
+            </div>
+
+            <div style="display: flex; justify-content: center; margin: 3rem 0;">
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; max-width: 800px; width: 100%;">
+                    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center;">
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-primary);">🎬</div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Performance Testing Video</h4>
+                            <p style="color: var(--text-secondary); line-height: 1.6;">
+                                Comprehensive demonstration video showcasing circuit operation, load testing, 
+                                efficiency measurements, and amplifier performance validation.
+                            </p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">🔬 Complete System Validation</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            This demonstration will include oscilloscope captures, efficiency measurements, load testing, 
+                            amplifier frequency response, and thermal performance analysis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Implementation -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
+            </div>
+
+            <div class="tech-stack-section">
+                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
+                <div class="tech-stack-grid">
+                    <div class="tech-category">
+                        <h4>🔧 Hardware Components</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">⚡ AC-DC Conversion Stage</div>
+                            <div class="tech-item">🔋 Voltage Regulation</div>
+                            <div class="tech-item">📡 Audio Amplification</div>
+                            <div class="tech-item">🛡️ Protection Circuitry</div>
+                            <div class="tech-item">🌡️ Thermal Management</div>
+                            <div class="tech-item">📊 Monitoring Systems</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-category">
+                        <h4>💻 Design & Analysis Tools</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🎯 Circuit Simulation</div>
+                            <div class="tech-item">📐 PCB Design Software</div>
+                            <div class="tech-item">📊 Performance Analysis</div>
+                            <div class="tech-item">🔬 Laboratory Testing</div>
+                            <div class="tech-item">⚙️ Component Selection</div>
+                            <div class="tech-item">📋 Documentation Tools</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Timeline -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Development Process</h2>
+                <p>Step-by-step breakdown of the circuit design and development lifecycle.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 1</div>
+                    <h4 class="timeline-title">Requirements Analysis & Design Specification</h4>
+                    <p style="color: var(--text-secondary);">
+                        Comprehensive requirements gathering including power specifications, load requirements, efficiency targets, 
+                        and integration constraints. Development of detailed design specifications and performance criteria.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 2</div>
+                    <h4 class="timeline-title">Circuit Design & Simulation</h4>
+                    <p style="color: var(--text-secondary);">
+                        Complete circuit design including power conversion stages, voltage regulation, amplification circuitry, 
+                        and protection systems. Extensive SPICE simulation for performance validation and optimization.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 3</div>
+                    <h4 class="timeline-title">Component Selection & PCB Design</h4>
+                    <p style="color: var(--text-secondary);">
+                        Strategic component selection balancing performance, cost, and availability. Professional PCB layout 
+                        with optimization for thermal management, EMI reduction, and manufacturing considerations.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 4</div>
+                    <h4 class="timeline-title">Prototyping & Testing</h4>
+                    <p style="color: var(--text-secondary);">
+                        Breadboard prototyping for initial validation followed by PCB assembly and comprehensive testing. 
+                        Performance verification, load testing, efficiency measurements, and safety validation.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-step">Phase 5</div>
+                    <h4 class="timeline-title">Optimization & Documentation</h4>
+                    <p style="color: var(--text-secondary);">
+                        Final design optimization based on testing results, comprehensive performance characterization, 
+                        and preparation of complete technical documentation package.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features & Innovation -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Innovation Highlights</h2>
+                <p>Unique features that set this power electronics system apart from conventional designs.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>⚡ Integrated Power & Audio</h3>
+                    <p>
+                        Unified power supply and amplifier design eliminating the need for separate systems, 
+                        reducing component count, improving efficiency, and minimizing electromagnetic interference.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🎯 Precision Regulation</h3>
+                    <p>
+                        Advanced voltage regulation techniques ensuring stable output across varying load conditions, 
+                        with low ripple, fast transient response, and excellent line regulation performance.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🛡️ Comprehensive Protection</h3>
+                    <p>
+                        Multi-layered protection systems including overcurrent, overvoltage, thermal shutdown, 
+                        and reverse polarity protection ensuring safe operation under all conditions.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 High Efficiency Design</h3>
+                    <p>
+                        Optimized circuit topology achieving 95% efficiency through advanced switching techniques, 
+                        proper component selection, and thermal management strategies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Team -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Engineering Team</h2>
+                <p>Collaborative expertise in power electronics, circuit design, and advanced testing methodologies.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Lead Circuit Designer & Project Manager</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">MS</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Maya Swartz</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Power Electronics & Testing</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">RW</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ryan Wolfe-Sandy</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Amplifier Design & Analysis</p>
+                </div>
+
+                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">OS</div>
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Owen Swaine</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">PCB Design & Validation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results & Impact -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Results & Impact</h2>
+                <p>Measurable outcomes and the real-world impact of this comprehensive power electronics project.</p>
+            </div>
+
+            <div class="stats-card" style="margin: 3rem auto; max-width: 800px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">95%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Power Efficiency</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">4</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Protection Systems</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">2-in-1</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Integrated Design</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">100%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">Design Validation</div>
+                </div>
+            </div>
+
+            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
+                <ul style="color: var(--text-secondary); line-height: 1.8;">
+                    <li>Successfully designed and implemented integrated power supply and amplifier system achieving 95% efficiency</li>
+                    <li>Developed comprehensive protection systems ensuring safe operation under all load conditions</li>
+                    <li>Created unified design eliminating need for separate power and amplification systems</li>
+                    <li>Achieved excellent voltage regulation with low ripple and fast transient response</li>
+                    <li>Completed full design validation through extensive testing and performance characterization</li>
+                    <li>Established collaborative engineering workflow across multi-disciplinary team</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Enhancement Opportunities -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Future Enhancement Opportunities</h2>
+                <p>Potential improvements and advanced features to expand the power electronics system capabilities.</p>
+            </div>
+
+            <div class="enhancement-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: var(--accent-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-microchip" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Digital Control Integration</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Implement microcontroller-based digital control for dynamic regulation, programmable parameters, 
+                        remote monitoring, and advanced protection algorithms with real-time feedback.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-leaf" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Higher Efficiency Optimization</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Explore advanced switching topologies, synchronous rectification, and GaN/SiC components 
+                        to achieve >98% efficiency while reducing size and thermal requirements.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #ff6b6b; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-expand-arrows-alt" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Modular Architecture</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Develop modular system architecture enabling scalable power configurations, hot-swappable modules, 
+                        and application-specific amplifier configurations for diverse use cases.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #4ecdc4; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-chart-line" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Advanced Monitoring</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Implement comprehensive monitoring systems with data logging, predictive maintenance algorithms, 
+                        and IoT connectivity for remote diagnostics and performance optimization.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #9b59b6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-shield-alt" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Enhanced Protection Systems</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Develop advanced protection algorithms including arc fault detection, ground fault monitoring, 
+                        and intelligent load management for mission-critical applications.
+                    </p>
+                </div>
+
+                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        <div style="width: 40px; height: 40px; background: #f39c12; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-industry" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <h3 style="color: var(--text-primary); margin: 0;">Commercial Production</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Optimize design for commercial manufacturing including cost reduction, automated assembly compatibility, 
+                        and regulatory compliance for professional market deployment.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">📈 Roadmap Vision</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                    These enhancements represent the evolution from a proof-of-concept design to a comprehensive power electronics 
+                    platform suitable for professional and commercial applications. Each enhancement builds upon the solid foundation 
+                    established in this foundational project.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
+                Comprehensive technical documentation is being prepared. Check back soon for detailed circuit diagrams and analysis.
+            </p>
+            <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; max-width: 500px; margin: 0 auto;">
+                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
+                </a>
+                <a href="https://github.com/LorenzoDeMarni/ac_dc_power_supply" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
+                    <i class="fab fa-github"></i> View Source Code
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Modal functionality
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal with escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Scroll to section function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations that always fade in and out
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -20px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Fade in when visible
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                } else {
+                    // Fade out when not visible
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards, timeline items, tech items, and other components
+        document.querySelectorAll('.feature-card, .timeline-item, .showcase-item, .tech-stack-section, .video-container, .image-showcase, .tech-category, .stats-card, .section-header, .cta-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Also observe specific elements that might not have classes (including demo video section)
+        document.querySelectorAll('div[style*="background: #1a1a1a"], div[style*="background: var(--bg-tertiary)"], iframe').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
