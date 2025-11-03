@@ -44,6 +44,7 @@
             <div class="nav-menu">
                 <a href="../index.html" class="nav-link">Home</a>
                 <a href="../index.html#about" class="nav-link">About</a>
+                <a href="../index.html#experience" class="nav-link">Experience</a>
                 <a href="../index.html#projects" class="nav-link">Projects</a>
                 <a href="../index.html#skills" class="nav-link">Skills</a>
                 <a href="../index.html#contact" class="nav-link">Contact</a>
@@ -65,7 +66,7 @@
                 
                 <div class="meta-item">
                     <span class="meta-label">Date</span>
-                    <span class="meta-value">December 2024</span>
+                    <span class="meta-value">Sep 2024 - Dec 2024</span>
                 </div>
             </div>
         </div>
@@ -107,59 +108,150 @@ In recent years, package theft has become a growing concern for homeowners, with
         <div class="container">
             <div class="section-header">
                 <h2>System in Action</h2>
-                <p>See how the Smart Lock-Box protects packages and provides real-time monitoring.</p>
+                <p>A comprehensive look at the hardware prototype, intelligent security features, and real-time monitoring capabilities.</p>
             </div>
 
-            <div class="image-showcase">
-                <div class="showcase-item" onclick="openModal('lockboximg.png')">
-                    <img src="lockboximg.png" alt="Lock-Box Hardware">
-                    <div class="showcase-caption">
-                        Physical Hardware Assembly
-                    </div>  
-                </div>
-                <div class="showcase-item" onclick="openModal('lockbox_webcam.jpg')">
-                    <img src="lockbox_webcam.jpg" alt="Webcam Detection System">
-                    <div class="showcase-caption">
-                        Computer Vision Detection
+            <!-- Physical Hardware Prototype -->
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-hammer" style="font-size: 1.5rem;"></i>
+                    Physical Hardware Assembly
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem;">
+                    <div>
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                            The Smart Lock-Box prototype was engineered from the ground up using a combination of 
+                            <strong style="color: var(--text-primary);">wooden planks</strong> for the main structural frame, 
+                            <strong style="color: var(--text-primary);">3D-printed parts</strong> for various structural components, 
+                            and carefully integrated electronics.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                            This hybrid construction approach allowed for rapid prototyping and iterative design improvements while 
+                            maintaining structural integrity and weather resistance for outdoor deployment.
+                        </p>
+                        
+                        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-primary); padding: 1rem; border-radius: 4px; margin-top: 1.5rem;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 1rem;">Key Components:</h4>
+                            <ul style="color: var(--text-secondary); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
+                                <li>Wooden plank construction for main chassis</li>
+                                <li>3D-printed structural components</li>
+                                <li>Arduino-based control system</li>
+                                <li>Industrial-grade solenoid lock</li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="image-showcase">
-                <div class="showcase-item" onclick="openModal('boxloginpage.png')">
-                    <img src="boxloginpage.png" alt="Login Portal">
-                    <div class="showcase-caption">
-                        Secure Login Portal
-                    </div>
-                </div>
-                <div class="showcase-item" onclick="openModal('boxindexpage.png')">
-                    <img src="boxindexpage.png" alt="Web Interface Dashboard">
-                    <div class="showcase-caption">
-                        Web Dashboard Interface
-                    </div>
-                </div>
-            </div>
-
-            <div class="image-showcase">
-                <div class="showcase-item" onclick="openModal('boxalertspage.png')">
-                    <img src="boxalertspage.png" alt="Alert System">
-                    <div class="showcase-caption">
-                        Real-Time Alert System
-                    </div>
-                </div>
-                <div class="showcase-item">
-                    <video controls autoplay loop muted style="width: 100%; height: 300px; object-fit: cover; display: block;">
-                        <source src="boxlivestreampage.mov" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="showcase-caption">
-                        Live Security Monitoring
+                    
+                    <div class="showcase-item" onclick="openModal('lockboximg.png')" style="cursor: pointer;">
+                        <img src="lockboximg.png" alt="Lock-Box Hardware" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
+                            Complete Hardware Assembly
+                        </div>
                     </div>
                 </div>
             </div>
 
-            
-            
+            <!-- Intelligent Detection System -->
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-brain" style="font-size: 1.5rem;"></i>
+                    Intelligent Detection & Verification System
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                    <div class="showcase-item" onclick="openModal('lockbox_webcam.jpg')" style="cursor: pointer;">
+                        <img src="lockbox_webcam.jpg" alt="Webcam Detection System" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
+                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
+                            OpenCV + DeepFace AI Recognition
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.5rem;">📡</span>
+                                Step 1: Motion Detection
+                            </h4>
+                            <p style="color: var(--text-secondary); line-height: 1.6;">
+                                The <strong style="color: var(--text-primary);">HC-SR04 ultrasonic sensor</strong> continuously monitors the area 
+                                in front of the lock-box. When a user approaches within the detection range, the system instantly triggers 
+                                and wakes the camera module for verification.
+                            </p>
+                        </div>
+                        
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.5rem;">📷</span>
+                                Step 2: Facial Recognition
+                            </h4>
+                            <p style="color: var(--text-secondary); line-height: 1.6;">
+                                The integrated <strong style="color: var(--text-primary);">camera system</strong> captures the user's face and 
+                                processes it through <strong style="color: var(--text-primary);">OpenCV and DeepFace algorithms</strong> to verify 
+                                identity against the authorized user database in real-time.
+                            </p>
+                        </div>
+                        
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
+                            <h4 style="color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="font-size: 1.5rem;">🔓</span>
+                                Step 3: Secure Access Control
+                            </h4>
+                            <p style="color: var(--text-secondary); line-height: 1.6;">
+                                Upon successful verification, the <strong style="color: var(--text-primary);">solenoid lock mechanism</strong> 
+                                receives a signal from the Arduino to unlock. The system can also be controlled remotely via the web interface 
+                                or RFID authentication, providing multiple layers of security.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Interface & Monitoring -->
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-desktop" style="font-size: 1.5rem;"></i>
+                    Web Interface & Real-Time Monitoring
+                </h3>
+                
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                    The comprehensive web dashboard provides complete control and monitoring capabilities. Built with PHP and MySQL, 
+                    the interface offers secure authentication, live camera feeds, activity logs, and remote lock control—all accessible 
+                    from any internet-connected device.
+                </p>
+
+                <div class="image-showcase">
+                    <div class="showcase-item" onclick="openModal('boxloginpage.png')">
+                        <img src="boxloginpage.png" alt="Login Portal">
+                        <div class="showcase-caption">
+                            Secure Authentication Portal
+                        </div>
+                    </div>
+                    <div class="showcase-item" onclick="openModal('boxindexpage.png')">
+                        <img src="boxindexpage.png" alt="Web Interface Dashboard">
+                        <div class="showcase-caption">
+                            Central Control Dashboard
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-showcase" style="margin-top: 2rem;">
+                    <div class="showcase-item" onclick="openModal('boxalertspage.png')">
+                        <img src="boxalertspage.png" alt="Alert System">
+                        <div class="showcase-caption">
+                            Real-Time Alert System
+                        </div>
+                    </div>
+                    <div class="showcase-item">
+                        <video controls autoplay loop muted style="width: 100%; height: 300px; object-fit: cover; display: block; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <source src="boxlivestreampage.mov" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="showcase-caption">
+                            Live Camera Streaming
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -269,7 +361,7 @@ In recent years, package theft has become a growing concern for homeowners, with
                                             <p style="color: var(--text-secondary);">
                             Implemented advanced OpenCV and DeepFace algorithms for secure facial recognition. 
                             Integrated real-time object detection for package identification and unauthorized access prevention. 
-                            Achieved 95% accuracy in biometric authentication with sub-3-second response times.
+                            Achieved 95% accuracy with 5% false recognition at the chosen operating threshold.
                         </p>
                 </div>
 
@@ -350,37 +442,31 @@ In recent years, package theft has become a growing concern for homeowners, with
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Lead Engineer & Full-Stack Development</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">ET</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ethan Toste</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Computer Vision & AI Integration</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">RY</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ryan Yim</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">IoT Hardware & Security Systems</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">JT</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Jacob Tam</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Backend Development & Database Design</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #95a5a6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">KA</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Kian Abbassi</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">System Architecture & Integration</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">JR</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Jack Rastin</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Testing & Quality Assurance</p>
                 </div>
             </div>
         </div>
@@ -400,8 +486,8 @@ In recent years, package theft has become a growing concern for homeowners, with
                     <div style="color: var(--text-muted); font-size: 0.9rem;">Detection Accuracy</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">2.5s</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Response Time</div>
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">5%</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">False Recognition</div>
                 </div>
                 <div style="text-align: center;">
                     <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">24/7</div>
@@ -417,8 +503,8 @@ In recent years, package theft has become a growing concern for homeowners, with
                 <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
                 <ul style="color: var(--text-secondary); line-height: 1.8;">
                     <li>Successfully prevented 100% of unauthorized access attempts during testing phase</li>
-                    <li>Reduced false positive rates to under 5% through machine learning optimization</li>
-                    <li>Achieved sub-3-second response time for detection and alert systems</li>
+                    <li>Achieved 95% accuracy with 5% false recognition through machine learning optimization</li>
+                    <li>Implemented multi-factor authentication combining facial recognition, RFID, and mobile app codes</li>
                     <li>Implemented cost-effective solution using readily available hardware components</li>
                     <li>Created scalable architecture suitable for residential and commercial deployment</li>
                 </ul>
@@ -534,12 +620,12 @@ In recent years, package theft has become a growing concern for homeowners, with
 
 
             </p>
-            <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; max-width: 500px; margin: 0 auto;">
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 0 auto;">
                 <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
                     <i class="fas fa-arrow-left"></i> Back to Projects
                 </a>
                 <a href="https://github.com/LorenzoDeMarni/lockbox_facialrecognition" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
-                    <i class="fab fa-github"></i> View Source Code
+                    <i class="fab fa-github"></i> GitHub
                 </a>
             </div>
         </div>

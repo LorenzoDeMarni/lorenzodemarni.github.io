@@ -44,6 +44,7 @@
             <div class="nav-menu">
                 <a href="../index.html" class="nav-link">Home</a>
                 <a href="../index.html#about" class="nav-link">About</a>
+                <a href="../index.html#experience" class="nav-link">Experience</a>
                 <a href="../index.html#projects" class="nav-link">Projects</a>
                 <a href="../index.html#skills" class="nav-link">Skills</a>
                 <a href="../index.html#contact" class="nav-link">Contact</a>
@@ -88,9 +89,7 @@ In collaboration with the Canadian Space Agency (CSA), this project focused on e
                     </div>
                     <div style="text-align: center;">
                         <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎯</div>
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">38°</div>
-                            <div style="color: var(--text-muted); font-size: 0.9rem;">Max slope angle<br>achieved</div>
+                            <img src="csa.png" alt="Canadian Space Agency" style="width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto;">
                         </div>
                     </div>
                 </div>
@@ -103,53 +102,119 @@ In collaboration with the Canadian Space Agency (CSA), this project focused on e
         <div class="container">
             <div class="section-header">
                 <h2>System in Action</h2>
-                <p>See how the Enhanced Rover Traction System conquers challenging lunar terrain with advanced engineering solutions.</p>
+                <p>A comprehensive look at the enhanced rover design, real-world performance, and key mechanical components.</p>
             </div>
 
-            <div class="image-showcase">
-                <div class="showcase-item" onclick="openModal('RoverPic1.jpeg')">
-                    <img src="RoverPic1.jpeg" alt="Enhanced Rover Design">
-                    <div class="showcase-caption">
-                        Enhanced Rover Assembly
-                    </div>  
+            <!-- Rover Assembly & Comparison -->
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-robot" style="font-size: 1.5rem;"></i>
+                    Enhanced Rover Assembly
+                </h3>
+                
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                    The enhanced rover design represents a significant evolution from the baseline CSA rover platform. Through strategic 
+                    modifications including <strong style="color: var(--text-primary);">motor-propelled legs</strong>, 
+                    <strong style="color: var(--text-primary);">optimized wheel geometry</strong>, and 
+                    <strong style="color: var(--text-primary);">extended chassis design</strong>, we achieved a 200% improvement in 
+                    slope-climbing capability.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                    This transformation showcases the power of targeted engineering improvements—maintaining all CSA constraints while 
+                    dramatically expanding operational capabilities for challenging lunar terrain navigation.
+                </p>
+                
+                <div class="showcase-item" onclick="openModal('RoverPic1.jpeg')" style="cursor: pointer; margin-bottom: 1.5rem;">
+                    <img src="RoverPic1.jpeg" alt="Enhanced Rover Assembly" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
+                        Complete Enhanced Rover Assembly
+                    </div>
                 </div>
-                <div class="showcase-item">
-                    <video controls autoplay loop muted style="width: 100%; height: 300px; object-fit: cover; display: block;">
-                        <source src="RoverOperation.mov" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="showcase-caption">
-                        Real-World Performance Testing
+                
+                <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-primary); padding: 1rem; border-radius: 4px;">
+                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 1rem;">Key Enhancements:</h4>
+                    <ul style="color: var(--text-secondary); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
+                        <li>Motor-driven leg deployment system</li>
+                        <li>Enhanced traction wheel design</li>
+                        <li>Extended 4-wheel drive chassis</li>
+                        <li>Optimized weight distribution</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Real-World Performance Testing -->
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-video" style="font-size: 1.5rem;"></i>
+                    Real-World Performance Testing
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                    <div>
+                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                            Watch the enhanced rover demonstrate its superior traction capabilities on simulated lunar terrain. The video showcases 
+                            the dramatic improvement in slope-climbing performance, from the baseline 22° maximum angle to the enhanced 38° capability—a 
+                            73% increase that fundamentally expands mission operational range.
+                        </p>
+                        <p style="color: var(--text-secondary); line-height: 1.8;">
+                            This real-world testing validates the design improvements and demonstrates the rover's ability to navigate challenging 
+                            terrain that would have been impossible with the baseline configuration. The enhanced traction system maintains stability 
+                            and control throughout the climb, showcasing the reliability required for lunar mission operations.
+                        </p>
+                    </div>
+
+                    <div class="showcase-item">
+                        <video controls autoplay loop muted style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color); display: block;">
+                            <source src="RoverOperation.mov" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
+                            Enhanced Traction System in Operation
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="image-showcase">
-                <div class="showcase-item" onclick="openModal('wheels.jpg')">
-                    <img src="wheels.jpg" alt="Enhanced Wheels">
-                    <div class="showcase-caption">
-                        Enhanced Wheel Design
-                    </div>
-                </div>
-                <div class="showcase-item" onclick="openModal('legs.jpg')">
-                    <img src="legs.jpg" alt="Motor-Propelled Legs">
-                    <div class="showcase-caption">
-                        Motor-Propelled Legs
-                    </div>
-                </div>
-            </div>
+            <!-- Component Showcase -->
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
+                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-cogs" style="font-size: 1.5rem;"></i>
+                    Key Mechanical Components
+                </h3>
+                
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                    The enhanced rover design integrates multiple specialized components working in harmony to achieve superior terrain 
+                    navigation capabilities. Each component was carefully engineered to maximize performance while maintaining CSA compliance 
+                    for volume, weight, and electronic constraints.
+                </p>
 
-            <div class="image-showcase">
-                <div class="showcase-item" onclick="openModal('roverside.jpg')">
-                    <img src="roverside.jpg" alt="4-Wheel Drive System">
-                    <div class="showcase-caption">
-                        Extended Chassis & 4-Wheel Drive
+                <div class="image-showcase">
+                    <div class="showcase-item" onclick="openModal('wheels.jpg')">
+                        <img src="wheels.jpg" alt="Enhanced Wheels">
+                        <div class="showcase-caption">
+                            Enhanced Traction Wheels
+                        </div>
+                    </div>
+                    <div class="showcase-item" onclick="openModal('legs.jpg')">
+                        <img src="legs.jpg" alt="Motor-Propelled Legs">
+                        <div class="showcase-caption">
+                            Motor-Propelled Leg System
+                        </div>
                     </div>
                 </div>
-                <div class="showcase-item" onclick="openModal('Gearbox.jpg')">
-                    <img src="Gearbox.jpg" alt="Gearbox System">
-                    <div class="showcase-caption">
-                        Advanced Gearbox System
+
+                <div class="image-showcase" style="margin-top: 2rem;">
+                    <div class="showcase-item" onclick="openModal('roverside.jpg')">
+                        <img src="roverside.jpg" alt="Extended Chassis">
+                        <div class="showcase-caption">
+                            Extended Chassis & Drive System
+                        </div>
+                    </div>
+                    <div class="showcase-item" onclick="openModal('roverinternal.jpg')">
+                        <img src="roverinternal.jpg" alt="Internal Components">
+                        <div class="showcase-caption">
+                            Internal Component Layout
+                        </div>
                     </div>
                 </div>
             </div>
@@ -338,31 +403,26 @@ In collaboration with the Canadian Space Agency (CSA), this project focused on e
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Lead Engineer & Systems Integration</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">KK</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Kyle Kasouf</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Mechanical Design & CAD Modeling</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">RK</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Robin Krasinkiewicz</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Testing & Performance Validation</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LC</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lauren Cribbie</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Control Systems & Electronics</p>
                 </div>
 
                 <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
                     <div style="width: 60px; height: 60px; background: #95a5a6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">EH</div>
                     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Evan Hovorka</h4>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Software Development & Testing</p>
                 </div>
             </div>
         </div>
@@ -508,19 +568,56 @@ In collaboration with the Canadian Space Agency (CSA), this project focused on e
         </div>
     </section>
 
+    <!-- Technical Architecture -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
+            </div>
+
+            <div class="tech-stack-section">
+                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
+                <div class="tech-stack-grid">
+                    <div class="tech-category">
+                        <h4>🎨 3D Design & CAD</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🔧 SolidWorks CAD</div>
+                            <div class="tech-item">📐 Parametric Modeling</div>
+                            <div class="tech-item">🔩 Assembly Design</div>
+                            <div class="tech-item">🎬 Motion Studies</div>
+                            <div class="tech-item">📏 Engineering Drawings</div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-category">
+                        <h4>⚙️ Mechanical Systems</h4>
+                        <div class="tech-list">
+                            <div class="tech-item">🦾 Rocker-Bogie Suspension</div>
+                            <div class="tech-item">⚡ Gearbox Design</div>
+                            <div class="tech-item">🔄 Drive Train Systems</div>
+                            <div class="tech-item">📊 Structural Analysis</div>
+                            <div class="tech-item">🎯 Terrain Navigation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Call to Action -->
     <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 4rem;">
         <div class="container">
             <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
             <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Explore the complete engineering documentation and technical specifications behind this project.
+                Explore the implementation details and source code behind this project.
             </p>
-            <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; max-width: 500px; margin: 0 auto;">
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 0 auto;">
                 <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
                     <i class="fas fa-arrow-left"></i> Back to Projects
                 </a>
                 <a href="https://github.com/LorenzoDeMarni/enhanced_rover" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
-                    <i class="fab fa-github"></i> View Source Code
+                    <i class="fab fa-github"></i> GitHub
                 </a>
             </div>
         </div>
