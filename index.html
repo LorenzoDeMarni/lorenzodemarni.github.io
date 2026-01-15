@@ -4,10 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lorenzo DeMarni - Portfolio</title>
-    <link rel="stylesheet" href="portfolio_v2_muted.css">
+    <link rel="stylesheet" href="portfolio_metallic.css">
+    <style>
+        .fixed-background {
+            background-image: url('2.png');
+        }
+    </style>
 </head>
 <body>
-    <div class="grid-overlay"></div>
+    <!-- Fixed Background -->
+    <div class="fixed-background"></div>
     
     <nav class="modern-nav">
         <div class="nav-container">
@@ -937,8 +943,8 @@
             });
         });
 
-        // Listen for scroll events
-        window.addEventListener('scroll', onScroll);
+        // Listen for scroll events with passive option for better performance
+        window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('load', updateNavIndicator);
         window.addEventListener('resize', updateNavIndicator);
 
@@ -1000,31 +1006,29 @@
             });
         });
 
-        // Add scroll animations that always fade in and out
+        // Optimized scroll animations - only fade in, no fade out
         const observerOptions = {
             threshold: 0.1,
-            rootMargin: '150px 0px -50px 0px' // Trigger earlier with positive top margin
+            rootMargin: '50px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    // Fade in when visible
+                    // Fade in when visible (only once)
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
-                } else {
-                    // Fade out when not visible
-                    entry.target.style.opacity = '0';
-                    entry.target.style.transform = 'translateY(30px)';
+                    // Unobserve after animation to reduce overhead
+                    observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        // Observe all cards, sections, and other components
-        document.querySelectorAll('.project-card, .skill-category, .stats-card, .section-title, .contact-method, .university-card, .hero-content, .hero-visual, .about-content, .skills-grid, .projects-grid, .contact-content').forEach(el => {
+        // Observe only key elements (reduced list for better performance)
+        document.querySelectorAll('.project-card, .skill-category, .stats-card, .university-card').forEach(el => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
             observer.observe(el);
             
             // Immediately show elements already in viewport on page load
@@ -1032,21 +1036,7 @@
             if (rect.top < window.innerHeight && rect.bottom > 0) {
                 el.style.opacity = '1';
                 el.style.transform = 'translateY(0)';
-            }
-        });
-
-        // Also observe specific elements that might not have classes
-        document.querySelectorAll('div[style*="background: var(--bg-tertiary)"], .profile-image').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
+                observer.unobserve(el);
             }
         });
     </script>

@@ -8,27 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_v2_muted.css">
+    <link rel="stylesheet" href="../portfolio_metallic.css">
     <link rel="stylesheet" href="../project-styles.css">
     <style>
-        /* Game of Life specific hero background */
-        .project-hero {
-            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.8) 100%), url('LifeCover.png') center/cover;
-        }
-        
-        /* Dark background for entire page */
-        body {
-            background-color: #0f0f0f !important;
-        }
-        
-        /* Ensure all content sections have dark background */
-        .content-section {
-            background-color: #0f0f0f !important;
-        }
-        
-        /* Override any lighter backgrounds in nested elements */
-        .content-section * {
-            color: inherit;
+        .fixed-background {
+            background-image: url('../1.png');
         }
         
         /* Custom pattern display */
@@ -58,6 +42,9 @@
     
 </head>
 <body>
+    <!-- Fixed Background -->
+    <div class="fixed-background"></div>
+    
     <!-- Navigation -->
     <nav class="modern-nav">
         <div class="nav-container">
@@ -402,38 +389,38 @@
             });
         });
 
-        // Add scroll animations
+        // Optimized scroll animations - only fade in, no fade out
         const observerOptions = {
             threshold: 0.1,
-            rootMargin: '0px 0px -20px 0px'
+            rootMargin: '50px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    // Fade in when visible (only once)
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
-                } else {
-                    entry.target.style.opacity = '0';
-                    entry.target.style.transform = 'translateY(30px)';
+                    // Unobserve after animation to reduce overhead
+                    observer.unobserve(entry.target);
                 }
             });
         }, observerOptions);
 
-        // Observe elements for animation
+        // Observe only key elements (reduced list for better performance)
         document.querySelectorAll('.feature-card, .video-container, .section-header, .cta-section, .pattern-display, .code-display').forEach(el => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
             observer.observe(el);
-        });
-
-        // Also observe styled divs
-        document.querySelectorAll('div[style*="background: var(--bg-tertiary)"]').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
+            
+            // Immediately show elements already in viewport on page load
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+                observer.unobserve(el);
+            }
         });
     </script>
 </body>
