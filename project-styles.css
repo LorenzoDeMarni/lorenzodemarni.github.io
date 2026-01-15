@@ -274,7 +274,7 @@
     background: linear-gradient(135deg, rgba(192, 192, 192, 0.2) 0%, rgba(160, 160, 160, 0.2) 100%);
     padding: 4rem 0;
     text-align: center;
-    margin-top: 4rem;
+    margin-top: 0;
     position: relative;
     z-index: 1;
     border-top: 1px solid var(--border-color);
