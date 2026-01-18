@@ -47,6 +47,8 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
 }
 
 /* Navigation - Glassmorphic */
@@ -921,10 +923,7 @@ section {
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
     .fixed-background {
-        height: 100vh;
-        background-attachment: scroll;
-        background-size: cover;
-        background-position: center;
+        height: 100%;
     }
     
     .nav-menu {
