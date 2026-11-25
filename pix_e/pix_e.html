@@ -1,343 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pix-E Smart Photo Organizer - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pix-E · Lorenzo DeMarni</title>
+  <meta name="description" content="A mobile app for clearing out a camera roll: go through your photos month by month and swipe to keep or delete.">
+  <meta property="og:title" content="Pix-E · Lorenzo DeMarni">
+  <meta property="og:description" content="A mobile app for clearing out a camera roll: go through your photos month by month and swipe to keep or delete.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/pix_e/pix_e.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/pix_e/demo-poster.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Pix-E Smart Photo Organizer</h1>
-            <p class="subtitle">AI-Powered Photo Management with Computer Vision</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Mobile App</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Timeline</span>
-                    <span class="meta-value">Ongoing</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Platform</span>
-                    <span class="meta-value">React Native</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Status</span>
-                    <span class="meta-value">In Development</span>
-                </div>
-            </div>
-        </div>
-    </section>
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Pix-E</h1>
+      <p class="lede">A mobile app for clearing out a camera roll: go through your photos month by month and swipe to keep or delete.</p>
+      <dl class="facts">
+        <div><dt>Status</dt><dd>In progress</dd></div>
+        <div><dt>Stack</dt><dd>React Native · TypeScript · Expo</dd></div>
+      </dl>
+      <figure class="media">
+        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Screen recording of Pix-E sorting photos by swiping"></video>
+        <figcaption>Sorting a month of photos.</figcaption>
+      </figure>
 
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">📱 The Photo Organization Challenge</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            Modern smartphones generate thousands of photos, but organizing them remains a tedious manual process. 
-                            Users struggle with blurry images, duplicates, and finding specific photos in their ever-growing galleries.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            Pix-E leverages computer vision and AI to automatically detect and organize photos, helping users 
-                            reclaim valuable storage space while keeping their memories perfectly organized.
-                        </p>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">📸</div>
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">2.5K+</div>
-                            <div style="color: var(--text-muted); font-size: 0.9rem;">Average photos per user</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <section>
+        <h2>What works now</h2>
+        <ul>
+          <li>Photos grouped by month, with progress through each month.</li>
+          <li>Swipe to keep or delete; deleted photos wait in a trash you can review.</li>
+          <li>Favourite a photo or add it to an album from the same screen.</li>
+        </ul>
+      </section>
 
-    <!-- Visual Showcase -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>App Preview</h2>
-                <p>Experience the intuitive interface and powerful AI-driven photo organization.</p>
-            </div>
+      <section>
+        <h2>Next</h2>
+        <p>Suggestions to speed things up: flag blurry shots with OpenCV, group near-duplicates, and sort photos into albums with an on-device TensorFlow Lite model.</p>
+      </section>
 
-            <div class="video-container">
-                <video controls autoplay loop muted>
-                    <source src="pixe_videocover.mov" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
-    </section>
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">React Native, TypeScript, Expo</p>
+      </section>
 
-    <!-- Technical Implementation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>Built with modern mobile development technologies and AI integration.</p>
-            </div>
+      <nav class="pager" aria-label="More">
+        <a href="../omni_label/omni_label.html"><span class="label">← Previous</span><span>Omni-Label</span></a>
+        <a href="../ac_dc_supply/ac_dc_supply.html"><span class="label">Next →</span><span>12 V AC-DC Power Supply</span></a>
+      </nav>
+    </div>
+  </main>
 
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>📱 Frontend Development</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">⚛️ React Native</div>
-                            <div class="tech-item">📘 TypeScript</div>
-                            <div class="tech-item">🚀 Expo</div>
-                            <div class="tech-item">🎨 React Native Elements</div>
-                            <div class="tech-item">📱 Native Device APIs</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>🤖 AI & Computer Vision</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">👁️ OpenCV</div>
-                            <div class="tech-item">🧠 TensorFlow Lite</div>
-                            <div class="tech-item">📷 Image Classification</div>
-                            <div class="tech-item">🔍 Object Detection</div>
-                            <div class="tech-item">📊 ML Model Integration</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Key Features -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Key Features</h2>
-                <p>Intelligent photo management powered by advanced computer vision algorithms.</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>🔍 Smart Detection</h3>
-                    <p>
-                        Automatically identifies blurry images, duplicates, and low-quality photos 
-                        using advanced computer vision algorithms.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🗂️ Auto Organization</h3>
-                    <p>
-                        Intelligently categorizes photos by content, location, and date, 
-                        creating organized albums without manual intervention.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>💾 Storage Optimization</h3>
-                    <p>
-                        Helps users reclaim valuable phone storage by identifying and managing 
-                        redundant or unnecessary photos.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🎯 Custom Categories</h3>
-                    <p>
-                        Creates personalized photo categories based on user preferences and 
-                        photo content analysis.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Development Status -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Development Progress</h2>
-                <p>Current status and upcoming features for the Pix-E application.</p>
-            </div>
-
-            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🚧 Currently In Development</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-                    <div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">✅ Completed</h4>
-                        <ul style="color: var(--text-secondary); line-height: 1.8;">
-                            <li>React Native app foundation</li>
-                            <li>Basic UI/UX design</li>
-                            <li>Photo gallery integration</li>
-                            <li>Computer vision research</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">🔄 In Progress</h4>
-                        <ul style="color: var(--text-secondary); line-height: 1.8;">
-                            <li>AI model integration</li>
-                            <li>Blur detection algorithm</li>
-                            <li>Duplicate photo identification</li>
-                            <li>Storage optimization features</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">📋 Planned</h4>
-                        <ul style="color: var(--text-secondary); line-height: 1.8;">
-                            <li>Advanced categorization</li>
-                            <li>Cloud backup integration</li>
-                            <li>Social sharing features</li>
-                            <li>Performance optimization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Architecture -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
-            </div>
-
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>🤖 AI & Machine Learning</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🐍 Python</div>
-                            <div class="tech-item">🧠 Google Gemini API</div>
-                            <div class="tech-item">🖼️ Computer Vision</div>
-                            <div class="tech-item">📝 Natural Language Processing</div>
-                            <div class="tech-item">🔍 Image Analysis</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>💻 Application Framework</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🖥️ Desktop Application</div>
-                            <div class="tech-item">📂 File System Management</div>
-                            <div class="tech-item">🗂️ Metadata Processing</div>
-                            <div class="tech-item">🔐 API Integration</div>
-                            <div class="tech-item">📊 Batch Processing</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Learn more about the design process and technical details behind this project.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="../index.html#contact" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
-                    <i class="fas fa-envelope"></i> Get in Touch
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .tech-category, .video-container, .section-header, .cta-section').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>
-

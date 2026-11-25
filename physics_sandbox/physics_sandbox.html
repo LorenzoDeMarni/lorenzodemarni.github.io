@@ -1,609 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2D Physics Sandbox - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D Physics Sandbox · Lorenzo DeMarni</title>
+  <meta name="description" content="A team-built Qt desktop app with four physics simulations for teaching: projectile motion, a pendulum, a basketball shot and colliding balls.">
+  <meta property="og:title" content="2D Physics Sandbox · Lorenzo DeMarni">
+  <meta property="og:description" content="A team-built Qt desktop app with four physics simulations for teaching: projectile motion, a pendulum, a basketball shot and colliding balls.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/physics_sandbox/physics_sandbox.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/physics_sandbox/pendulum.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Interactive Physics Sandbox</h1>
-            <p class="subtitle">Qt/QML Educational Application with Multiple Physics Simulations</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Software/Simulation</span>
-                </div>
-                
-                <div class="meta-item">
-                    <span class="meta-label">Date</span>
-                    <span class="meta-value">Sep 2024 - Dec 2024</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🎓 Making Physics Education Interactive</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            Traditional physics education often relies on static diagrams and theoretical explanations that can make 
-                            it difficult for students to visualize and truly understand complex physical phenomena. Abstract concepts 
-                            like energy conservation, momentum transfer, and harmonic motion become much clearer when students can 
-                            interact with them in real-time.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            This interactive physics sandbox addresses that challenge by providing <strong style="color: var(--text-primary);">
-                            four distinct physics simulations</strong> built with Qt/QML, allowing students to experiment with parameters, 
-                            observe real-time visualizations, and develop intuition for fundamental physics principles through hands-on exploration.
-                        </p>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔬</div>
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">4</div>
-                            <div style="color: var(--text-muted); font-size: 0.9rem;">Interactive Physics Simulations</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- System in Action -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>System in Action</h2>
-                <p>Four interactive simulations demonstrating fundamental physics principles with real-time visualization.</p>
-            </div>
-
-            <!-- Projectile Motion Simulation -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-rocket" style="font-size: 1.5rem;"></i>
-                    Projectile Motion & Trajectory Analysis
-                </h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem;">
-                    <div>
-                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-                            The projectile simulation features a <strong style="color: var(--text-primary);">C++ backend simulation engine</strong> 
-                            integrated with QML. Students adjust launch angles and speeds, then watch projectiles follow parabolic trajectories 
-                            with real-time physics calculations at 16ms tick rate.
-                        </p>
-                        
-                        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-primary); padding: 1rem; border-radius: 4px; margin-top: 1.5rem;">
-                            <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 1rem;">Key Features:</h4>
-                            <ul style="color: var(--text-secondary); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
-                                <li>Adjustable launch angle and initial speed</li>
-                                <li>Real-time trajectory path visualization</li>
-                                <li>Position, velocity, and time tracking</li>
-                                <li>Maximum height calculation display</li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="showcase-item" onclick="openModal('projectile_motion.png')" style="cursor: pointer;">
-                        <img src="projectile_motion.png" alt="Projectile Motion Simulation" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            Projectile Trajectory Visualization
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pendulum Motion Simulation -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-clock" style="font-size: 1.5rem;"></i>
-                    Pendulum Motion & Energy Conservation
-                </h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem;">
-                    <div>
-                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-                            Demonstrates harmonic motion and energy transformation. Students adjust initial height to observe 
-                            potential energy converting to kinetic energy. Includes a challenge mode where students calculate 
-                            the correct starting height to achieve a target speed using <code style="color: var(--accent-primary);">v = √(2gh)</code>.
-                        </p>
-                        
-                        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-primary); padding: 1rem; border-radius: 4px; margin-top: 1.5rem;">
-                            <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 1rem;">Live Energy Tracking:</h4>
-                            <ul style="color: var(--text-secondary); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
-                                <li>Kinetic and potential energy bars</li>
-                                <li>Angular velocity and angle display</li>
-                                <li>Speed history with color-coded feedback</li>
-                                <li>Target speed challenge scoring</li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="showcase-item" onclick="openModal('pendulum.png')" style="cursor: pointer;">
-                        <img src="pendulum.png" alt="Pendulum Simulation" style="width: 100%; height: auto; object-fit: contain; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            Pendulum Energy Conservation Challenge
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Basketball & Collision Simulations -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-basketball-ball" style="font-size: 1.5rem;"></i>
-                    Basketball & Collision Physics
-                </h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
-                    <div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">🏀 Basketball Simulation</h4>
-                        <p style="color: var(--text-secondary); line-height: 1.8;">
-                            Shoot basketballs with realistic physics, trajectory visualization, and collision detection. 
-                            Learn about projectile motion through an engaging, familiar context.
-                        </p>
-                    </div>
-                    
-                    <div>
-                        <h4 style="color: var(--text-primary); margin-bottom: 1rem;">⚡ Collision Dynamics</h4>
-                        <p style="color: var(--text-secondary); line-height: 1.8;">
-                            Interactive ball collisions demonstrate momentum conservation and energy transfer with 
-                            visual velocity vectors and energy change indicators.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Architecture -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
-            </div>
-
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>🖥️ Qt Framework & C++</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">⚙️ C++ Backend Engine</div>
-                            <div class="tech-item">🎨 Qt Quick (QML)</div>
-                            <div class="tech-item">🔄 Qt Signals/Slots</div>
-                            <div class="tech-item">⏱️ QTimer (16ms Tick)</div>
-                            <div class="tech-item">📱 Qt ApplicationWindow</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>🔬 Physics & Visualization</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">⚡ Real-time Physics (60 FPS)</div>
-                            <div class="tech-item">📊 Energy Conservation</div>
-                            <div class="tech-item">🎯 Angular Mechanics</div>
-                            <div class="tech-item">💫 Projectile Motion</div>
-                            <div class="tech-item">🎮 Interactive Controls</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Development Timeline -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Development Process</h2>
-                <p>Step-by-step breakdown of the project development lifecycle.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 1</div>
-                    <h4 class="timeline-title">Requirements & Planning</h4>
-                    <p style="color: var(--text-secondary);">
-                        Identified core physics concepts for educational demonstrations and researched Qt/QML framework capabilities. 
-                        Designed modular architecture to support multiple independent simulations with shared code infrastructure.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 2</div>
-                    <h4 class="timeline-title">C++ Physics Engine Development</h4>
-                    <p style="color: var(--text-secondary);">
-                        Implemented SimulationEngine class in C++ with accurate physics calculations, fixed timestep integration, 
-                        and QObject inheritance for seamless QML integration. Developed coordinate transformation system and 
-                        collision detection algorithms.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 3</div>
-                    <h4 class="timeline-title">QML Interface Design</h4>
-                    <p style="color: var(--text-secondary);">
-                        Created declarative UI components with Qt Quick for each simulation. Designed intuitive controls, 
-                        real-time visualization panels, and educational content displays. Implemented property bindings 
-                        for automatic UI updates.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 4</div>
-                    <h4 class="timeline-title">Individual Simulation Implementation</h4>
-                    <p style="color: var(--text-secondary);">
-                        Built four distinct simulations: Projectile Motion with trajectory visualization, Pendulum with 
-                        energy tracking, Basketball with collision detection, and multi-ball Collision dynamics. Each module 
-                        implemented specific physics algorithms relevant to its educational objectives.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 5</div>
-                    <h4 class="timeline-title">Integration & Testing</h4>
-                    <p style="color: var(--text-secondary);">
-                        Integrated all simulations into unified menu system with dynamic loading. Conducted extensive testing 
-                        for physics accuracy, performance optimization, and user experience refinement across different scenarios.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Innovation Highlights -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Innovation Highlights</h2>
-                <p>Unique features that make this an effective educational tool for physics instruction.</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>🎓 Interactive Learning</h3>
-                    <p>
-                        Four distinct simulations covering fundamental physics concepts from pendulum motion to projectile 
-                        trajectories. Students learn through hands-on experimentation rather than passive observation, 
-                        developing intuition for physical phenomena.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>📊 Real-Time Visualization</h3>
-                    <p>
-                        Live energy bars, velocity vectors, and numerical displays update at 60 FPS, providing immediate 
-                        visual feedback. Color-coded indicators and trajectory trails help students visualize abstract 
-                        concepts like energy conservation and momentum transfer.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>⚡ Hybrid Qt/QML Architecture</h3>
-                    <p>
-                        Combines C++ performance for physics calculations with QML's declarative UI design for rapid 
-                        development. The architecture demonstrates best practices for building responsive, maintainable 
-                        desktop applications with Qt.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🎯 Challenge-Based Learning</h3>
-                    <p>
-                        The pendulum simulation includes a target speed challenge with scoring and attempt history. 
-                        This gamification element motivates students to understand the relationship between starting 
-                        height and final velocity through iterative experimentation.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Engineering Team -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Engineering Team</h2>
-                <p>Collaborative expertise in Qt/C++ development, physics simulation, and educational software design.</p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
-                </div><div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">JH</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Jake Hoffman</h4>
-                </div>
-
-                
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">BM</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ben Malvern</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">RC</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ray Chen</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #95a5a6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">TC</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ted Choi</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Results & Impact -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Results & Impact</h2>
-                <p>Demonstrating Qt/QML development skills with practical educational applications.</p>
-            </div>
-
-            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
-                <ul style="color: var(--text-secondary); line-height: 1.8;">
-                    <li>Successfully integrated C++ physics engine with QML declarative UI using Qt's type registration system</li>
-                    <li>Implemented four distinct physics simulations with accurate real-time calculations and visualizations</li>
-                    <li>Created modular architecture enabling easy addition of new simulation modules</li>
-                    <li>Achieved 60 FPS performance with 16ms physics timestep for smooth, responsive interactions</li>
-                    <li>Demonstrated proficiency in Qt/QML development patterns including property bindings, signals/slots, and dynamic component loading</li>
-                    <li>Built educational tool that makes abstract physics concepts tangible through interactive experimentation</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Future Enhancement Opportunities -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Future Enhancement Opportunities</h2>
-                <p>Potential improvements and advanced features to expand the educational platform.</p>
-            </div>
-
-            <div class="enhancement-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: var(--accent-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-magnet" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Electromagnetic Fields</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Add simulations for electric and magnetic fields with charged particle interactions. 
-                        Visualize field lines, demonstrate Lorentz force, and explore electromagnetic induction 
-                        with interactive experiments.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-wave-square" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Wave Mechanics</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Implement wave simulation modules covering standing waves, interference patterns, 
-                        diffraction, and Doppler effect. Include sound wave and light wave demonstrations 
-                        with adjustable frequency and amplitude.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #ff6b6b; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-chart-line" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Data Export & Analysis</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Add ability to export simulation data to CSV/JSON for external analysis. 
-                        Integrate real-time graphing tools for plotting energy, velocity, and other 
-                        quantities over time directly within the application.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #4ecdc4; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-graduation-cap" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Guided Tutorials</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Develop step-by-step tutorials that guide students through physics concepts. 
-                        Include quiz questions, hints, and automatic checking of student solutions 
-                        to provide structured learning paths.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #9b59b6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-save" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Scenario Save/Load</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Enable teachers to save custom simulation scenarios with specific initial conditions. 
-                        Students can load predefined experiments, ensuring consistent starting points for 
-                        class demonstrations and homework assignments.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #f39c12; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-globe" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">WebAssembly Port</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Port the application to WebAssembly for browser-based access. This would eliminate 
-                        installation requirements and enable students to access simulations from any device 
-                        with a web browser, including Chromebooks and tablets.
-                    </p>
-                </div>
-            </div>
-
-            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">📈 Roadmap Vision</h3>
-                <p style="color: var(--text-secondary); line-height: 1.8; max-width: 800px; margin: 0 auto;">
-                    These enhancements would transform the application from a physics simulation collection into a 
-                    comprehensive educational platform covering multiple branches of physics. The modular Qt/QML 
-                    architecture makes adding new simulations straightforward, enabling continuous expansion of the 
-                    available learning modules.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Learn more about the design process and technical details behind this project.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 0 auto;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="../index.html#contact" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
-                    <i class="fas fa-envelope"></i> Get in Touch
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Modal functionality
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modal.style.display = 'block';
-            modalImg.src = imageSrc;
-        }
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>2D Physics Sandbox</h1>
+      <p class="lede">A team-built Qt desktop app with four physics simulations for teaching: projectile motion, a pendulum, a basketball shot and colliding balls.</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Sep – Dec 2025</dd></div>
+        <div><dt>Team</dt><dd>5 students</dd></div>
+        <div><dt>Stack</dt><dd>C++ · Qt Quick</dd></div>
+      </dl>
+      <figure class="media">
+        <a href="pendulum.webp"><img src="pendulum.webp" alt="Pendulum simulation with energy bars and a target-speed challenge" loading="lazy" decoding="async" width="1184" height="791"></a>
+        <figcaption>Pendulum: live energy bars and a target-speed challenge.</figcaption>
+      </figure>
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>A C++ simulation engine exposed to a QML interface and stepped every 16 ms with a fixed timestep.</li>
+          <li>Projectile: sliders for angle, speed and gravity, with the path traced and peak height and range shown.</li>
+          <li>Pendulum: kinetic and potential energy shown live, plus a challenge to release from the height that gives a target speed (v = √(2gh)), with a score and history.</li>
+          <li>A menu loads each simulation.</li>
+        </ul>
+      </section>
 
-        // Close modal with escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">C++, Qt, QML / Qt Quick</p>
+      </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+      <section>
+        <h2>Gallery</h2>
+      <div class="gallery">
+      <figure class="media">
+        <a href="projectile-motion.webp"><img src="projectile-motion.webp" alt="Projectile simulation with sliders and a traced trajectory" loading="lazy" decoding="async" width="816" height="607"></a>
+        <figcaption>Projectile motion with adjustable angle, speed and gravity.</figcaption>
+      </figure>
+      </div>
+      </section>
 
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
+      <nav class="pager" aria-label="More">
+        <a href="../ml_classifier/ml_classifier.html"><span class="label">← Previous</span><span>Walking vs. Jumping Classifier</span></a>
+        <a href="../smart_lockbox/lockbox.html"><span class="label">Next →</span><span>Smart Lock-Box Prototype</span></a>
+      </nav>
+    </div>
+  </main>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .timeline-item, .showcase-item, .section-header, .tech-stack-section, .enhancement-card, .cta-section').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-
-        // Also observe specific elements that might not have classes
-        document.querySelectorAll('div[style*="background: #1a1a1a"], div[style*="background: var(--bg-tertiary)"], div[style*="background: var(--bg-secondary)"]').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>

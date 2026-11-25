@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mars Scout · Lorenzo DeMarni</title>
+  <meta name="description" content="My NASA Space Apps 2026 entry: a planner for an astronaut&#x27;s walk on Mount Sharp, Mars. A robotic scout checks the ground ahead in Curiosity&#x27;s photos and pins what it finds on the map.">
+  <meta property="og:title" content="Mars Scout · Lorenzo DeMarni">
+  <meta property="og:description" content="My NASA Space Apps 2026 entry: a planner for an astronaut&#x27;s walk on Mount Sharp, Mars. A robotic scout checks the ground ahead in Curiosity&#x27;s photos and pins what it finds on the map.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/mars_scout/mars_scout.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/mars_scout/hero.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Mars Scout</h1>
+      <p class="lede">My NASA Space Apps 2026 entry: a planner for an astronaut's walk on Mount Sharp, Mars. A robotic scout checks the ground ahead in Curiosity's photos and pins what it finds on the map.</p>
+      <dl class="facts">
+        <div><dt>Event</dt><dd>NASA Space Apps 2026</dd></div>
+        <div><dt>Built</dt><dd>Solo</dd></div>
+        <div><dt>Place</dt><dd>Gale Crater, Mars</dd></div>
+      </dl>
+      <div class="links">
+        <a class="btn" href="https://lorenzodemarni.github.io/mars-scout/">Live demo <span class="ext" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://lorenzodemarni.github.io/mars-scout/demo.mp4">30-second video <span class="ext" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/LorenzoDeMarni/mars-scout">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="media">
+        <a href="hero.webp"><img src="hero.webp" alt="Map of the scouted route on Mount Sharp with the scout&#x27;s report for one stop" loading="lazy" decoding="async" width="1440" height="860"></a>
+        <figcaption>The scouted route on Mount Sharp, with the report for one stop.</figcaption>
+      </figure>
+
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>Orbital elevation data (HiRISE, 1 m) marks steep ground and drop-offs and rates each leg of the route.</li>
+          <li>At 60 rover stops, the scout looks at up to four navigation-camera photos.</li>
+          <li>A segmentation model trained on NASA's AI4Mars labels splits each photo into soil, bedrock, sand and big rock. A separate edge check catches rocks the model misses.</li>
+          <li>Seven candidate paths are scored in each photo; the safest is drawn in green.</li>
+          <li>Each stop gets a go / go with care / no go verdict, with slope, weather and walk-back time.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Results</h2>
+        <dl class="stats">
+          <div><dt>1.14 km</dt><dd>Route, about 38 min on foot</dd></div>
+          <div><dt>197</dt><dd>Photos analysed</dd></div>
+          <div><dt>92.3%</dt><dd>Pixel accuracy, AI4Mars test set</dd></div>
+          <div><dt>0.67</dt><dd>Mean IoU</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">Python, PyTorch, segmentation-models-pytorch, OpenCV, rasterio, Leaflet</p>
+      </section>
+
+      <section>
+        <h2>Pipeline</h2>
+      <div class="gallery">
+      <figure class="media">
+        <a href="pipeline.webp"><img src="pipeline.webp" alt="One Curiosity photo shown raw, classified with candidate paths, and edge-checked" loading="lazy" decoding="async" width="1600" height="501"></a>
+        <figcaption>One photo three ways: raw, classified with candidate paths, and edge-checked.</figcaption>
+      </figure>
+      </div>
+      </section>
+
+      <p class="note">The scout is a replay of a real Curiosity drive (2025–2026), not a live feed.</p>
+
+      <nav class="pager" aria-label="More">
+        <a href="../autonomous_car/autonomous_car.html"><span class="label">Next →</span><span>Autonomous RC Car</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
+</body>
+</html>

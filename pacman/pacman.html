@@ -1,517 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pacman Game Recreation - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-        
-        /* Custom game elements */
-        .maze-preview {
-            background: #000;
-            border: 2px solid #0000ff;
-            border-radius: 8px;
-            padding: 1rem;
-            text-align: center;
-            font-family: monospace;
-            font-size: 12px;
-            line-height: 1.2;
-            color: #ffff00;
-            max-width: 300px;
-            margin: 0 auto;
-        }
-        
-        /* Code display styling */
-        .code-display {
-            background: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 1.5rem;
-            overflow-x: auto;
-            font-family: 'Fira Code', monospace;
-            font-size: 13px;
-            line-height: 1.4;
-        }
-        
-        /* Ghost character styles */
-        .ghost-demo {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            border-radius: 50%;
-            margin: 0.25rem;
-            font-weight: bold;
-            color: white;
-        }
-        
-        .ghost-blinky { background: #ff0000; }
-        .ghost-pinky { background: #ffb8ff; }
-        .ghost-inky { background: #00ffff; }
-        .ghost-clyde { background: #ffb852; }
-    </style>
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacman in C · Lorenzo DeMarni</title>
+  <meta name="description" content="A turn-based Pacman for the terminal, written in C: eat every dot while two ghosts hunt you down.">
+  <meta property="og:title" content="Pacman in C · Lorenzo DeMarni">
+  <meta property="og:description" content="A turn-based Pacman for the terminal, written in C: eat every dot while two ghosts hunt you down.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/pacman/pacman.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/pacman/demo-poster.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Pacman Game Recreation</h1>
-            <p class="subtitle">A basic implementation of Pacman mechanics demonstrating fundamental game programming concepts in C</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Game Development</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Language</span>
-                    <span class="meta-value">C</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Platform</span>
-                    <span class="meta-value">Console</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Date</span>
-                    <span class="meta-value">December 2023</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🕹️ Simple Pacman Recreation</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            A straightforward C implementation of basic Pacman mechanics focusing on fundamental game programming concepts. 
-                            The player navigates through a maze while avoiding two ghosts that pursue when they have line-of-sight.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            This project emphasizes <strong>core programming fundamentals</strong> including grid-based movement, 
-                            collision detection, and basic AI behavior. The ghosts use simple chase logic, following the player 
-                            when they can see them in straight lines.
-                        </p>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">👻</div>
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">2</div>
-                            <div style="color: var(--text-muted); font-size: 0.9rem;">Simple ghosts with<br>line-of-sight chase</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Game Demo -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Gameplay Demonstration</h2>
-                <p>Experience the classic maze navigation and ghost-chasing action in this C-based recreation.</p>
-            </div>
-
-            <div class="video-container">
-                <video controls autoplay loop muted>
-                    <source src="pacman.mov" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-top: 2rem;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🎮 Basic Game Features</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Grid-Based Movement</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Simple keyboard-controlled navigation through a basic maze layout</p>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Collision Detection</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Wall collision checking and ghost-player interaction detection</p>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Basic Chase AI</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Two ghosts that follow the player when they have line-of-sight</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Simple Ghost Behavior -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Basic Ghost Chase Logic</h2>
-                <p>Two ghosts with simple line-of-sight pursuit behavior, demonstrating fundamental AI concepts.</p>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">👻 Ghost Behavior</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            The two ghosts in this implementation use straightforward chase logic. They pursue the player 
-                            when they have a clear line of sight - either horizontally or vertically aligned without walls blocking the path.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            This simple but effective AI demonstrates fundamental game programming concepts like 
-                            position checking, line-of-sight calculations, and basic movement toward a target.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🎯 Chase Mechanics</h3>
-                        <ul style="color: var(--text-secondary); line-height: 1.6;">
-                            <li><strong>Line-of-sight detection</strong> - Check for clear path to player</li>
-                            <li><strong>Direction calculation</strong> - Move toward player's position</li>
-                            <li><strong>Wall collision</strong> - Stop movement when blocked</li>
-                            <li><strong>Simple pathfinding</strong> - Basic directional movement</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Implementation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>Efficient C implementation featuring modular design and optimized game loop architecture.</p>
-            </div>
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>💻 Core Technologies</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🔤 C Programming</div>
-                            <div class="tech-item">🖥️ Terminal Graphics</div>
-                            <div class="tech-item">📁 File I/O Operations</div>
-                            <div class="tech-item">🎮 Real-time Input</div>
-                            <div class="tech-item">🔧 Dynamic Memory</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>🧠 Game Logic & AI</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">👻 Ghost AI Behavior</div>
-                            <div class="tech-item">🎯 Collision Detection</div>
-                            <div class="tech-item">👁️ Line-of-Sight Algorithm</div>
-                            <div class="tech-item">🎲 Random Movement</div>
-                            <div class="tech-item">📊 Game State Management</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🔬 Core Implementation Architecture</h3>
-                
-                <div>
-                    <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Ghost AI Logic</h4>
-                    <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #6a9955;">// For each ghost, decide movement based on Pac-Man's position</span>
-<span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i = 0; i < num_ghosts; i++) {
-    <span style="color: #569cd6;">char</span> direction = <span style="color: #dcdcaa;">sees_pacman</span>(pacman_y, pacman_x, 
-                                  ghosts_y[i], ghosts_x[i]);
-    <span style="color: #c586c0;">if</span> (direction != SEES_NOTHING) {
-        <span style="color: #6a9955;">// Ghost sees Pac-Man – move toward him</span>
-        <span style="color: #dcdcaa;">move_actor</span>(&ghosts_y[i], &ghosts_x[i], 
-                   direction, REPLACE_DOTS);
-    } <span style="color: #c586c0;">else</span> {
-        <span style="color: #6a9955;">// No line-of-sight – move randomly</span>
-        <span style="color: #c586c0;">while</span> (1) {
-            <span style="color: #569cd6;">int</span> random_index = <span style="color: #dcdcaa;">rand</span>() % 4;
-            <span style="color: #c586c0;">if</span> (<span style="color: #dcdcaa;">move_actor</span>(&ghosts_y[i], &ghosts_x[i], 
-                           random_directions[random_index], 
-                           REPLACE_DOTS) == MOVED_OKAY) {
-                <span style="color: #c586c0;">break</span>;
-            }
-        }
-    }
-}</pre>
-                    </div>
-                    
-                    <h4 style="color: var(--accent-primary); margin-bottom: 1rem; margin-top: 2rem;">Main Game Loop</h4>
-                    <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #569cd6;">int</span> gameStatus = KEEP_GOING;
-<span style="color: #c586c0;">while</span> (gameStatus == KEEP_GOING) {
-    <span style="color: #dcdcaa;">print_map</span>();  <span style="color: #6a9955;">// Draw current state</span>
-    
-    gameStatus = <span style="color: #dcdcaa;">check_win</span>(pacman_y, pacman_x, 
-                         ghosts_y, ghosts_x);
-    <span style="color: #c586c0;">if</span> (gameStatus == YOU_WIN) {
-        <span style="color: #dcdcaa;">printf</span>(<span style="color: #ce9178;">"You win!\n"</span>);
-        <span style="color: #c586c0;">break</span>;
-    }
-    
-    gameStatus = <span style="color: #dcdcaa;">check_loss</span>(pacman_y, pacman_x, 
-                          ghosts_y, ghosts_x);
-    <span style="color: #c586c0;">if</span> (gameStatus == YOU_LOSE) {
-        <span style="color: #dcdcaa;">printf</span>(<span style="color: #ce9178;">"Sorry, you lose.\n"</span>);
-        <span style="color: #c586c0;">break</span>;
-    }
-    
-    <span style="color: #dcdcaa;">printf</span>(<span style="color: #ce9178;">"Enter a move: "</span>);
-    <span style="color: #569cd6;">char</span> move = (<span style="color: #569cd6;">char</span>) <span style="color: #dcdcaa;">getch</span>();
-    <span style="color: #dcdcaa;">move_actor</span>(&pacman_y, &pacman_x, move, EAT_DOTS);
-}</pre>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🗺️ Map Loading and Management</h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Dot Map Creation</h4>
-                        <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #6a9955;">// Allocate memory for dot_map and initialize</span>
-dot_map = <span style="color: #dcdcaa;">malloc</span>(width * height * <span style="color: #c586c0;">sizeof</span>(<span style="color: #569cd6;">char</span>));
-
-<span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i = 0; i < width * height; i++) {
-    <span style="color: #c586c0;">if</span> (map[i] == DOT) {
-        dot_map[i] = DOT;    <span style="color: #6a9955;">// pellet present</span>
-    } <span style="color: #c586c0;">else</span> {
-        dot_map[i] = EMPTY;  <span style="color: #6a9955;">// no pellet</span>
-    }
-}</pre>
-                        </div>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">
-                            Separate dot tracking ensures pellets aren't lost when ghosts move over them.
-                        </p>
-                    </div>
-                    
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Entity Position Scanning</h4>
-                        <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #6a9955;">// Scan map for Pac-Man and ghost positions</span>
-<span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i = 0; i < height; i++) {
-    <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> j = 0; j < width; j++) {
-        <span style="color: #c586c0;">if</span> (map[i * height + j] == PACMAN) {
-            pacman_x = j;
-            pacman_y = i;
-        }
-        <span style="color: #c586c0;">if</span> (map[i * height + j] == GHOST) {
-            ghosts_x[num_ghosts] = j;
-            ghosts_y[num_ghosts] = i;
-            num_ghosts++;
-        }
-    }
-}</pre>
-                        </div>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">
-                            Initial map scan to locate starting positions of all game entities.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">💡 Key Implementation Insights</h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Dual Map Architecture</h4>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            The implementation uses two separate maps: the main <code>map[]</code> array that shows current positions, 
-                            and a <code>dot_map[]</code> that preserves pellet locations. This ensures pellets aren't lost when 
-                            ghosts move over them, demonstrating thoughtful data structure design.
-                        </p>
-                        <div style="color: var(--text-secondary); background: var(--bg-secondary); padding: 1rem; border-radius: 6px; font-size: 0.9rem;">
-                            <strong>Why this matters:</strong> Separating dynamic (entity positions) from static (pellet locations) 
-                            data prevents game state corruption and simplifies collision logic.
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Simple but Effective AI</h4>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            The <code>sees_pacman()</code> function implements line-of-sight detection using coordinate comparison. 
-                            If a ghost can "see" Pacman (same row/column with no walls between), it chases. Otherwise, it moves randomly.
-                        </p>
-                        <div style="color: var(--text-secondary); background: var(--bg-secondary); padding: 1rem; border-radius: 6px; font-size: 0.9rem;">
-                            <strong>Educational value:</strong> Shows how complex behaviors can emerge from simple rules - 
-                            ghosts appear intelligent while using basic geometric calculations.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="feature-grid" style="margin-top: 3rem;">
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🛠️ Implementation Details</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Dynamic memory</strong> - malloc() for map allocation</li>
-                        <li><strong>File I/O</strong> - Loading map.txt configuration</li>
-                        <li><strong>Real-time input</strong> - getch() for immediate response</li>
-                        <li><strong>Dual map system</strong> - Separate dot tracking</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🎮 Game Architecture</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Game state machine</strong> - KEEP_GOING/WIN/LOSE logic</li>
-                        <li><strong>Entity arrays</strong> - ghosts_y[], ghosts_x[] tracking</li>
-                        <li><strong>Move validation</strong> - Wall collision prevention</li>
-                        <li><strong>Turn-based updates</strong> - Player move triggers ghost moves</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🤖 Ghost AI System</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>sees_pacman()</strong> - Line-of-sight detection function</li>
-                        <li><strong>Directional chase</strong> - Move toward visible player</li>
-                        <li><strong>Random fallback</strong> - Wander when no line-of-sight</li>
-                        <li><strong>Two ghost entities</strong> - Independent AI actors</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🎯 Key Functions</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>move_actor()</strong> - Position updates with collision</li>
-                        <li><strong>check_win/check_loss()</strong> - Game state evaluation</li>
-                        <li><strong>print_map()</strong> - Console rendering with borders</li>
-                        <li><strong>load_map()</strong> - Dynamic maze loading from file</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Explore the implementation details and source code behind this project.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="https://github.com/LorenzoDeMarni/pacman" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; background: white; color: var(--accent-primary);">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Modal functionality
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modal.style.display = 'block';
-            modalImg.src = imageSrc;
-        }
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Pacman in C</h1>
+      <p class="lede">A turn-based Pacman for the terminal, written in C: eat every dot while two ghosts hunt you down.</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Dec 2023</dd></div>
+        <div><dt>Language</dt><dd>C</dd></div>
+      </dl>
+      <figure class="media">
+        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Playing the game in a terminal"></video>
+        <figcaption>Playing in the terminal.</figcaption>
+      </figure>
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>The maze loads from a text file into memory.</li>
+          <li>A separate dot map keeps ghosts from erasing pellets as they pass.</li>
+          <li>Each ghost looks along its row and column. If it can see Pacman with no wall in between, it moves toward him; otherwise it moves at random.</li>
+          <li>Every player move advances the ghosts, then the game checks for a win or a loss.</li>
+        </ul>
+      </section>
 
-        // Close modal with escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">C</p>
+      </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+      <nav class="pager" aria-label="More">
+        <a href="../rover/rover.html"><span class="label">← Previous</span><span>Rover Traction Upgrade</span></a>
+        <a href="../dispenser/dispenser.html"><span class="label">Next →</span><span>Automated Dispenser</span></a>
+      </nav>
+    </div>
+  </main>
 
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .video-container, .section-header, .cta-section, .maze-preview, .code-display, .ghost-demo').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>

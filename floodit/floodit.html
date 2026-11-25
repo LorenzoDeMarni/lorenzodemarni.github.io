@@ -1,461 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Floodit Strategy Game - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-        
-        /* Custom game mechanics display */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 2px;
-            max-width: 200px;
-            margin: 0 auto;
-            padding: 1rem;
-            background: #1a1a1a;
-            border-radius: 8px;
-        }
-        
-        .game-cell {
-            width: 30px;
-            height: 30px;
-            border-radius: 4px;
-        }
-        
-        /* Code display styling */
-        .code-display {
-            background: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 1.5rem;
-            overflow-x: auto;
-            font-family: 'Fira Code', monospace;
-            font-size: 13px;
-            line-height: 1.4;
-            max-width: 100%;
-        }
-        
-        /* Responsive fixes */
-        @media (max-width: 768px) {
-            .code-display {
-                font-size: 11px;
-                padding: 1rem;
-            }
-            
-            .game-grid {
-                max-width: 150px;
-            }
-            
-            .game-cell {
-                width: 20px;
-                height: 20px;
-            }
-            
-            div[style*="grid-template-columns: 1fr 1fr"] {
-                grid-template-columns: 1fr !important;
-                gap: 1rem !important;
-            }
-            
-            div[style*="grid-template-columns: 2fr 1fr"] {
-                grid-template-columns: 1fr !important;
-            }
-            
-            /* Fix button layout on mobile */
-            div[style*="justify-content: space-between"] {
-                justify-content: center !important;
-                flex-direction: column !important;
-                gap: 0.5rem !important;
-            }
-            
-            /* Better code display wrapping */
-            .code-display pre {
-                white-space: pre-wrap;
-                word-break: break-word;
-                max-width: 100%;
-            }
-        }
-    </style>
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood-It · Lorenzo DeMarni</title>
+  <meta name="description" content="A C++ version of the Flood-It puzzle built with FLTK: starting from the top-left corner, flood the whole board with one colour in as few moves as you can.">
+  <meta property="og:title" content="Flood-It · Lorenzo DeMarni">
+  <meta property="og:description" content="A C++ version of the Flood-It puzzle built with FLTK: starting from the top-left corner, flood the whole board with one colour in as few moves as you can.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/floodit/floodit.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/floodit/demo-poster.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Floodit Strategy Game</h1>
-            <p class="subtitle">A colorful puzzle game testing strategic thinking and flood-fill algorithm mastery</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Strategy Game</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Language</span>
-                    <span class="meta-value">C++</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Framework</span>
-                    <span class="meta-value">FLTK</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Date</span>
-                    <span class="meta-value">Apr 2023 - May 2023</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🎮 The Strategic Challenge</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            Floodit is a strategic puzzle game where you start from the top-left corner and must flood the entire 
-                            colorful grid with a single color. Each color choice expands your territory by converting all adjacent 
-                            matching colors, creating a cascade effect that requires careful planning and foresight.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            The challenge lies in completing this conquest in the <strong>fewest moves possible</strong>, demanding strategic 
-                            thinking about color patterns, territory expansion, and optimal path planning. This C++ implementation 
-                            with FLTK provides smooth gameplay with recursive flood-fill algorithms powering the core mechanics.
-                        </p>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎯</div>
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">⚡</div>
-                            <div style="color: var(--text-muted); font-size: 0.9rem;">Minimum moves<br>optimization challenge</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Game Demo -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Gameplay Demonstration</h2>
-                <p>Watch strategic color selection create cascading territorial expansion across the grid.</p>
-            </div>
-
-            <div class="video-container">
-                <video controls autoplay loop muted>
-                    <source src="Floodit.mov" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-top: 2rem;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🎲 Game Mechanics Breakdown</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Color Selection</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Choose from 6 distinct colors to expand your territory from the top-left starting position</p>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Territory Expansion</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Adjacent matching colors join your territory, creating strategic cascading effects</p>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Move Optimization</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Plan ahead to maximize territory gain while minimizing total moves needed for victory</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Game Mechanics -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Strategic Gameplay Elements</h2>
-                <p>Understanding the core mechanics that make Floodit a captivating strategy challenge.</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>🎨 Color Territory System</h3>
-                    <div class="game-grid" style="margin: 1rem auto;">
-                        <div class="game-cell" style="background: #ff6b6b;"></div>
-                        <div class="game-cell" style="background: #4ecdc4;"></div>
-                        <div class="game-cell" style="background: #45b7d1;"></div>
-                        <div class="game-cell" style="background: #96ceb4;"></div>
-                        <div class="game-cell" style="background: #ffeaa7;"></div>
-                        <div class="game-cell" style="background: #ff6b6b;"></div>
-                        <div class="game-cell" style="background: #ff6b6b;"></div>
-                        <div class="game-cell" style="background: #4ecdc4;"></div>
-                        <div class="game-cell" style="background: #dda0dd;"></div>
-                        <div class="game-cell" style="background: #ffeaa7;"></div>
-                        <div class="game-cell" style="background: #45b7d1;"></div>
-                        <div class="game-cell" style="background: #ff6b6b;"></div>
-                        <div class="game-cell" style="background: #96ceb4;"></div>
-                        <div class="game-cell" style="background: #dda0dd;"></div>
-                        <div class="game-cell" style="background: #4ecdc4;"></div>
-                        <div class="game-cell" style="background: #ffeaa7;"></div>
-                        <div class="game-cell" style="background: #dda0dd;"></div>
-                        <div class="game-cell" style="background: #45b7d1;"></div>
-                        <div class="game-cell" style="background: #96ceb4;"></div>
-                        <div class="game-cell" style="background: #ff6b6b;"></div>
-                        <div class="game-cell" style="background: #4ecdc4;"></div>
-                        <div class="game-cell" style="background: #ffeaa7;"></div>
-                        <div class="game-cell" style="background: #45b7d1;"></div>
-                        <div class="game-cell" style="background: #dda0dd;"></div>
-                        <div class="game-cell" style="background: #96ceb4;"></div>
-                    </div>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                        Six distinct colors create complex patterns requiring strategic analysis for optimal expansion paths.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🌊 Flood-Fill Algorithm</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        <strong>Recursive propagation</strong> spreads your chosen color through all connected cells of the same color, 
-                        creating <strong>cascading territorial expansion</strong> that can dramatically change the game state in a single move.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🎯 Strategic Depth</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        <strong>Look-ahead planning</strong> becomes crucial as grid size increases. Players must evaluate multiple 
-                        potential moves to find the <strong>optimal sequence</strong> that maximizes territory gain per move.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>📈 Difficulty Scaling</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        <strong>Larger grids</strong> exponentially increase complexity, requiring more sophisticated strategy and 
-                        pattern recognition to successfully flood the entire board with optimal efficiency.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Implementation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Implementation</h2>
-                <p>Efficient recursive algorithms and clean C++ architecture powering the game mechanics.</p>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🔬 Core Flood-Fill Algorithm</h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Index-Based Recursive Flooding</h4>
-                        <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #569cd6;">void</span> <span style="color: #dcdcaa;">recursive_flooder</span>(<span style="color: #569cd6;">int</span> idx, 
-    <span style="color: #4ec9b0;">Fl_Color</span> target_color, 
-    <span style="color: #4ec9b0;">Fl_Color</span> replacement_color) {
-                     
-    <span style="color: #6a9955;">// Base case: boundary, color mismatch</span>
-    <span style="color: #c586c0;">if</span> (notbordlist.<span style="color: #dcdcaa;">find</span>(idx) == 
-        notbordlist.<span style="color: #dcdcaa;">end</span>() || 
-        butlist[idx]-&gt;<span style="color: #dcdcaa;">color</span>() != target_color || 
-        floodlist.<span style="color: #dcdcaa;">find</span>(idx) != 
-        floodlist.<span style="color: #dcdcaa;">end</span>()) {
-        <span style="color: #c586c0;">return</span>;
-    }
-
-    <span style="color: #6a9955;">// Mark as flooded and update UI</span>
-    floodlist.<span style="color: #dcdcaa;">insert</span>(idx);
-    butlist[idx]-&gt;<span style="color: #dcdcaa;">color</span>(replacement_color);
-    butlist[idx]-&gt;<span style="color: #dcdcaa;">redraw</span>();
-
-    <span style="color: #6a9955;">// Recursively flood neighbors</span>
-    <span style="color: #dcdcaa;">recursive_flooder</span>(idx + <span style="color: #b5cea8;">1</span>, 
-        target_color, replacement_color);
-    <span style="color: #dcdcaa;">recursive_flooder</span>(idx - <span style="color: #b5cea8;">1</span>, 
-        target_color, replacement_color);
-    <span style="color: #dcdcaa;">recursive_flooder</span>(idx + <span style="color: #b5cea8;">16</span>, 
-        target_color, replacement_color);
-    <span style="color: #dcdcaa;">recursive_flooder</span>(idx - <span style="color: #b5cea8;">16</span>, 
-        target_color, replacement_color);
-}</pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="feature-grid" style="margin-top: 3rem;">
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🛠️ Core Technologies</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>C++</strong> - Object-oriented game architecture</li>
-                        <li><strong>FLTK</strong> - Cross-platform GUI framework</li>
-                        <li><strong>STL Containers</strong> - Efficient data structures</li>
-                        <li><strong>Event-driven UI</strong> - Responsive user interaction</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🎮 Game Features</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Grid-based gameplay</strong> - Scalable board sizes</li>
-                        <li><strong>Move counter</strong> - Optimization tracking system</li>
-                        <li><strong>Color palette</strong> - Six distinct game colors</li>
-                        <li><strong>Victory detection</strong> - Automatic win condition</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🔬 Algorithms</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Recursive flood-fill</strong> - Territory expansion</li>
-                        <li><strong>Grid traversal</strong> - Efficient board analysis</li>
-                        <li><strong>State validation</strong> - Move legality checking</li>
-                        <li><strong>Pattern matching</strong> - Color connectivity logic</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🎯 Learning Outcomes</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Recursion mastery</strong> - Complex algorithm design</li>
-                        <li><strong>Game state management</strong> - System architecture</li>
-                        <li><strong>UI programming</strong> - Interactive design patterns</li>
-                        <li><strong>Strategic thinking</strong> - Algorithm optimization</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Explore the implementation details and source code behind this project.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 0 auto;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="https://github.com/LorenzoDeMarni/floodit" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; background: white; color: var(--accent-primary);">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Modal functionality
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modal.style.display = 'block';
-            modalImg.src = imageSrc;
-        }
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Flood-It</h1>
+      <p class="lede">A C++ version of the Flood-It puzzle built with FLTK: starting from the top-left corner, flood the whole board with one colour in as few moves as you can.</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Apr – May 2023</dd></div>
+        <div><dt>Language</dt><dd>C++ (FLTK)</dd></div>
+      </dl>
+      <figure class="media">
+        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="A full game of Flood-It"></video>
+        <figcaption>A full game, finished in 31 moves.</figcaption>
+      </figure>
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>The board is a grid of FLTK buttons, with six colour buttons to choose from.</li>
+          <li>Each move runs a recursive flood fill from the corner, tracking visited cells so it never loops.</li>
+          <li>A move counter, and a win check once the board is one colour.</li>
+        </ul>
+      </section>
 
-        // Close modal with escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">C++, FLTK, STL</p>
+      </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+      <nav class="pager" aria-label="More">
+        <a href="../game_of_life/game_of_life.html"><span class="label">← Previous</span><span>Conway&#x27;s Game of Life</span></a>
+      </nav>
+    </div>
+  </main>
 
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .video-container, .section-header, .cta-section, .game-grid, .code-display').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>

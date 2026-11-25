@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous RC Car · Lorenzo DeMarni</title>
+  <meta name="description" content="An RC car driven by a Raspberry Pi 4, with an Arduino Uno handling the motors, steering and distance sensor.">
+  <meta property="og:title" content="Autonomous RC Car · Lorenzo DeMarni">
+  <meta property="og:description" content="An RC car driven by a Raspberry Pi 4, with an Arduino Uno handling the motors, steering and distance sensor.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/autonomous_car/autonomous_car.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/index/lorenzo-pic-thumb.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Autonomous RC Car</h1>
+      <p class="lede">An RC car driven by a Raspberry Pi 4, with an Arduino Uno handling the motors, steering and distance sensor.</p>
+      <dl class="facts">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Status</dt><dd>In progress</dd></div>
+      </dl>
+
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>The Pi sends short serial commands to the Arduino: forward, reverse, per-motor speed, steer, stop and read distance.</li>
+          <li>The Arduino drives two DC motors through a TB6612 driver, a steering servo and an HC-SR04 ultrasonic sensor.</li>
+          <li>Failsafes: the motors stop if no command arrives for 600 ms, and a hardware watchdog reboots the Arduino if it hangs.</li>
+          <li>Python on the Pi for keyboard driving and scripted modes such as stopping for obstacles.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">Python, Arduino C++, Raspberry Pi 4, Arduino Uno, TB6612, HC-SR04</p>
+      </section>
+
+      <p class="note todo">To do: Add a photo or short video of the car.</p>
+
+      <nav class="pager" aria-label="More">
+        <a href="../mars_scout/mars_scout.html"><span class="label">← Previous</span><span>Mars Scout</span></a>
+        <a href="../omni_label/omni_label.html"><span class="label">Next →</span><span>Omni-Label</span></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
+</body>
+</html>

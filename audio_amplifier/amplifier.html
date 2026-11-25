@@ -1,610 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Two-Stage Audio Amplifier - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-Stage Audio Amplifier · Lorenzo DeMarni</title>
+  <meta name="description" content="A group project: a three-transistor BJT amplifier that drives an 8 Ω speaker, taken from hand calculations through LTspice to a breadboard and bench measurements.">
+  <meta property="og:title" content="Two-Stage Audio Amplifier · Lorenzo DeMarni">
+  <meta property="og:description" content="A group project: a three-transistor BJT amplifier that drives an 8 Ω speaker, taken from hand calculations through LTspice to a breadboard and bench measurements.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/audio_amplifier/amplifier.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/audio_amplifier/final-schematic.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Two-Stage Audio Amplifier</h1>
-            <p class="subtitle">BJT-Based Audio Amplifier (Common Emitter + Darlington Follower)</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Analog Electronics</span>
-                </div>
-                
-                <div class="meta-item">
-                    <span class="meta-label">Date</span>
-                    <span class="meta-value">January 2025 – April 2025</span>
-                </div>
-                
-                <div class="meta-item">
-                    <span class="meta-label">Budget</span>
-                    <span class="meta-value">$14.43 CAD</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🎵 Project Goal</h3>
-                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                    Designed and built a two-stage BJT audio amplifier delivering 0.25 W to an 8 Ω speaker from a 12 V single supply. 
-                    The design combines a common-emitter gain stage with a Darlington emitter-follower output stage, validated through 
-                    comprehensive LTspice simulation and bench testing.
-                </p>
-                <p style="color: var(--text-secondary); line-height: 1.6;">
-                    <strong>Input:</strong> 100–200 mV audio signals<br>
-                    <strong>Output:</strong> 0.25 W into 8 Ω speaker<br>
-                    <strong>Constraints:</strong> Single 12 V supply, ≤1 W total power, Rin ≥ 1 kΩ, educational classroom demonstrations
-                </p>
-            </div>
-
-            <div class="stats-card" style="margin: 3rem auto; max-width: 900px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem;">
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">3.4</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Midband Gain (V/V)</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">~330 Hz</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Low-Cut Frequency</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">6.8%</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Sim vs Bench Deviation</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">3</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">BJT Transistors</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visual Showcase -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>System in Action</h2>
-                <p>Complete engineering workflow from circuit design through simulation to bench validation.</p>
-            </div>
-
-            <!-- Physical Circuit Assembly -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-microchip" style="font-size: 1.5rem;"></i>
-                    Physical Circuit Assembly
-                </h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem;">
-                    <div>
-                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-                            The amplifier was assembled on a <strong style="color: var(--text-primary);">solderless breadboard</strong> using 
-                            discrete components including three <strong style="color: var(--text-primary);">2N3904 BJT transistors</strong>, 
-                            precision resistor networks, and 60 µF of output coupling capacitance (4×15 µF in parallel).
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-                            The two-stage design provides voltage gain in the first common-emitter stage and high current gain in the 
-                            Darlington output stage, enabling safe drive of an 8 Ω speaker load from a single 12 V supply.
-                        </p>
-                        
-                        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-primary); padding: 1rem; border-radius: 4px; margin-top: 1.5rem;">
-                            <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 1rem;">Key Design Features:</h4>
-                            <ul style="color: var(--text-secondary); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
-                                <li>Common-emitter voltage gain stage (Q1)</li>
-                                <li>Darlington emitter-follower output (Q2, Q3)</li>
-                                <li>Voltage divider biasing for stability</li>
-                                <li>Large output coupling for DC blocking</li>
-                            </ul>
-                        </div>
-                    </div>
-                    
-                    <div class="showcase-item" onclick="openModal('final_circuit_photo.png')" style="cursor: pointer;">
-                        <img src="final_circuit_photo.png" alt="Assembled audio amplifier circuit on breadboard" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            Complete Circuit Assembly on Breadboard
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Circuit Schematic & Design -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-project-diagram" style="font-size: 1.5rem;"></i>
-                    Circuit Schematic & Design
-                </h3>
-                
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
-                    The final schematic was created in <strong style="color: var(--text-primary);">KiCad</strong> following analytical 
-                    calculations and LTspice optimization. The design features carefully calculated bias networks, emitter degeneration 
-                    for gain control (RE1 = 200 Ω), and proper coupling to maintain DC isolation while passing audio frequencies.
-                </p>
-
-                <div class="showcase-item" onclick="openModal('final_schematic.png')" style="cursor: pointer; max-width: 900px; margin: 0 auto;">
-                    <img src="final_schematic.png" alt="KiCad schematic of two-stage BJT amplifier" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                    <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                        KiCad Final Schematic Design
-                    </div>
-                </div>
-
-                <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
-                    <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Design Parameters:</h4>
-                    <div style="color: var(--text-secondary); line-height: 1.8;">
-                        <p><strong>Stage 1 (Common Emitter):</strong> RC = 4.3 kΩ, RE = 3.5 kΩ (3.3k + 200Ω), IC ≈ 1 mA</p>
-                        <p><strong>Stage 2 (Darlington):</strong> REE = 200 Ω, IC ≈ 68 mA, β_total ≈ 16.3k</p>
-                        <p><strong>Biasing:</strong> Voltage divider (RB1 = 68k, RB2 = 33k) for VB ≈ -2 V</p>
-                        <p><strong>Coupling:</strong> Cin = 15 µF, Cout = 60 µF (4×15 µF parallel)</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bench Testing & Validation -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-flask" style="font-size: 1.5rem;"></i>
-                    Bench Testing & Validation
-                </h3>
-                
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
-                    Comprehensive bench testing was conducted using a <strong style="color: var(--text-primary);">function generator</strong> 
-                    (input signal source), <strong style="color: var(--text-primary);">oscilloscope</strong> (waveform analysis), and 
-                    <strong style="color: var(--text-primary);">digital multimeter</strong> (DC bias verification). Testing validated 
-                    gain, frequency response, and proper transistor biasing across multiple frequencies.
-                </p>
-
-                <div class="showcase-item" onclick="openModal('input_output_waveforms.png')" style="cursor: pointer; max-width: 700px; margin: 0 auto 2rem;">
-                    <img src="input_output_waveforms.png" alt="Oscilloscope display showing input and output waveforms" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                    <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                        Input vs Output Waveforms (Oscilloscope)
-                    </div>
-                </div>
-
-                <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
-                    <h4 style="color: var(--text-primary); margin-bottom: 1rem;">📊 Key Measurements</h4>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        <strong>1 kHz:</strong> 200 mVp-p input → 720 mVp-p output (gain: 3.6 V/V)<br>
-                        <strong>10 kHz:</strong> 200 mVp-p input → 788 mVp-p output (gain: 3.94 V/V)<br>
-                        <strong>100 Hz:</strong> 200 mVp-p input → 676 mVp-p output (gain: 3.38 V/V, showing low-frequency roll-off)
-                    </p>
-                </div>
-            </div>
-
-            <!-- Frequency Response Testing -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-wave-square" style="font-size: 1.5rem;"></i>
-                    Frequency Response Measurements
-                </h3>
-                
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
-                    Multiple frequency tests were conducted to validate the amplifier's bandwidth and verify the low-frequency cutoff 
-                    matched analytical predictions (fL ≈ 330 Hz). All measurements confirmed proper bias voltages and currents across 
-                    both transistor stages.
-                </p>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-                    <div class="showcase-item" onclick="openModal('measurements_1khz.png')" style="cursor: pointer;">
-                        <img src="measurements_1khz.png" alt="Measurements at 1 kHz frequency" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            1 kHz Measurements (Midband)
-                        </div>
-                    </div>
-
-                    <div class="showcase-item" onclick="openModal('measurements_10khz.png')" style="cursor: pointer;">
-                        <img src="measurements_10khz.png" alt="Measurements at 10 kHz frequency" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            10 kHz Measurements (High Frequency)
-                        </div>
-                    </div>
-
-                    <div class="showcase-item" onclick="openModal('measurements_100hz.png')" style="cursor: pointer;">
-                        <img src="measurements_100hz.png" alt="Measurements at 100 Hz frequency" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            100 Hz Measurements (Low-Frequency Roll-off)
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- LTspice Simulation Results -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-chart-line" style="font-size: 1.5rem;"></i>
-                    LTspice Simulation Analysis
-                </h3>
-                
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
-                    Comprehensive LTspice simulations validated the analytical design before breadboard assembly. DC operating point 
-                    analysis, transient response, and AC frequency sweeps confirmed proper biasing, gain characteristics, and bandwidth.
-                </p>
-
-                <div class="image-showcase">
-                    <div class="showcase-item" onclick="openModal('dc_operating_point.png')">
-                        <img src="dc_operating_point.png" alt="LTspice DC operating point analysis">
-                        <div class="showcase-caption">
-                            DC Operating Point Analysis
-                        </div>
-                    </div>
-                    <div class="showcase-item" onclick="openModal('transient_simulation.png')">
-                        <img src="transient_simulation.png" alt="LTspice transient simulation waveforms">
-                        <div class="showcase-caption">
-                            Transient Simulation at 1 kHz
-                        </div>
-                    </div>
-                </div>
-
-                <div style="margin-top: 2rem;">
-                    <div class="showcase-item" onclick="openModal('frequency_response.png')" style="cursor: pointer; max-width: 900px; margin: 0 auto;">
-                        <img src="frequency_response.png" alt="AC frequency response magnitude and phase plot" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            AC Frequency Response (Magnitude & Phase)
-                        </div>
-                    </div>
-                </div>
-
-                <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
-                    <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Simulation vs Measured Comparison:</h4>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        <strong>Gain Accuracy:</strong> Simulated 3.23 V/V vs Measured 3.45 V/V (6.8% deviation)<br>
-                        <strong>DC Bias (Stage 1):</strong> Within 10–140 mV of simulation<br>
-                        <strong>DC Bias (Stage 2):</strong> Within 20–40 mV (Darlington stage)<br>
-                        <strong>Result:</strong> Excellent agreement confirms design validity
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Implementation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
-            </div>
-
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>🔧 Hardware Components</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🔧 2N3904 BJT Transistors (×3)</div>
-                            <div class="tech-item">📡 Precision Resistor Networks</div>
-                            <div class="tech-item">📏 15 µF Electrolytic Capacitors</div>
-                            <div class="tech-item">📶 8 Ω Speaker Load</div>
-                            <div class="tech-item">🔒 12 V Single Supply</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>💻 Software & Design Tools</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🐍 KiCad (Schematic Design)</div>
-                            <div class="tech-item">📷 LTspice (Circuit Simulation)</div>
-                            <div class="tech-item">👤 DC Operating Point Analysis</div>
-                            <div class="tech-item">🗄️ AC Frequency Response</div>
-                            <div class="tech-item">⚡ Transient Analysis</div>
-                            <div class="tech-item">📱 Oscilloscope & DMM</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Development Timeline -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Development Process</h2>
-                <p>Step-by-step breakdown of the project development lifecycle.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 1</div>
-                    <h4 class="timeline-title">Research & Planning</h4>
-                                            <p style="color: var(--text-secondary);">
-                        Defined system requirements for 12 V output delivering 0.25 W to 8 Ω speaker. Calculated component 
-                        values including voltage divider biasing, collector and emitter resistors, and coupling capacitors. 
-                        Selected two-stage topology (CE + Darlington) for optimal gain and current capability.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 2</div>
-                    <h4 class="timeline-title">Hardware Assembly & Testing</h4>
-                    <p style="color: var(--text-secondary);">
-                        Built comprehensive LTspice models for both stages. Ran DC operating point analysis, transient 
-                        simulations at 1 kHz, and AC frequency sweeps. Optimized component values (RE1 = 200 Ω for gain 
-                        control) based on simulation feedback to achieve target performance.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 3</div>
-                    <h4 class="timeline-title">Computer Vision Development</h4>
-                                            <p style="color: var(--text-secondary);">
-                        Created detailed KiCad schematic capturing all component values and connections. Verified design 
-                        against simulation results and analytical calculations. Prepared for breadboard assembly with 
-                        documented bias voltages and expected performance metrics.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 4</div>
-                    <h4 class="timeline-title">Web Interface Creation</h4>
-                    <p style="color: var(--text-secondary);">
-                        Assembled circuit on solderless breadboard using discrete 2N3904 transistors and precision resistors. 
-                        Verified DC bias points with DMM before applying signal. Connected function generator (input) and 
-                        oscilloscope (output monitoring) for AC testing.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 5</div>
-                    <h4 class="timeline-title">Integration & Testing</h4>
-                    <p style="color: var(--text-secondary);">
-                        Conducted frequency response testing at 100 Hz, 1 kHz, and 10 kHz. Measured gain, bias voltages, 
-                        and currents at each frequency. Compared bench results to simulation predictions, achieving 6.8% 
-                        gain deviation and excellent bias accuracy (10–140 mV). Documented lessons learned.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Key Features & Innovation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Innovation Highlights</h2>
-                <p>Unique features that set this solution apart from traditional package security systems.</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>🔒 Security Features</h3>
-                    <p>
-                        Two-stage design combines voltage gain (common-emitter) with current gain (Darlington), 
-                        enabling efficient drive of 8 Ω loads from limited 12 V supply with minimal distortion.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>📡 Monitoring & Alerts</h3>
-                    <p>
-                        Comprehensive simulation-to-bench workflow with LTspice validation before assembly, 
-                        achieving excellent correlation (6.8% gain deviation, <140 mV bias variance).
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🌐 Web Interface</h3>
-                    <p>
-                        Educational design optimized for classroom demonstrations with safe power levels, 
-                        visible frequency response characteristics, and reliable single-supply operation.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🔧 Arduino-Based Control</h3>
-                    <p>
-                        Cost-effective implementation ($14.43 CAD amplifier BOM) using readily available discrete 
-                        components, making it accessible for educational and hobbyist applications.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Engineering Team -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Engineering Team</h2>
-                <p>Collaborative team combining expertise in analog circuit design, simulation, and bench validation.</p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">MS</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Maya Swartz</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">OS</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Owen Swaine</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">RW</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Ryan Wolfe-Sandy</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Results & Impact -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Results & Impact</h2>
-                <p>Measurable outcomes and engineering achievements from the two-stage amplifier design.</p>
-            </div>
-
-            <div class="stats-card" style="margin: 3rem auto; max-width: 800px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem;">
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">3.4</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Midband Gain</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">6.8%</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Sim Deviation</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">0.25W</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Output Power</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">$14</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Total Cost</div>
-                </div>
-            </div>
-
-            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
-                <ul style="color: var(--text-secondary); line-height: 1.8;">
-                    <li>Successfully designed and tested two-stage BJT amplifier delivering 0.25 W to 8 Ω speaker</li>
-                    <li>Achieved 3.23–3.45 V/V midband gain with only 6.8% deviation from simulation predictions</li>
-                    <li>Validated DC bias accuracy within 10–140 mV across both transistor stages</li>
-                    <li>Demonstrated proper frequency response with visible low-frequency roll-off at ~330 Hz</li>
-                    <li>Created cost-effective educational platform ($14.43 CAD) for teaching amplifier design principles</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Explore More Projects</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Check out my other analog electronics and hardware design projects.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="../index.html#contact" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
-                    <i class="fas fa-envelope"></i> Get in Touch
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Modal functionality
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modal.style.display = 'block';
-            modalImg.src = imageSrc;
-        }
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Two-Stage Audio Amplifier</h1>
+      <p class="lede">A group project: a three-transistor BJT amplifier that drives an 8 Ω speaker, taken from hand calculations through LTspice to a breadboard and bench measurements.</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Jan – Apr 2025</dd></div>
+        <div><dt>Team</dt><dd>4 students</dd></div>
+      </dl>
+      <figure class="media">
+        <a href="final-schematic.webp"><img src="final-schematic.webp" alt="The amplifier built on a breadboard" loading="lazy" decoding="async" width="1325" height="995"></a>
+        <figcaption>The finished amplifier on the breadboard.</figcaption>
+      </figure>
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      <section>
+        <h2>Design</h2>
+        <ul>
+          <li><strong>Stage 1:</strong> common-emitter gain stage (2N3904) with voltage-divider bias, about 1 mA collector current.</li>
+          <li><strong>Stage 2:</strong> Darlington emitter follower to drive the 8 Ω load.</li>
+          <li>Hand analysis first, then LTspice for the DC operating point, transient response and frequency sweep.</li>
+          <li>Bench tests with a function generator, oscilloscope and multimeter at 100 Hz, 1 kHz and 10 kHz.</li>
+        </ul>
+      </section>
 
-        // Close modal with escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
+      <section>
+        <h2>Results</h2>
+        <dl class="stats">
+          <div><dt>3.23 V/V</dt><dd>Simulated midband gain</dd></div>
+          <div><dt>3.6 V/V</dt><dd>Measured at 1 kHz (200 → 720 mVp-p)</dd></div>
+          <div><dt>$14.43</dt><dd>Parts cost (CAD)</dd></div>
+        </dl>
+      </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">LTspice, KiCad, oscilloscope, function generator, multimeter</p>
+      </section>
 
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
+      <section>
+        <h2>Gallery</h2>
+      <div class="gallery">
+      <figure class="media">
+        <a href="final-circuit-photo.webp"><img src="final-circuit-photo.webp" alt="KiCad schematic of the two-stage amplifier" loading="lazy" decoding="async" width="623" height="360"></a>
+        <figcaption>Schematic.</figcaption>
+      </figure>
+      <figure class="media">
+        <a href="measurements-1khz.webp"><img src="measurements-1khz.webp" alt="Function generator at 1 kHz next to the measured bias and gain table" loading="lazy" decoding="async" width="1084" height="323"></a>
+        <figcaption>1 kHz test and measured bias points.</figcaption>
+      </figure>
+      </div>
+      </section>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
+      <nav class="pager" aria-label="More">
+        <a href="../ac_dc_supply/ac_dc_supply.html"><span class="label">← Previous</span><span>12 V AC-DC Power Supply</span></a>
+        <a href="../ml_classifier/ml_classifier.html"><span class="label">Next →</span><span>Walking vs. Jumping Classifier</span></a>
+      </nav>
+    </div>
+  </main>
 
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .timeline-item, .showcase-item, .tech-stack-section, .tech-category, .stats-card, .section-header, .cta-section').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>

@@ -1,1034 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lorenzo DeMarni - Portfolio</title>
-    <link rel="stylesheet" href="portfolio_metallic.css">
-    <style>
-        .fixed-background {
-            background-image: url('2.png');
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lorenzo DeMarni</title>
+  <meta name="description" content="Lorenzo DeMarni, computer engineering student at Queen&#x27;s University building software and AI for robots, from simulation to the real world.">
+  <meta property="og:title" content="Lorenzo DeMarni">
+  <meta property="og:description" content="Lorenzo DeMarni, computer engineering student at Queen&#x27;s University building software and AI for robots, from simulation to the real world.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/index/lorenzo-pic-thumb.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a class="wide-only" href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro has-bg">
+      <div class="wrap">
+        <div class="intro-top">
+          <img class="avatar" src="index/lorenzo-pic-thumb.webp" alt="Lorenzo DeMarni" width="720" height="758">
+          <div>
+            <h1>Lorenzo DeMarni</h1>
+            <p class="where">Computer Engineering, Queen's University · Vancouver, BC</p>
+          </div>
         </div>
-    </nav>
+        <p class="lede">From simulation to the real world: I build software and AI for robots on the water, on the ground and in space.</p>
+        <p class="more">Outside engineering: travel, golf, soccer, skiing, hiking and cooking.</p>
+      </div>
+    </section>
 
-    <main>
-        <section id="home" class="hero-section">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-content">
-                        <div class="profile-section">
-                            
-                            <div class="profile-info">
-                                <div class="hero-title">
-                                    <h1 class="name">Lorenzo DeMarni</h1>
-                                    <div class="location-info">
-                                        <span class="location">Vancouver</span> <br>
-                                        <span class="location">🇨🇦</span>
-                                    </div>
-                                    <div class="subtitle">
-                                        <span class="accent">Computer Engineering Student (AI/Robotics)</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="hero-description">
-                            Designing tomorrow's technology through innovative engineering, 
-                            intelligent software, and creative problem-solving.
-                        </p>
-                        <div class="cta-buttons">
-                            <a href="#projects" class="modern-btn primary">
-                                <span>Explore Projects</span>
-                            </a>
-                            <a href="#contact" class="modern-btn secondary">
-                                <span>Get in Touch</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="hero-visual">
-                        <div class="stats-card">
-                            <div class="stat-item">
-                                <div class="stat-number">14+</div>
-                                <div class="stat-label">Projects</div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-number">3.8</div>
-                                <div class="stat-label">GPA</div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-number">2</div>
-                                <div class="stat-label">Design Teams </div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-number">3+</div>
-                                <div class="stat-label">Years Exp</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head"><h2>Work</h2></div>
+        <ul class="jobs">
+        <li class="job">
+          <div class="job-thumb"><a href="mission_control/conference.webp"><img src="mission_control/conference-thumb.webp" alt="Lorenzo with the Mission Control team at their conference booth" loading="lazy" decoding="async" width="480" height="320"></a></div>
+          <div class="job-head">
+            <div class="job-top"><span class="job-role">Robotics &amp; Software Engineering Co-op</span><span class="job-when">Sep 2026 – Present</span></div>
+            <div class="job-org">Mission Control</div>
+          </div>
+          <div class="job-rest">
+            <ul class="job-points">
+              <li>Build <strong>AI models for rovers and satellites</strong> that keep working in <strong>difficult environments</strong>, not just in the lab.</li>
+              <li>Work across the <strong>entire ML pipeline</strong> for <strong>rover obstacle detection</strong>: data, <strong>pre-labelling</strong>, training and evaluation. Raised <strong>pre-labelling accuracy</strong> substantially.</li>
+              <li><strong>Wildfire detection from space</strong> using <strong>satellite camera imagery</strong>.</li>
+            </ul>
+            <ul class="job-tags"><li>Machine learning</li><li>Computer vision</li><li>Obstacle detection</li><li>Satellite imagery</li><li>Data pipelines</li><li>Pre-labelling</li><li class="todo">Tools to add</li></ul>
+            <details class="job-extra">
+              <summary><span class="show-more">More details</span><span class="show-less">Show less</span></summary>
+              <div class="job-gallery">
+                <div class="photo-todo todo">More photos coming</div>
+              </div>
+              <h3>What I do</h3>
+              <ul class="job-points">
+                <li><strong>Rover obstacle detection:</strong> work on the full ML pipeline behind the rover's obstacle-detection models, from raw camera data to trained, evaluated models.</li>
+                <li><strong>Data pipeline:</strong> help run the end-to-end pipeline that turns raw images into training-ready datasets.</li>
+                <li><strong>Pre-labelling:</strong> improved the accuracy of automatic pre-labelling by a large margin, so far fewer labels need fixing by hand and datasets grow faster.</li>
+                <li><strong>Wildfire detection from space:</strong> help build models that spot wildfires in satellite camera images.</li>
+                <li><strong>Built for space:</strong> models for rovers and satellites have to run reliably in difficult environments, not just on clean lab data.</li>
+                <li class="todo">Needs updating: more detail coming on tools, hardware, results and photos.</li>
+              </ul>
+              <h3>Results</h3>
+              <dl class="stats"><div class="todo"><dt>+X%</dt><dd>Pre-labelling accuracy</dd></div><div><dt>2</dt><dd>Platforms: rovers and satellites</dd></div></dl>
+              <h3>Tools</h3>
+              <p class="tools todo">To be added</p>
+            </details>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-thumb"><a href="cv_lead/buoy-detections.webp"><img src="cv_lead/buoy-detections-thumb.webp" alt="YOLOv11 detections on the water: red and green channel buoys and the dock, each with a class ID and confidence score" loading="lazy" decoding="async" width="480" height="480"></a></div>
+          <div class="job-head">
+            <div class="job-top"><span class="job-role">Computer Vision Lead</span><span class="job-when">Aug 2025 – Aug 2026</span></div>
+            <div class="job-org">aQuatonomous · Queen's University</div>
+          </div>
+          <div class="job-rest">
+            <ul class="job-points">
+              <li>Led a <strong>10-engineer perception sub-team</strong> for <strong>RoboBoat</strong>, the international autonomous-boat competition: sprint planning, code reviews and mentoring.</li>
+              <li>Real-time <strong>YOLOv11</strong> object detection in a <strong>ROS 2 Humble</strong> perception stack with <strong>Kalman-filter multi-object tracking</strong>: <strong>~94% precision</strong>, <strong>~87% recall</strong>, <strong>~20 ms per frame (30+ FPS)</strong>.</li>
+              <li>End-to-end <strong>ML data pipeline</strong>: <strong>~21k annotated images</strong> across lighting, weather and viewpoint conditions, labelled in <strong>Roboflow</strong> with quality-control passes, trained in <strong>PyTorch</strong>.</li>
+            </ul>
+            <ul class="job-tags"><li>ROS 2</li><li>YOLOv11</li><li>PyTorch</li><li>OpenCV</li><li>Kalman filter</li><li>Roboflow</li><li>Python</li><li>C++</li></ul>
+            <details class="job-extra">
+              <summary><span class="show-more">More details</span><span class="show-less">Show less</span></summary>
+              <div class="job-gallery">
+                <figure>
+                  <a href="cv_lead/ros-sim.webp"><img src="cv_lead/ros-sim.webp" alt="RViz and Gazebo Sim: simulated camera feeds on the left, a 3D point cloud on the right" loading="lazy" decoding="async" width="800" height="451"></a>
+                  <figcaption>RViz and Gazebo Sim from our RoboBoat 2026 perception stack. Left: simulated camera feeds, including buoy and obstacle views. Right: a 3D point cloud for sensor validation. Used to test detection overlays, topic sync and perception behaviour in simulation before on-water runs.</figcaption>
+                </figure>
+              </div>
+              <h3>What I did</h3>
+              <ul class="job-points">
+                <li><strong>Perception pipeline:</strong> a modular ROS 2 node graph. Camera capture → preprocessing (lens-distortion correction, colour-space conversion, normalisation) → YOLOv11 inference → Kalman-filter tracking for persistent object IDs → detections published to the navigation and path-planning stack, with RViz2 overlays for debugging.</li>
+                <li><strong>Simulation first:</strong> tested detection overlays, ROS 2 topic sync and perception behaviour in <strong>Gazebo</strong> and <strong>RViz</strong>, with simulated camera feeds and a 3D point cloud for sensor validation, before on-water runs.</li>
+                <li><strong>What it detects:</strong> red, green and yellow navigation buoys, channel gates, docks and obstacles.</li>
+                <li><strong>Data:</strong> organised collection across lighting, weather and camera angles; annotation in Roboflow; quality-control passes to keep ~21k labels consistent.</li>
+                <li><strong>Leadership:</strong> weekly team meetings, sprint planning, task allocation across 10 engineers, code reviews and mentoring.</li>
+                <li><strong>Integration:</strong> worked with the software, electrical and mechanical sub-teams to get perception running on the boat and feeding autonomy.</li>
+                <li class="todo">To be added: RoboBoat 2026 result, the onboard compute (e.g. Jetson model), YOLOv11 variant and mAP, number of classes.</li>
+              </ul>
+              <h3>Results</h3>
+              <dl class="stats"><div><dt>~94%</dt><dd>Precision</dd></div><div><dt>~87%</dt><dd>Recall</dd></div><div><dt>~20 ms</dt><dd>Per frame (30+ FPS)</dd></div><div><dt>~21k</dt><dd>Annotated images</dd></div><div><dt>10</dt><dd>Engineers led</dd></div></dl>
+              <h3>Tools</h3>
+              <p class="tools">Python, C++, ROS 2 Humble, YOLOv11, PyTorch, OpenCV, Roboflow, RViz2, Gazebo</p>
+            </details>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-thumb"><a href="avionics/rocket.webp"><img src="avionics/rocket-thumb.webp" alt="Illustration: a rocket lifting off at dusk" loading="lazy" decoding="async" width="480" height="320"></a></div>
+          <div class="job-head">
+            <div class="job-top"><span class="job-role">Avionics Member</span><span class="job-when">Sep 2024 – Apr 2025</span></div>
+            <div class="job-org">Queen's Rocket Engineering Team</div>
+          </div>
+          <div class="job-rest">
+            <ul class="job-points">
+              <li>Built a <strong>real-time telemetry overlay</strong> for the rocket's live video in <strong>Python</strong>: altitude, velocity, battery voltage and system status rendered on every frame for the ground crew.</li>
+              <li><strong>Multithreaded</strong> pipeline, <strong>OpenCV</strong> video capture plus <strong>PySerial</strong> telemetry from the flight computer, sustaining <strong>~30 FPS</strong> at <strong>20–50 ms latency</strong>.</li>
+            </ul>
+            <ul class="job-tags"><li>Python</li><li>OpenCV</li><li>PySerial</li><li>NumPy</li><li>Multithreading</li><li>Telemetry</li></ul>
+            <details class="job-extra">
+              <summary><span class="show-more">More details</span><span class="show-less">Show less</span></summary>
+              <div class="job-gallery">
+                <div class="photo-todo todo">Add photos: the overlay, a launch</div>
+              </div>
+              <h3>What I did</h3>
+              <ul class="job-points">
+                <li><strong>Video downlink:</strong> onboard cameras → wireless video transmitters → ground receiver.</li>
+                <li><strong>Concurrency:</strong> video capture and serial telemetry run on separate threads, so neither blocks the render loop.</li>
+                <li><strong>Overlay:</strong> altitude, velocity, battery voltage and status drawn on each frame, with threshold alerts for out-of-range values.</li>
+                <li><strong>Output:</strong> streamed to ground monitors and recorded for post-flight analysis.</li>
+                <li class="todo">To be added: which launches it flew on, and the camera and transmitter hardware.</li>
+              </ul>
+              <h3>Results</h3>
+              <dl class="stats"><div><dt>~30 FPS</dt><dd>Live video with overlay</dd></div><div><dt>20–50 ms</dt><dd>Latency</dd></div></dl>
+              <h3>Tools</h3>
+              <p class="tools">Python, OpenCV, PySerial, NumPy, threading</p>
+            </details>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-thumb"><a href="sailboat/sailboatcad.webp"><img src="sailboat/sailboatcad-thumb.webp" alt="Side and front views of the sailboat in SOLIDWORKS" loading="lazy" decoding="async" width="480" height="360"></a></div>
+          <div class="job-head">
+            <div class="job-top"><span class="job-role">Sailboat CAD Modeler</span><span class="job-when">Apr – Sep 2024</span></div>
+            <div class="job-org">Freelance · Vancouver, BC</div>
+          </div>
+          <div class="job-rest">
+            <ul class="job-points">
+              <li><strong>Reverse-engineered</strong> a client's yacht from photos, sketches and field measurements into to-scale <strong>SOLIDWORKS</strong> 2D technical drawings.</li>
+              <li>Drawings used as the reference for the <strong>onboard electronics layout</strong> and as production artwork for <strong>printed merchandise</strong>.</li>
+            </ul>
+            <ul class="job-tags"><li>SOLIDWORKS</li><li>Technical drawing</li><li>Reverse engineering</li></ul>
+            <details class="job-extra">
+              <summary><span class="show-more">More details</span><span class="show-less">Show less</span></summary>
+              <div class="job-gallery">
+                <a href="sailboat/sailboatdraft.webp"><img src="sailboat/sailboatdraft.webp" alt="Finished 2D drawing of the sailboat" loading="lazy" decoding="async" width="1115" height="790"></a>
+                <a href="sailboat/realsailboat.webp"><img src="sailboat/realsailboat.webp" alt="The finished sailboat" loading="lazy" decoding="async" width="1600" height="1200"></a>
+              </div>
+              <h3>What I did</h3>
+              <ul class="job-points">
+                <li><strong>Reverse engineering:</strong> worked out hull, deck and rig proportions from limited reference photos and measurements.</li>
+                <li><strong>Drafting:</strong> a first line draft, then a finished drawing with a title block in SOLIDWORKS 2024.</li>
+                <li><strong>Client work:</strong> revised with the client and exported for print and screen.</li>
+              </ul>
+              <h3>Tools</h3>
+              <p class="tools">SOLIDWORKS 2024</p>
+            </details>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head"><h2>Projects</h2><span class="label">16 projects</span></div>
+        <ul class="cards">
+        <li>
+          <a class="card" href="mars_scout/mars_scout.html">
+            <div class="card-media"><img src="mars_scout/hero-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="430"></div>
+            <div class="card-body">
+              <span class="meta label">2026 · NASA Space Apps</span>
+              <h3>Mars Scout</h3>
+              <p>Plans a safe Mars walk: an AI terrain model checks Curiosity&#x27;s photos ahead of the astronaut.</p>
             </div>
-        </section>
-
-        <section id="about" class="about-section">
-            <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        
-                        <p>
-                            I'm a Computer Engineering student at Queen's University with a focus in AI and robotics. I have a passion for 
-                            creating technology that makes a real impact. My expertise spans machine learning/AI, 
-                            hardware design, robotics, and CAD design.
-                        </p>
-                        <p>
-                            Beyond engineering, I enjoy travelling, golf, soccer, skiing, hiking, and cooking. I believe the best 
-                            innovations come from diverse experiences and perspectives.
-                        </p>
-                                                    <div class="profile-image" style="text-align: center;">
-                                <img src="index/Lorenzo Pic.JPG" alt="Lorenzo DeMarni" style="width: 250px; height: 250px;"/> 
-                            </div>
-                    </div>
-                    
-                    <div class="about-visual">
-                        <div class="university-card">
-                                                    <div class="university-image">
-                            <img src="index/queens-landscape.png" alt="Queen's University Campus" />
-                        </div>
-                            <div class="university-info">
-                                <h3>Queen's University</h3>
-                                <p>Computer Engineering</p>
-                                <div class="university-highlights">
-                                    <div class="highlight-item">
-                                        <span class="highlight-icon">🎓</span>
-                                        <span class="highlight-text">Bachelor's Degree</span>
-                                    </div>
-                                    <div class="highlight-item">
-                                    <span class="highlight-icon">🤝</span>
-                                        <span class="highlight-text">Team Oriented</span>
-                                    </div>
-                                    <div class="highlight-item">
-                                        <span class="highlight-icon">⚡</span>
-                                        <span class="highlight-text">Innovation Driven</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="autonomous_car/autonomous_car.html">
+            <div class="card-media"><div class="placeholder" aria-hidden="true">RC</div></div>
+            <div class="card-body">
+              <span class="meta label live">In progress · Robotics</span>
+              <h3>Autonomous RC Car</h3>
+              <p>Raspberry Pi 4 and Arduino car with ultrasonic distance sensing and a failsafe stop.</p>
             </div>
-        </section>
-
-        <!-- Professional Experience Section -->
-        <section id="experience" class="experience-section">
-            <div class="container">
-                <h2 class="section-title">Professional Experience</h2>
-                <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem;">
-                    Hands-on experience in robotics, CAD design, and engineering across academic and industry environments.
-                </p>
-                
-                <div class="experience-timeline">
-                    <!-- Experience Item 1: Computer Vision Lead -->
-                    <div class="experience-item">
-                        <div class="experience-date">
-                            <span class="date-badge">Aug 2025 – Present</span>
-                        </div>
-                        <div class="experience-content">
-                            <div class="experience-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                                🤖
-                            </div>
-                            <div class="experience-details">
-                                <h3 class="experience-title">Computer Vision Lead</h3>
-                                <p class="experience-company">aQuatonomous Design Team • Queen's University</p>
-                                <p class="experience-description">
-                                    Leading a 10-member computer vision sub-team to develop state-of-the-art perception systems for RoboBoat, 
-                                    an international autonomous boat competition. Designing a real-time vision pipeline with YOLOv11 achieving 
-                                    ~94% precision / ~87% recall on ~21k labeled images with ~20ms per-frame latency.
-                                </p>
-                                <div class="experience-highlights">
-                                    <span class="highlight-tag">ROS2 Humble</span>
-                                    <span class="highlight-tag">OpenCV</span>
-                                    <span class="highlight-tag">YOLOv11</span>
-                                    <span class="highlight-tag">Roboflow</span>
-                                    <span class="highlight-tag">Team Leadership</span>
-                                </div>
-                                <div style="margin-top: 1.5rem;">
-                                    <a href="cv_lead/cv_lead.html" style="display: inline-block; padding: 0.75rem 1.5rem; background: var(--accent-primary); color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: all 0.3s ease;">
-                                        View Full Experience →
-                                    </a>
-                                </div>
-                                
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience Item 2: Avionics Member -->
-                    <div class="experience-item">
-                        <div class="experience-date">
-                            <span class="date-badge">Sep 2024 – Apr 2025</span>
-                        </div>
-                        <div class="experience-content">
-                            <div class="experience-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                                🚀
-                            </div>
-                            <div class="experience-details">
-                                <h3 class="experience-title">Avionics Member</h3>
-                                <p class="experience-company">Queen's Rocket Engineering Team • Queen's University</p>
-                                <p class="experience-description">
-                                    Developed a Python-based telemetry overlay for live rocket video streams, displaying real-time altitude, 
-                                    velocity, and battery data. Integrated onboard cameras with wireless transmitters achieving ~30 FPS 
-                                    with 20-50ms latency for ground monitoring.
-                                </p>
-                                <div class="experience-highlights">
-                                    <span class="highlight-tag">Python</span>
-                                    <span class="highlight-tag">OpenCV</span>
-                                    <span class="highlight-tag">Telemetry</span>
-                                    <span class="highlight-tag">Video Integration</span>
-                                </div>
-                                <div style="margin-top: 1.5rem;">
-                                    <a href="avionics/avionics.html" style="display: inline-block; padding: 0.75rem 1.5rem; background: var(--accent-primary); color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: all 0.3s ease;">
-                                        View Full Experience →
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience Item 3: Sailboat CAD Modeler -->
-                    <div class="experience-item">
-                        <div class="experience-date">
-                            <span class="date-badge">Apr 2024 – Sep 2024</span>
-                        </div>
-                        <div class="experience-content">
-                            <div class="experience-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                                ⛵
-                            </div>
-                            <div class="experience-details">
-                                <h3 class="experience-title">Sailboat CAD Modeler</h3>
-                                <p class="experience-company">Freelance • Vancouver, BC</p>
-                                <p class="experience-description">
-                                    Produced detailed 2D sailboat schematics and layout drawings in SOLIDWORKS, reverse-engineering components from client photos 
-                                    and specifications. Created scalable technical drawings for navigation electronics integration and 
-                                    merchandise applications, serving both technical reference and artistic purposes.
-                                </p>
-                                <div class="experience-highlights">
-                                    <span class="highlight-tag">SOLIDWORKS</span>
-                                    <span class="highlight-tag">2D Drafting</span>
-                                    <span class="highlight-tag">Technical Drawings</span>
-                                    <span class="highlight-tag">Reverse Engineering</span>
-                                </div>
-                                <div style="margin-top: 1.5rem;">
-                                    <a href="sailboat/sailboat.html" style="display: inline-block; padding: 0.75rem 1.5rem; background: var(--accent-primary); color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: all 0.3s ease;">
-                                        View Full Experience →
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience Item 4: Green Chain Sawmill -->
-                    <div class="experience-item">
-                        <div class="experience-date">
-                            <span class="date-badge">May 2024 – Aug 2024</span>
-                        </div>
-                        <div class="experience-content">
-                            <div class="experience-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
-                                🏭
-                            </div>
-                            <div class="experience-details">
-                                <h3 class="experience-title">Green Chain Sawmill</h3>
-                                <p class="experience-company">Terminal Forest Products • Vancouver, BC</p>
-                                <p class="experience-description">
-                                    Supported optimization of lumber sorting workflow by identifying bottlenecks and suggesting process improvements. 
-                                    Collaborated with operators and supervisors to ensure safe, efficient operations in large-scale manufacturing.
-                                </p>
-                                <div class="experience-highlights">
-                                    <span class="highlight-tag">Process Optimization</span>
-                                    <span class="highlight-tag">Manufacturing</span>
-                                    <span class="highlight-tag">Safety Standards</span>
-                                    <span class="highlight-tag">Manual Labour</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Experience Item 5: Grocery Clerk -->
-                    <div class="experience-item">
-                        <div class="experience-date">
-                            <span class="date-badge">Apr 2022 – Feb 2023</span>
-                        </div>
-                        <div class="experience-content">
-                            <div class="experience-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                                🛒
-                            </div>
-                            <div class="experience-details">
-                                <h3 class="experience-title">Grocery Clerk</h3>
-                                <p class="experience-company">Sungiven Foods • Vancouver, BC</p>
-                                <p class="experience-description">
-                                    Delivered exceptional customer service, managed inventory, and trained new employees to improve 
-                                    team productivity and ensure smooth operations.
-                                </p>
-                                <div class="experience-highlights">
-                                    <span class="highlight-tag">Customer Service</span>
-                                    <span class="highlight-tag">Team Training</span>
-                                    <span class="highlight-tag">Inventory Management</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="omni_label/omni_label.html">
+            <div class="card-media"><div class="placeholder" aria-hidden="true">OL</div></div>
+            <div class="card-body">
+              <span class="meta label live">In progress · ML tooling</span>
+              <h3>Omni-Label</h3>
+              <p>Label images in the browser and train a YOLOv11 model, all on your own machine.</p>
             </div>
-        </section>
-
-        <section id="projects" class="projects-section">
-            <div class="container">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <video autoplay muted loop playsinline>
-                                <source src="pix_e/pixe_videocover.mov" type="video/mp4">
-                            </video>
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator development"></span>
-                                <span class="status-text">Current</span>
-                            </div>
-                            <div class="project-category">Mobile App</div>
-                        </div>
-                        <h3 class="project-title">Pix-E Smart Organizer</h3>
-                        <p class="project-description">
-                            Full-stack mobile app for cleaning photo libraries with AI. Features blur detection (OpenCV), 
-                            duplicate grouping, and TensorFlow Lite smart album classification. React Native + Node.js + PostgreSQL.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">React Native</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">OpenCV</span>
-                            <span class="tech-tag">TensorFlow Lite</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            
-
-                            
-                        </div>
-                        <div class="project-actions">
-                            <a href="pix_e/pix_e.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="audio_amplifier/amplifier_cover.png" alt="Two-Stage Audio Amplifier" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2025</span>
-                            </div>
-                            <div class="project-category">Hardware</div>
-                        </div>
-                        <h3 class="project-title">Two-Stage Audio Amplifier</h3>
-                        <p class="project-description">
-                            Two-stage BJT audio amplifier driving 8Ω loads. Delivered ~3.4 V/V midband gain with low distortion, 
-                            completing full design from LTspice simulation to PCB fabrication and bench testing.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">KiCad</span>
-                            <span class="tech-tag">LTSpice</span>
-                            <span class="tech-tag">BJT Design</span>
-                            <span class="tech-tag">Audio Circuits</span>
-                            <span class="tech-tag">PCB Design</span>
-                            <span class="tech-tag">Bench Testing</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="audio_amplifier/amplifier.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="ac_dc_supply/ACDC_cover.png" alt="AC-DC Power Supply" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2025</span>
-                            </div>
-                            <div class="project-category">Hardware</div>
-                        </div>
-                        <h3 class="project-title">12V AC-DC Power Supply</h3>
-                        <p class="project-description">
-                            Designed and built three 12V regulator topologies (LM317, Zener-MOSFET, buck converter) from schematic through 
-                            PCB fabrication. Buck achieved 76% efficiency with 0.1% line regulation, validated through bench testing.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">KiCad</span>
-                            <span class="tech-tag">LTSpice</span>
-                            <span class="tech-tag">PCB Design</span>
-                            <span class="tech-tag">Buck Converter</span>
-                            <span class="tech-tag">Bench Testing</span>
-                            <span class="tech-tag">Power Electronics</span>
-                        
-                        </div>
-                        <div class="project-actions">
-                            <a href="ac_dc_supply/ac_dc_supply.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-
-                    
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="ml_classifier/ml_jump_classifier_cover.png" alt="ML Activity Classifier" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2025</span>
-                            </div>
-                            <div class="project-category">ML/AI</div>
-                        </div>
-                        <h3 class="project-title">ML Activity Classifier</h3>
-                        <p class="project-description">
-                            Real-time activity recognition using smartphone sensors (accelerometer/gyroscope) and supervised learning. 
-                            Achieved >95% accuracy across walking/running/jumping on ~100k samples.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">scikit-learn</span>
-                            <span class="tech-tag">NumPy</span>
-                            <span class="tech-tag">Pandas</span>
-                            <span class="tech-tag">matplotlib</span>
-                            <span class="tech-tag">Logistic Regression</span>
-                            <span class="tech-tag">tkinter</span>
-                            <span class="tech-tag">Data Science</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="ml_classifier/ml_classifier.html" class="project-link">View Project</a>
-                            <a href="https://github.com/LorenzoDeMarni" class="project-link secondary">GitHub</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="physics_sandbox/physics_cover.png" alt="2D Physics Sandbox" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2025</span>
-                            </div>
-                            <div class="project-category">Software/Simulation</div>
-                        </div>
-                        <h3 class="project-title">2D Physics Sandbox</h3>
-                        <p class="project-description">
-                            Qt C++ educational app for visualizing forces, collisions, and constraints. Fixed-timestep integrator, 
-                            spatial grid broad-phase, and impulse-based narrow-phase with interactive UI for classroom demos.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">C++17</span>
-                            <span class="tech-tag">Qt (Widgets/QML)</span>
-                            <span class="tech-tag">Physics Engine</span>
-                            <span class="tech-tag">Collision Detection</span>
-                            <span class="tech-tag">Real-Time Rendering</span>
-                            <span class="tech-tag">Interactive UI</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="physics_sandbox/physics_sandbox.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="smart_lockbox/lockbox_cover.png" alt="Smart Lock-Box" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2024</span>
-                            </div>
-                            <div class="project-category">AI/Hardware</div>
-                        </div>
-                        <h3 class="project-title">Smart Lock-Box</h3>
-                        <p class="project-description">
-                            Secure, automated package delivery system with facial recognition 
-                            and web interface for theft prevention.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">C++</span>
-                            <span class="tech-tag">OpenCV</span>
-                            <span class="tech-tag">Arduino</span>
-                            <span class="tech-tag">Facial Recognition</span>
-                            <span class="tech-tag">Security</span>
-                            
-
-                        </div>
-                        <div class="project-actions">
-                            <a href="smart_lockbox/lockbox.html" class="project-link">View Project</a>
-                            <a href="https://github.com/LorenzoDeMarni/lockbox_facialrecognition" class="project-link secondary">Github</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="ai_interview/interview_cover.png" alt="AI Interview Prep Assistant" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2024</span>
-                            </div>
-                            <div class="project-category">Backend/AI</div>
-                        </div>
-                        <h3 class="project-title">AI Interview Prep Assistant</h3>
-                        <p class="project-description">
-                            Python backend generating interview questions with structured feedback for iterative practice.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">API Design</span>
-                            <span class="tech-tag">Prompt Engineering</span>
-                            <span class="tech-tag">React</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="ai_interview/ai_interview.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="amazon_scout/AmazonScoutFrontCover.jpeg" alt="Amazon Scout Delivery Robot" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2024</span>
-                            </div>
-                            <div class="project-category">Mechanical</div>
-                        </div>
-                        <h3 class="project-title">Amazon Scout Robot</h3>
-                        <p class="project-description">
-                            Created a detailed 3D CAD model of Amazon's package 
-                            delivery robot based on external reference images.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">SOLIDWORKS</span>
-                            <span class="tech-tag">CAD</span>
-                            <span class="tech-tag">3D Modeling</span>
-                            <span class="tech-tag">Rendering</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="amazon_scout/amazon_scout.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="rover/RoverCover.png" alt="Enhanced Rover Traction System" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2024</span>
-                            </div>
-                            <div class="project-category">Mechanical</div>
-                        </div>
-                        <h3 class="project-title">Rover Traction Optimization</h3>
-                        <p class="project-description">
-                            Collaborated with Canadian Space Agency engineers to improve rover mobility and traction 
-                            on simulated lunar terrain through mechanical redesign and testing.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">CAD</span>
-                            <span class="tech-tag">Mechatronics</span>
-                            <span class="tech-tag">Simulation & Testing</span>
-                            <span class="tech-tag">Iterative Design</span>
-                            <span class="tech-tag">Terrain-Adaptive Robotics</span>
-                            
-                        </div>
-                        <div class="project-actions">
-                            <a href="rover/rover.html" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="pacman/pacman_cover.jpg" alt="Pacman Game" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2024</span>
-                            </div>
-                            <div class="project-category">Game Dev</div>
-                        </div>
-                        <h3 class="project-title">Pacman Game</h3>
-                        <p class="project-description">
-                            Recreation of the classic Pacman game implemented in C, 
-                            featuring ghost AI and score tracking.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">C</span>
-                            <span class="tech-tag">State Machine</span>
-                            <span class="tech-tag">Basic Ghost AI</span>
-                            <span class="tech-tag">Input Handling</span>
-                            <span class="tech-tag">Collision Handling</span>
-                            <span class="tech-tag">Game Logic</span>
-                        
-                            
-                        </div>
-                        <div class="project-actions">
-                            <a href="pacman/pacman.html" class="project-link">View Project</a>
-                            <a href="https://github.com/LorenzoDeMarni/pacman" class="project-link secondary">GitHub</a>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="dispenser/dispenser_cover.png" alt="Automated Fluid Dispenser" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2023</span>
-                            </div>
-                            <div class="project-category">Hardware/Mechanical</div>
-                        </div>
-                        <h3 class="project-title">Automated Dispenser</h3>
-                        <p class="project-description">
-                            Led 5-student team through full product lifecycle. Precision fluid and powder dispensing system 
-                            achieving ±2% dosing accuracy for laboratory test tube filling using peristaltic pumps and various sensors.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">Arduino</span>
-                            <span class="tech-tag">C++</span>
-                            <span class="tech-tag">SOLIDWORKS</span>
-                            <span class="tech-tag">Peristaltic Pumps</span>
-                            <span class="tech-tag">Design Process</span>
-                            <span class="tech-tag">Team Leadership</span>
-                            
-                        </div>
-                        <div class="project-actions">
-                            <a href="dispenser/dispenser.html" class="project-link">View Project</a>
-                            <a href="https://github.com/LorenzoDeMarni/fluid_dispenser" class="project-link secondary">GitHub</a>
-                        </div>
-                    </div>
-
-                    
-
-                    
-
-                    
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="game_of_life/conway_cover.gif" alt="Conway's Game of Life" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2023</span>
-                            </div>
-                            <div class="project-category">Simulation</div>
-                        </div>
-                        <h3 class="project-title">Conway's Game of Life</h3>
-                        <p class="project-description">
-                            Cellular automaton simulation implemented with FLTK to 
-                            explore the evolution of life patterns on a grid.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">C++</span>
-                            <span class="tech-tag">Pattern Recognition</span>
-                            <span class="tech-tag">Simulation</span>
-                            <span class="tech-tag">GUI Design</span>
-                            <span class="tech-tag">Game Theory</span>
-                            <span class="tech-tag">Recursion</span>
-
-                        </div>
-                        <div class="project-actions">
-                            <a href="game_of_life/game_of_life.html" class="project-link">View Project</a>
-                            <a href="https://github.com/LorenzoDeMarni/conway-s_game_of_life" class="project-link secondary">GitHub</a>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="floodit/FlooditCover.png" alt="Floodit Game" />
-                        </div>
-                        <div class="project-header">
-                            <div class="project-status">
-                                <span class="status-indicator active"></span>
-                                <span class="status-text">2023</span>
-                            </div>
-                            <div class="project-category">Game Dev</div>
-                        </div>
-                        <h3 class="project-title">Floodit Puzzle Game</h3>
-                        <p class="project-description">
-                            Engaging color-filling puzzle game designed with FLTK, 
-                            showcasing recursive algorithms and game logic.
-                        </p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">C++</span>
-                            <span class="tech-tag">Algorithms</span>
-                            <span class="tech-tag">Game Logic</span>
-                            <span class="tech-tag">Recursion</span>
-                            <span class="tech-tag">GUI Design</span>
-                            
-                        </div>
-                        <div class="project-actions">
-                            <a href="floodit/floodit.html" class="project-link">View Project</a>
-                            <a href="https://github.com/LorenzoDeMarni/floodit" class="project-link secondary">GitHub</a>
-                        </div>
-                    </div>
-                </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="pix_e/pix_e.html">
+            <div class="card-media"><img src="pix_e/demo-poster-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="405"></div>
+            <div class="card-body">
+              <span class="meta label live">In progress · Mobile app</span>
+              <h3>Pix-E</h3>
+              <p>Swipe-to-sort app for clearing out your camera roll, month by month.</p>
             </div>
-        </section>
-
-        <section id="skills" class="skills-section">
-            <div class="container">
-                <h2 class="section-title">Technical Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <div class="category-header">
-                            <h3>Programming Languages</h3>
-                        </div>
-                        <div class="skill-items">
-                            <div class="skill-item">
-                                <span class="skill-name">Python</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">C/C++</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">SQL</span>
-                                <div class="skill-level">Proficient</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Java</span>
-                                <div class="skill-level">Proficient</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Assembly</span>
-                                <div class="skill-level">Proficient</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">TypeScript</span>
-                                <div class="skill-level">Intermediate</div>
-                            </div>
-                            
-                            
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="category-header">
-                            <h3>AI/ML</h3>
-                        </div>
-                        <div class="skill-items">
-                            <div class="skill-item">                                
-                                <span class="skill-name">OpenCV</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">pandas/NumPy/matplotlib</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            
-                            <div class="skill-item">
-                                <span class="skill-name">YOLO</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Supervised Learning</span>
-                                <div class="skill-level">Proficient</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">PyTorch</span>
-                                <div class="skill-level">Intermediate</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Image Classification</span>
-                                <div class="skill-level">Intermediate</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Object Detection</span>
-                                <div class="skill-level">Intermediate</div>
-                            </div>
-                            
-                            
-                            
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="category-header">
-                            <h3>Development & Hardware</h3>
-                        </div>
-                        <div class="skill-items">
-                            <div class="skill-item">
-                                <span class="skill-name">Technical Problem Solving</span>
-                                <div class="skill-level">Expert</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">SOLIDWORKS</span>
-                                <div class="skill-level">Expert</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Circuit Design</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">Microcontrollers</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">LTSpice</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            
-                            <div class="skill-item">
-                                <span class="skill-name">Power Systems</span>
-                                <div class="skill-level">Advanced</div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">React Native</span>
-                                <div class="skill-level">Intermediate</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="ac_dc_supply/ac_dc_supply.html">
+            <div class="card-media"><img src="ac_dc_supply/final-pcb-layout-thumb.webp" alt="" loading="lazy" decoding="async" width="400" height="401"></div>
+            <div class="card-body">
+              <span class="meta label">2025 · Hardware</span>
+              <h3>12 V AC-DC Power Supply</h3>
+              <p>Three 12 V regulator designs (LM317, Zener-MOSFET, buck) simulated, built and compared.</p>
             </div>
-        </section>
-
-        <section id="contact" class="contact-section">
-            <div class="container">
-                <h2 class="section-title">Let's Connect</h2>
-                <div class="contact-content">
-                    <div class="contact-text">
-                        <h3>Ready to collaborate?</h3>
-                        <p>
-                            I'm always interested in discussing new opportunities, innovative projects, 
-                            or simply connecting with fellow technology enthusiasts.
-                        </p>
-                    </div>
-                    <div class="contact-methods">
-                        <div class="contact-method-wrapper">
-                            <a href="mailto:lorenzodemarni123@gmail.com" class="contact-method">
-                                <div class="method-icon">📧</div>
-                                <div class="method-info">
-                                    <span class="method-label">Email</span>
-                                    <span class="method-value">lorenzodemarni123@gmail.com</span>
-                                </div>
-                            </a>
-                            <button class="copy-btn" onclick="copyToClipboard('lorenzodemarni123@gmail.com', this)" title="Copy email">
-                                📋
-                            </button>
-                        </div>
-                        <a href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/" class="contact-method">
-                            <div class="method-icon">💼</div>
-                            <div class="method-info">
-                                <span class="method-label">LinkedIn</span>
-                                <span class="method-value">www.linkedin.com/in/lorenzodemarni</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/LorenzoDeMarni" class="contact-method">
-                            <div class="method-icon">💻</div>
-                            <div class="method-info">
-                                <span class="method-label">GitHub</span>
-                                <span class="method-value">https://github.com/LorenzoDeMarni</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="audio_amplifier/amplifier.html">
+            <div class="card-media"><img src="audio_amplifier/final-schematic-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="541"></div>
+            <div class="card-body">
+              <span class="meta label">2025 · Hardware</span>
+              <h3>Two-Stage Audio Amplifier</h3>
+              <p>Three-transistor BJT amplifier driving an 8 Ω speaker, from LTspice to bench tests.</p>
             </div>
-        </section>
-    </main>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="ml_classifier/ml_classifier.html">
+            <div class="card-media"><img src="ml_classifier/gui-screenshot-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="554"></div>
+            <div class="card-body">
+              <span class="meta label">2025 · Machine learning</span>
+              <h3>Walking vs. Jumping Classifier</h3>
+              <p>Logistic regression on phone accelerometer data, with a desktop app and a web API.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="physics_sandbox/physics_sandbox.html">
+            <div class="card-media"><img src="physics_sandbox/pendulum-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="481"></div>
+            <div class="card-body">
+              <span class="meta label">2025 · C++ / Qt</span>
+              <h3>2D Physics Sandbox</h3>
+              <p>Qt app with four teaching simulations: projectile, pendulum, basketball and collisions.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="smart_lockbox/lockbox.html">
+            <div class="card-media"><img src="smart_lockbox/lockbox-cover-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="720"></div>
+            <div class="card-body">
+              <span class="meta label">2024 · Hardware + vision</span>
+              <h3>Smart Lock-Box Prototype</h3>
+              <p>Package box that unlocks by face recognition, RFID or a web dashboard.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="ai_interview/ai_interview.html">
+            <div class="card-media"><img src="ai_interview/interview-cover-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+            <div class="card-body">
+              <span class="meta label">2024 · Web app</span>
+              <h3>AI Interview Prep</h3>
+              <p>Upload a résumé and a job posting; get interview questions tailored to both.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="amazon_scout/amazon_scout.html">
+            <div class="card-media"><img src="amazon_scout/amazonscoutfrontcover-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="720"></div>
+            <div class="card-body">
+              <span class="meta label">2024 · CAD</span>
+              <h3>Amazon Scout CAD Model</h3>
+              <p>SOLIDWORKS replica of Amazon&#x27;s delivery robot: 32 parts and a motion study.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="rover/rover.html">
+            <div class="card-media"><img src="rover/rover-cover.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></div>
+            <div class="card-body">
+              <span class="meta label">2024 · Robotics · CSA</span>
+              <h3>Rover Traction Upgrade</h3>
+              <p>Wheel-legs and wider wheels took a small CSA rover from 22° to 38° on loose slopes.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="pacman/pacman.html">
+            <div class="card-media"><img src="pacman/pacman-cover-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="406"></div>
+            <div class="card-body">
+              <span class="meta label">2023 · C</span>
+              <h3>Pacman in C</h3>
+              <p>Turn-based terminal Pacman with line-of-sight ghosts.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="dispenser/dispenser.html">
+            <div class="card-media"><img src="dispenser/dispenser-cover-thumb.webp" alt="" loading="lazy" decoding="async" width="720" height="480"></div>
+            <div class="card-body">
+              <span class="meta label">2023 · Mechatronics</span>
+              <h3>Automated Dispenser</h3>
+              <p>Arduino machine that doses liquid and powder into six test tubes on a geared turntable.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="game_of_life/game_of_life.html">
+            <div class="card-media"><img src="game_of_life/conway-cover.webp" alt="" loading="lazy" decoding="async" width="500" height="500"></div>
+            <div class="card-body">
+              <span class="meta label">2023 · C++</span>
+              <h3>Conway&#x27;s Game of Life</h3>
+              <p>80 × 80 grid you can draw on, then run to watch patterns evolve.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="floodit/floodit.html">
+            <div class="card-media"><img class="crop-top" src="floodit/flooditcover-thumb.webp" alt="" loading="lazy" decoding="async" width="512" height="512"></div>
+            <div class="card-body">
+              <span class="meta label">2023 · C++</span>
+              <h3>Flood-It</h3>
+              <p>Colour-flooding puzzle game built on a recursive flood fill.</p>
+            </div>
+          </a>
+        </li>
+        </ul>
+      </div>
+    </section>
 
-    <script>
-        // Smooth navigation indicator based on scroll position
-        function updateNavIndicator() {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-            const scrollPos = window.scrollY + 100; // Offset for navbar height
-            
-            let activeSection = '';
-            
-            // Find the section that's currently in view
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120; // Account for fixed nav
-                const sectionBottom = sectionTop + section.offsetHeight;
-                
-                if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
-                    activeSection = section.getAttribute('id');
-                }
-            });
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head"><h2>Skills</h2></div>
+        <div class="skills">
+        <div>
+          <h3>AI / ML</h3>
+          <ul>
+            <li>Edge deployment</li>
+            <li>Semantic segmentation</li>
+            <li>End-to-end dataset pipelines</li>
+            <li>Model evaluation</li>
+            <li>YOLO</li>
+            <li>OpenCV</li>
+            <li>Object detection</li>
+            <li>Visual odometry</li>
+            <li>PyTorch</li>
+            <li>Supervised learning</li>
+            <li>Image classification</li>
+            <li>pandas / NumPy / matplotlib</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Robotics</h3>
+          <ul>
+            <li>ROS 2</li>
+            <li>Gazebo / RViz</li>
+            <li>Jetson / Raspberry Pi / Arduino</li>
+            <li>Sensor fusion</li>
+            <li>LiDAR / point clouds</li>
+            <li>Path planning</li>
+            <li>Embedded Linux</li>
+            <li>SOLIDWORKS</li>
+            <li>Circuit design</li>
+            <li>Microcontrollers</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Programming</h3>
+          <ul>
+            <li>Python</li>
+            <li>C/C++</li>
+            <li>Linux / Bash</li>
+            <li>Docker</li>
+            <li>Git (GitHub, GitLab)</li>
+            <li>Qt</li>
+            <li>Assembly</li>
+            <li>SQL</li>
+            <li>Java</li>
+            <li>TypeScript</li>
+            <li>HTML / CSS / JavaScript</li>
+            <li>React Native</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
 
-            // If we're at the very top, make home active
-            if (window.scrollY < 100) {
-                activeSection = 'home';
-            }
+    <section class="section contact has-bg" id="contact">
+      <div class="wrap">
+        <div class="section-head"><h2>Contact</h2></div>
+        <p>Email is the quickest way to reach me. Happy to talk about robotics, vision, or anything on this page.</p>
+        <div class="links">
+          <a class="btn" href="mailto:lorenzodemarni123@gmail.com">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/lorenzo-demarni-60612220a/">LinkedIn <span class="ext" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/LorenzoDeMarni">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            // Remove active class from all nav links
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-            });
-
-            // Add active class to current section's nav link
-            if (activeSection) {
-                const activeLink = document.querySelector(`.nav-link[href="#${activeSection}"]`);
-                if (activeLink) {
-                    activeLink.classList.add('active');
-                }
-            }
-        }
-
-        // Throttled scroll handler for better performance
-        let ticking = false;
-        function onScroll() {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    updateNavIndicator();
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href').substring(1);
-                const targetSection = document.getElementById(targetId);
-                
-                if (targetSection) {
-                    const offsetTop = targetSection.offsetTop - 100; // Account for fixed nav
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Listen for scroll events with passive option for better performance
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('load', updateNavIndicator);
-        window.addEventListener('resize', updateNavIndicator);
-
-        // Copy to clipboard function
-        function copyToClipboard(text, button) {
-            // Clear any existing timeout for this button
-            if (button.resetTimeout) {
-                clearTimeout(button.resetTimeout);
-            }
-            
-            // Store original text if not already stored
-            if (!button.originalText) {
-                button.originalText = button.innerHTML;
-            }
-            
-            navigator.clipboard.writeText(text).then(function() {
-                // Change button text temporarily to show success
-                button.innerHTML = '✅';
-                button.style.color = '#4ade80';
-                
-                button.resetTimeout = setTimeout(() => {
-                    button.innerHTML = button.originalText;
-                    button.style.color = '';
-                    button.resetTimeout = null;
-                }, 2000);
-            }).catch(function(err) {
-                console.error('Failed to copy text: ', err);
-                // Fallback for older browsers
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                
-                // Show success feedback
-                button.innerHTML = '✅';
-                button.style.color = '#4ade80';
-                
-                button.resetTimeout = setTimeout(() => {
-                    button.innerHTML = button.originalText;
-                    button.style.color = '';
-                    button.resetTimeout = null;
-                }, 2000);
-            });
-        }
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.project-card, .skill-category, .stats-card, .university-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-    </script>
-    <script src="portfolio_v2_muted.js"></script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
+  <script src="assets/detect.js" defer></script>
 </body>
 </html>
-

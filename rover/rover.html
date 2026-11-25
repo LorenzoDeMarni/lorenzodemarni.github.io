@@ -1,706 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enhanced Rover Traction System - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rover Traction Upgrade · Lorenzo DeMarni</title>
+  <meta name="description" content="A five-person team project with the Canadian Space Agency: modify a small rover so it can climb steeper, looser slopes while staying inside the CSA&#x27;s size, weight and electronics limits.">
+  <meta property="og:title" content="Rover Traction Upgrade · Lorenzo DeMarni">
+  <meta property="og:description" content="A five-person team project with the Canadian Space Agency: modify a small rover so it can climb steeper, looser slopes while staying inside the CSA&#x27;s size, weight and electronics limits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/rover/rover.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/rover/roverpic1.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Enhanced Rover Traction System</h1>
-            <p class="subtitle">Advanced engineering solutions for lunar terrain navigation in partnership with the Canadian Space Agency</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Robotics & Aerospace</span>
-                </div>
-                <div class="meta-item">
-                    <span class="meta-label">Date</span>
-                    <span class="meta-value">April 2024</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🚀 CSA Lunar Terrain Challenge</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            <span style="color: #d17d7d;">Lunar missions face significant mobility challenges on steep, loose terrain</span>—limiting mission scope and rover effectiveness.
-
-In collaboration with the Canadian Space Agency (CSA), this project focused on enhancing rover performance on simulated lunar terrain through advanced engineering solutions. Our team analyzed the rover's traction challenges on various surfaces and developed innovative modifications to significantly improve its slope-climbing capability.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            The enhanced design incorporates motor-propelled legs and optimized wheel designs, while maintaining compliance with all CSA volume, weight, and electronic constraints. These modifications transformed the rover into a more capable and reliable platform for challenging terrain navigation.
-                        </p>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <img src="csa.png" alt="Canadian Space Agency" style="width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto;">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visual Showcase -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>System in Action</h2>
-                <p>A comprehensive look at the enhanced rover design, real-world performance, and key mechanical components.</p>
-            </div>
-
-            <!-- Rover Assembly & Comparison -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-robot" style="font-size: 1.5rem;"></i>
-                    Enhanced Rover Assembly
-                </h3>
-                
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-                    The enhanced rover design represents a significant evolution from the baseline CSA rover platform. Through strategic 
-                    modifications including <strong style="color: var(--text-primary);">motor-propelled legs</strong>, 
-                    <strong style="color: var(--text-primary);">optimized wheel geometry</strong>, and 
-                    <strong style="color: var(--text-primary);">extended chassis design</strong>, we achieved a 200% improvement in 
-                    slope-climbing capability.
-                </p>
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
-                    This transformation showcases the power of targeted engineering improvements—maintaining all CSA constraints while 
-                    dramatically expanding operational capabilities for challenging lunar terrain navigation.
-                </p>
-                
-                <div class="showcase-item" onclick="openModal('RoverPic1.jpeg')" style="cursor: pointer; margin-bottom: 1.5rem;">
-                    <img src="RoverPic1.jpeg" alt="Enhanced Rover Assembly" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-color);">
-                    <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                        Complete Enhanced Rover Assembly
-                    </div>
-                </div>
-                
-                <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-primary); padding: 1rem; border-radius: 4px;">
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.75rem; font-size: 1rem;">Key Enhancements:</h4>
-                    <ul style="color: var(--text-secondary); line-height: 1.8; margin: 0; padding-left: 1.5rem;">
-                        <li>Motor-driven leg deployment system</li>
-                        <li>Enhanced traction wheel design</li>
-                        <li>Extended 4-wheel drive chassis</li>
-                        <li>Optimized weight distribution</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Real-World Performance Testing -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-video" style="font-size: 1.5rem;"></i>
-                    Real-World Performance Testing
-                </h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
-                            Watch the enhanced rover demonstrate its superior traction capabilities on simulated lunar terrain. The video showcases 
-                            the dramatic improvement in slope-climbing performance, from the baseline 22° maximum angle to the enhanced 38° capability—a 
-                            73% increase that fundamentally expands mission operational range.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.8;">
-                            This real-world testing validates the design improvements and demonstrates the rover's ability to navigate challenging 
-                            terrain that would have been impossible with the baseline configuration. The enhanced traction system maintains stability 
-                            and control throughout the climb, showcasing the reliability required for lunar mission operations.
-                        </p>
-                    </div>
-
-                    <div class="showcase-item">
-                        <video controls autoplay loop muted style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color); display: block;">
-                            <source src="RoverOperation.mov" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                        <div class="showcase-caption" style="text-align: center; margin-top: 1rem;">
-                            Enhanced Traction System in Operation
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Component Showcase -->
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2.5rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas fa-cogs" style="font-size: 1.5rem;"></i>
-                    Key Mechanical Components
-                </h3>
-                
-                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
-                    The enhanced rover design integrates multiple specialized components working in harmony to achieve superior terrain 
-                    navigation capabilities. Each component was carefully engineered to maximize performance while maintaining CSA compliance 
-                    for volume, weight, and electronic constraints.
-                </p>
-
-                <div class="image-showcase">
-                    <div class="showcase-item" onclick="openModal('wheels.jpg')">
-                        <img src="wheels.jpg" alt="Enhanced Wheels">
-                        <div class="showcase-caption">
-                            Enhanced Traction Wheels
-                        </div>
-                    </div>
-                    <div class="showcase-item" onclick="openModal('legs.jpg')">
-                        <img src="legs.jpg" alt="Motor-Propelled Legs">
-                        <div class="showcase-caption">
-                            Motor-Propelled Leg System
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-showcase" style="margin-top: 2rem;">
-                    <div class="showcase-item" onclick="openModal('roverside.jpg')">
-                        <img src="roverside.jpg" alt="Extended Chassis">
-                        <div class="showcase-caption">
-                            Extended Chassis & Drive System
-                        </div>
-                    </div>
-                    <div class="showcase-item" onclick="openModal('roverinternal.jpg')">
-                        <img src="roverinternal.jpg" alt="Internal Components">
-                        <div class="showcase-caption">
-                            Internal Component Layout
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Demo Video Section -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>3D SolidWorks Animation & Simulation</h2>
-                <p>Watch the physics-based simulation demonstrating enhanced movement capabilities and terrain interaction.</p>
-            </div>
-
-            <div style="display: flex; justify-content: center; margin: 3rem 0;">
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; max-width: 800px; width: 100%;">
-                    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden;">
-                        <video controls style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
-                            <source src="RoverAnimation.mov" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-                    <div style="margin-top: 1.5rem; text-align: center;">
-                        <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">🎬 Complete Motion Study Demonstration</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            This comprehensive simulation showcases terrain interaction, leg deployment, slope climbing capabilities, 
-                            and enhanced traction performance on inclined surfaces.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Implementation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
-            </div>
-
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>🔧 Hardware Components</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🔧 Enhanced Wheel Systems</div>
-                            <div class="tech-item">🦿 Motor-Propelled Legs</div>
-                            <div class="tech-item">⚙️ Advanced Gearbox</div>
-                            <div class="tech-item">🔋 High-Capacity Battery</div>
-                            <div class="tech-item">🎮 Control Systems</div>
-                            <div class="tech-item">🚗 4-Wheel Drive</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>💻 Software & Design Tools</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🎯 SolidWorks CAD</div>
-                            <div class="tech-item">📊 Motion Study Analysis</div>
-                            <div class="tech-item">🎛️ Physics Simulation</div>
-                            <div class="tech-item">⏱️ Performance Testing</div>
-                            <div class="tech-item">🔄 Iterative Design</div>
-                            <div class="tech-item">⚙️ Systems Integration</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Development Timeline -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Development Process</h2>
-                <p>Step-by-step breakdown of the project development lifecycle.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 1</div>
-                    <h4 class="timeline-title">Research & Requirements Analysis</h4>
-                    <p style="color: var(--text-secondary);">
-                        Conducted comprehensive analysis of lunar terrain challenges in collaboration with CSA engineering teams. 
-                        Analyzed existing rover limitations on steep slopes and loose surfaces. 
-                        Defined performance targets and design constraints for enhanced traction systems.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 2</div>
-                    <h4 class="timeline-title">Conceptual Design & CAD Modeling</h4>
-                    <p style="color: var(--text-secondary);">
-                        Developed innovative solutions including motor-propelled legs and enhanced wheel designs. 
-                        Created detailed SolidWorks models with physics-based simulations to validate concepts 
-                        and optimize component integration for maximum performance.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 3</div>
-                    <h4 class="timeline-title">Prototyping & Assembly</h4>
-                    <p style="color: var(--text-secondary);">
-                        Assembled enhanced rover with extended chassis, 4-wheel drive system, and auxiliary leg mechanisms. 
-                        Integrated power systems and control electronics while maintaining CSA compliance for weight and volume constraints.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 4</div>
-                    <h4 class="timeline-title">Testing & Validation</h4>
-                    <p style="color: var(--text-secondary);">
-                        Conducted extensive testing on simulated lunar terrain with slope gradients from 15° to 35°. 
-                        Validated performance improvements and documented enhanced capabilities across various surface conditions.
-                    </p>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-step">Phase 5</div>
-                    <h4 class="timeline-title">Optimization & Documentation</h4>
-                    <p style="color: var(--text-secondary);">
-                        Fine-tuned systems based on testing results, achieving 100% success rate on challenging terrain. 
-                        Compiled comprehensive documentation for potential integration into future CSA rover missions.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Key Features & Innovation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Innovation Highlights</h2>
-                <p>Unique features that set this solution apart from traditional rover traction systems.</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>🔄 Enhanced Traction Systems</h3>
-                    <p>
-                        Enhanced wheels with expanded diameter and deep grousers for superior grip on loose terrain. 
-                        4-wheel drive synchronization provides consistent torque distribution and improved stability.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🦿 Auxiliary Propulsion</h3>
-                    <p>
-                        Motor-propelled leg deployment system provides additional lift and propulsion during challenging terrain navigation. 
-                        Central axle drive control enables precise positioning and force application.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>⚙️ Structural Enhancements</h3>
-                    <p>
-                        Extended chassis design with improved steering system and optimized weight distribution. 
-                        Enhanced stability control maintains rover orientation during steep slope navigation.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🎯 Performance Optimization</h3>
-                    <p>
-                        Achieved 200% improvement in slope capability while maintaining CSA compliance standards. 
-                        Reduced operational failures and expanded accessible terrain for mission operations.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Engineering Team -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Engineering Team</h2>
-                <p>Collaborative team combining expertise in aerospace engineering, robotics, and lunar terrain simulation.</p>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: var(--accent-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LD</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lorenzo DeMarni</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #00d4aa; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">KK</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Kyle Kasouf</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">RK</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Robin Krasinkiewicz</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #4ecdc4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">LC</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Lauren Cribbie</h4>
-                </div>
-
-                <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center;">
-                    <div style="width: 60px; height: 60px; background: #95a5a6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold; color: white;">EH</div>
-                    <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Evan Hovorka</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Results & Impact -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Results & Impact</h2>
-                <p>Measurable outcomes and the real-world impact of the enhanced rover traction system.</p>
-            </div>
-
-            <div class="stats-card" style="margin: 3rem auto; max-width: 1000px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem;">
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">38°</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Max Slope Angle</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">200%</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Slope Capability</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">100%</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Success Rate</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">240%</div>
-                    <div style="color: var(--text-muted); font-size: 0.9rem;">Terrain Expansion</div>
-                </div>
-            </div>
-
-            <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin: 3rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Key Achievements</h3>
-                <ul style="color: var(--text-secondary); line-height: 1.8;">
-                    <li>Increased maximum traversable angle from 22° to 38° - a 73% improvement in slope capability</li>
-                    <li>Achieved 100% completion rate on challenging terrain (previously 25% success rate)</li>
-                    <li>Reduced wheel slippage by 83% on loose surfaces through enhanced traction systems</li>
-                    <li>Expanded accessible terrain by approximately 240% for potential lunar mission operations</li>
-                    <li>Enhanced energy efficiency during difficult terrain navigation by 35%</li>
-                    <li>Demonstrated compliance with all CSA weight, volume, and electronic constraints</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Future Enhancement Opportunities -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Future Enhancement Opportunities</h2>
-                <p>Potential improvements and advanced features to further enhance rover capabilities for lunar missions.</p>
-            </div>
-
-            <div class="enhancement-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: var(--accent-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-brain" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Autonomous Navigation</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        AI-powered terrain analysis and path planning for autonomous navigation of complex lunar surfaces 
-                        with real-time hazard detection and avoidance capabilities.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-satellite" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Mission Integration</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Integration with CSA lunar mission architectures, including communication systems, 
-                        scientific instruments, and mission-specific payload deployment capabilities.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #ff6b6b; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-cog" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Adaptive Mechanisms</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Self-adjusting traction systems that adapt to changing terrain conditions with 
-                        variable wheel configurations and dynamic leg deployment strategies.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #4ecdc4; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-solar-panel" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Power Optimization</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Advanced power management systems with solar charging capabilities and 
-                        energy-efficient operation modes for extended lunar surface missions.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #9b59b6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-thermometer-half" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Environmental Resilience</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Enhanced thermal management and radiation shielding for long-duration lunar operations 
-                        across extreme temperature variations and radiation environments.
-                    </p>
-                </div>
-
-                <div class="enhancement-card" style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem;">
-                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                        <div style="width: 40px; height: 40px; background: #f39c12; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                            <i class="fas fa-tools" style="color: white; font-size: 1.2rem;"></i>
-                        </div>
-                        <h3 style="color: var(--text-primary); margin: 0;">Modular Design</h3>
-                    </div>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">
-                        Modular architecture supporting mission-specific configurations with 
-                        interchangeable components for diverse lunar exploration objectives.
-                    </p>
-                </div>
-            </div>
-
-            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">📈 Roadmap Vision</h3>
-                <p style="color: var(--text-secondary); line-height: 1.8; max-width: 800px; margin: 0 auto;">
-                    These enhancements represent the evolution from an enhanced traction system to a comprehensive, 
-                    AI-powered lunar exploration platform that could support Canada's future lunar missions. 
-                    Each enhancement builds upon the robust foundation established through our CSA collaboration.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Technical Architecture -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Architecture</h2>
-                <p>A comprehensive breakdown of the technologies and methodologies used.</p>
-            </div>
-
-            <div class="tech-stack-section">
-                <h3 style="color: var(--text-primary); margin-bottom: 2rem; text-align: center;">Technology Stack</h3>
-                <div class="tech-stack-grid">
-                    <div class="tech-category">
-                        <h4>🎨 3D Design & CAD</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🔧 SolidWorks CAD</div>
-                            <div class="tech-item">📐 Parametric Modeling</div>
-                            <div class="tech-item">🔩 Assembly Design</div>
-                            <div class="tech-item">🎬 Motion Studies</div>
-                            <div class="tech-item">📏 Engineering Drawings</div>
-                        </div>
-                    </div>
-                    
-                    <div class="tech-category">
-                        <h4>⚙️ Mechanical Systems</h4>
-                        <div class="tech-list">
-                            <div class="tech-item">🦾 Rocker-Bogie Suspension</div>
-                            <div class="tech-item">⚡ Gearbox Design</div>
-                            <div class="tech-item">🔄 Drive Train Systems</div>
-                            <div class="tech-item">📊 Structural Analysis</div>
-                            <div class="tech-item">🎯 Terrain Navigation</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Explore the implementation details and source code behind this project.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 0 auto;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="https://github.com/LorenzoDeMarni/enhanced_rover" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background: white; color: var(--accent-primary);">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Modal functionality
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modal.style.display = 'block';
-            modalImg.src = imageSrc;
-        }
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Rover Traction Upgrade</h1>
+      <p class="lede">A five-person team project with the Canadian Space Agency: modify a small rover so it can climb steeper, looser slopes while staying inside the CSA's size, weight and electronics limits.</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>April 2024</dd></div>
+        <div><dt>Team</dt><dd>5 students</dd></div>
+        <div><dt>Partner</dt><dd>Canadian Space Agency</dd></div>
+      </dl>
+      <figure class="media">
+        <a href="roverpic1.webp"><img src="roverpic1.webp" alt="The baseline white rover next to the modified rover" loading="lazy" decoding="async" width="805" height="273"></a>
+        <figcaption>Before and after: the baseline rover and our modified version.</figcaption>
+      </figure>
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      <section>
+        <h2>What we changed</h2>
+        <ul>
+          <li><strong>Wheel-legs:</strong> motor-driven spoked rings on the axles that bite into loose ground.</li>
+          <li><strong>Wider wheels</strong> with a larger diameter and deep grousers.</li>
+          <li><strong>Longer chassis</strong> with four-wheel drive.</li>
+          <li>Designed in SOLIDWORKS and checked with a motion study before building.</li>
+        </ul>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="wheels.webp"><img src="wheels.webp" alt="SOLIDWORKS render of the new wheel with deep grousers" loading="lazy" decoding="async" width="675" height="540"></a>
+            <figcaption>New wheel: wider and larger, with deep grousers.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="legs.webp"><img src="legs.webp" alt="SOLIDWORKS render of the spoked wheel-leg" loading="lazy" decoding="async" width="675" height="540"></a>
+            <figcaption>Wheel-leg: a spoked ring that bites into loose ground.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-        // Close modal with escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
+      <section>
+        <h2>Results</h2>
+        <dl class="stats">
+          <div><dt>22° → 38°</dt><dd>Steepest sand slope climbed, before → after</dd></div>
+          <div><dt>~73%</dt><dd>Steeper slope than the baseline</dd></div>
+        </dl>
+      </section>
 
-        // Scroll to section function
-        function scrollToSection(sectionId) {
-            const element = document.getElementById(sectionId);
-            if (element) {
-                element.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">SOLIDWORKS (CAD and Motion Study)</p>
+      </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+      <section>
+        <h2>Gallery</h2>
+      <div class="gallery">
+      <figure class="media">
+        <video src="operation.mp4" poster="operation-poster.webp" width="1080" height="1080" muted playsinline controls autoplay loop preload="auto" aria-label="The modified rover climbing a sand slope"></video>
+        <figcaption>Test run on a sand slope.</figcaption>
+      </figure>
+      <figure class="media">
+        <video src="motion-study.mp4" poster="motion-study-poster.webp" width="1280" height="548" muted playsinline controls autoplay loop preload="metadata" aria-label="SOLIDWORKS motion study of the final rover design"></video>
+        <figcaption>Motion study of the final design in SOLIDWORKS.</figcaption>
+      </figure>
+      <div class="gallery two">
+        <figure class="media">
+          <a href="roverside.webp"><img src="roverside.webp" alt="SOLIDWORKS render of the final design" loading="lazy" decoding="async" width="675" height="540"></a>
+          <figcaption>Final design in SOLIDWORKS.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="roverinternal.webp"><img src="roverinternal.webp" alt="Inside the SOLIDWORKS model: the drivetrain gears and axles" loading="lazy" decoding="async" width="675" height="540"></a>
+          <figcaption>Inside the CAD model: the drivetrain.</figcaption>
+        </figure>
+      </div>
+      <figure class="media">
+        <a href="internal.webp"><img src="internal.webp" alt="Inside the rover: switch, controller board, battery and motor" loading="lazy" decoding="async" width="1600" height="2133"></a>
+        <figcaption>Inside the build.</figcaption>
+      </figure>
+      </div>
+      </section>
 
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
+      <nav class="pager" aria-label="More">
+        <a href="../amazon_scout/amazon_scout.html"><span class="label">← Previous</span><span>Amazon Scout CAD Model</span></a>
+        <a href="../pacman/pacman.html"><span class="label">Next →</span><span>Pacman in C</span></a>
+      </nav>
+    </div>
+  </main>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .timeline-item, .showcase-item, .tech-stack-section, .tech-category, .stats-card, .section-header, .cta-section').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-
-        // Also observe specific elements that might not have classes (including demo video section)
-        document.querySelectorAll('div[style*="background: #1a1a1a"], div[style*="background: var(--bg-tertiary)"], iframe').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>

@@ -1,427 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conway's Game of Life - Lorenzo DeMarni</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="../portfolio_metallic.css">
-    <link rel="stylesheet" href="../project-styles.css">
-    <style>
-        .fixed-background {
-            background-image: url('../1.png');
-        }
-        
-        /* Custom pattern display */
-        .pattern-display {
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 1rem;
-            text-align: center;
-            font-family: monospace;
-            font-size: 14px;
-            line-height: 1.2;
-        }
-        
-        /* Code display styling */
-        .code-display {
-            background: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 1.5rem;
-            overflow-x: auto;
-            font-family: 'Fira Code', monospace;
-            font-size: 13px;
-            line-height: 1.4;
-        }
-    </style>
-    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conway&#x27;s Game of Life · Lorenzo DeMarni</title>
+  <meta name="description" content="Conway&#x27;s Game of Life in C++ with FLTK: an 80 × 80 grid you can draw on, then run to watch the patterns evolve.">
+  <meta property="og:title" content="Conway&#x27;s Game of Life · Lorenzo DeMarni">
+  <meta property="og:description" content="Conway&#x27;s Game of Life in C++ with FLTK: an 80 × 80 grid you can draw on, then run to watch the patterns evolve.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lorenzodemarni.github.io/game_of_life/game_of_life.html">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/game_of_life/demo-poster.webp">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-    <!-- Fixed Background -->
-    <div class="fixed-background"></div>
-    
-    <!-- Navigation -->
-    <nav class="modern-nav">
-        <div class="nav-container">
-            <div class="brand">
-                <span class="brand-symbol">LD</span>
-                <span class="brand-text">Lorenzo DeMarni</span>
-            </div>
-            <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Home</a>
-                <a href="../index.html#about" class="nav-link">About</a>
-                <a href="../index.html#experience" class="nav-link">Experience</a>
-                <a href="../index.html#projects" class="nav-link">Projects</a>
-                <a href="../index.html#skills" class="nav-link">Skills</a>
-                <a href="../index.html#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Project Hero -->
-    <section class="project-hero">
-        <div class="container">
-            <h1>Conway's Game of Life</h1>
-            <p class="subtitle">A mesmerizing cellular automaton simulation exploring emergent complexity from simple rules</p>
-            
-            <div class="project-meta">
-                <div class="meta-item">
-                    <span class="meta-label">Category</span>
-                    <span class="meta-value">Simulation</span>
-                </div>
-                
-                <div class="meta-item">
-                    <span class="meta-label">Date</span>
-                    <span class="meta-value">Apr 2023 - May 2023</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="content-section">
-        <div class="container">
-            
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: center;">
-                    <div>
-                        <h3 style="color: var(--accent-primary); margin-bottom: 1rem;">🧬 The Magic of Emergence</h3>
-                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                            Conway's Game of Life is a cellular automaton that demonstrates how incredibly complex behaviors can emerge 
-                            from just four simple rules. Each cell on a grid lives, dies, or is born based solely on the number of 
-                            neighboring cells, yet these simple interactions create patterns that seem almost alive.
-                        </p>
-                        <p style="color: var(--text-secondary); line-height: 1.6;">
-                            This C++ implementation with FLTK provides an interactive playground to explore classic patterns like 
-                            <strong>Gliders</strong>, <strong>Pulsars</strong>, and <strong>R-pentominos</strong>, each demonstrating 
-                            different aspects of emergent complexity and self-organization.
-                        </p>
-                    </div>
-                    <div style="text-align: center;">
-                        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem;">
-                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔄</div>
-                            <div style="font-size: 2rem; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.5rem;">4</div>
-                            <div style="color: var(--text-muted); font-size: 0.9rem;">Simple rules create<br>infinite complexity</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Simulation Demo -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Simulation in Action</h2>
-                <p>Watch patterns evolve and discover the fascinating behaviors that emerge from simple cellular rules.</p>
-            </div>
-
-            <div class="video-container">
-                <video controls autoplay loop muted>
-                    <source src="GameofLife.mov" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin-top: 2rem;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">📊 What You're Seeing</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Pattern Evolution</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Watch how patterns transform through generations, some stabilizing, others growing indefinitely</p>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Interactive Controls</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Play, pause, step through generations, and click cells to create custom starting patterns</p>
-                    </div>
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Real-time Visualization</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Smooth animation showing the birth and death of cells according to Conway's rules</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- The Four Rules -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>The Four Universal Rules</h2>
-                <p>Simple rules that govern life and death in this cellular universe.</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>💀 Underpopulation</h3>
-                    <p>
-                        Any live cell with <strong>fewer than 2</strong> live neighbors dies, 
-                        as if by underpopulation - even cells need community to survive.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>💚 Survival</h3>
-                    <p>
-                        Any live cell with <strong>2 or 3</strong> live neighbors survives to the next generation - 
-                        the perfect balance for stability.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>💀 Overpopulation</h3>
-                    <p>
-                        Any live cell with <strong>more than 3</strong> live neighbors dies, 
-                        as if by overpopulation - too crowded to survive.
-                    </p>
-                </div>
-                
-                <div class="feature-card">
-                    <h3>🐣 Birth</h3>
-                    <p>
-                        Any dead cell with <strong>exactly 3</strong> live neighbors becomes a live cell, 
-                        as if by reproduction - new life emerges.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
-
-    <!-- Technical Implementation -->
-    <section class="content-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Implementation</h2>
-                <p>Efficient algorithms for simulating cellular automata with interactive visualization.</p>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🔬 Core Algorithm</h3>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">FLTK Grid Setup</h4>
-                        <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #6a9955;">// Create 80x80 grid of interactive buttons</span>
-<span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> row = 0; row < 80; ++row) {
-    <span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> col = 0; col < 80; ++col) {
-        <span style="color: #569cd6;">auto*</span> btn = <span style="color: #c586c0;">new</span> <span style="color: #4ec9b0;">Fl_Button</span>(
-            col * 10, row * 10, 10, 10);
-        btn-><span style="color: #dcdcaa;">box</span>(<span style="color: #4fc1ff;">FL_FLAT_BOX</span>);
-        btn-><span style="color: #dcdcaa;">color</span>(<span style="color: #4fc1ff;">FL_WHITE</span>);
-        btn-><span style="color: #dcdcaa;">callback</span>(button_callback, <span style="color: #c586c0;">this</span>);
-        buttons.<span style="color: #dcdcaa;">push_back</span>(btn);
-        init_list.<span style="color: #dcdcaa;">push_back</span>(0);
-    }
-}</pre>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <h4 style="color: var(--accent-primary); margin-bottom: 1rem;">Efficient Neighbor Counting</h4>
-                        <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #6a9955;">// Direct array indexing for performance</span>
-<span style="color: #c586c0;">for</span> (<span style="color: #569cd6;">int</span> i : not_border_list) {
-    <span style="color: #569cd6;">int</span> neighbors = 
-        init_list[i - 1]  + init_list[i + 1] +
-        init_list[i - 80] + init_list[i + 80] +
-        init_list[i - 81] + init_list[i - 79] +
-        init_list[i + 79] + init_list[i + 81];
-
-    <span style="color: #c586c0;">if</span> (init_list[i] == 1) {
-        new_list[i] = (neighbors == 2 || 
-                      neighbors == 3) ? 1 : 0;
-    } <span style="color: #c586c0;">else</span> {
-        new_list[i] = (neighbors == 3) ? 1 : 0;
-    }
-}</pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
-                <h3 style="color: var(--accent-primary); margin-bottom: 1.5rem;">🏗️ Life Class Architecture</h3>
-                
-                <div class="code-display">
-<pre style="color: #d4d4d4; margin: 0;"><span style="color: #c586c0;">class</span> <span style="color: #4ec9b0;">Life</span> : <span style="color: #c586c0;">public</span> <span style="color: #4ec9b0;">Fl_Double_Window</span> {
-<span style="color: #c586c0;">private</span>:
-    <span style="color: #4ec9b0;">std::vector</span>&lt;<span style="color: #4ec9b0;">Fl_Button</span>*&gt; buttons;        <span style="color: #6a9955;">// 6400 grid cells</span>
-    <span style="color: #4ec9b0;">std::vector</span>&lt;<span style="color: #569cd6;">int</span>&gt; init_list;            <span style="color: #6a9955;">// Current state</span>
-    <span style="color: #4ec9b0;">std::vector</span>&lt;<span style="color: #569cd6;">int</span>&gt; new_list;             <span style="color: #6a9955;">// Next generation</span>
-    <span style="color: #4ec9b0;">Fl_Light_Button</span>* start_button;       <span style="color: #6a9955;">// Start/stop control</span>
-    <span style="color: #4ec9b0;">Fl_Button</span>* reset_button;             <span style="color: #6a9955;">// Clear grid</span>
-    <span style="color: #4ec9b0;">Fl_Button</span>* glider_button;            <span style="color: #6a9955;">// Load glider pattern</span>
-    <span style="color: #4ec9b0;">Fl_Button</span>* random_button;            <span style="color: #6a9955;">// Generate random</span>
-    <span style="color: #4ec9b0;">std::vector</span>&lt;<span style="color: #569cd6;">int</span>&gt; not_border_list;    <span style="color: #6a9955;">// Non-edge cells</span>
-    <span style="color: #569cd6;">int</span> generation;                     <span style="color: #6a9955;">// Counter</span>
-    
-    <span style="color: #6a9955;">// Predefined glider pattern</span>
-    <span style="color: #c586c0;">const</span> <span style="color: #4ec9b0;">std::vector</span>&lt;<span style="color: #569cd6;">int</span>&gt; glider = { 162, 243, 244, 164, 84 };
-};</pre>
-                </div>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
-                    <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 8px;">
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Grid Management</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">6400 individual FLTK buttons forming an 80×80 interactive grid</p>
-                    </div>
-                    <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 8px;">
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">State Tracking</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Dual vectors for current and next generation simultaneous processing</p>
-                    </div>
-                    <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 8px;">
-                        <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Border Optimization</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Pre-computed list of non-border cells for efficient simulation</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="feature-grid" style="margin-top: 3rem;">
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🎯 Core Technologies</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>C++</strong> - Object-oriented design</li>
-                        <li><strong>FLTK</strong> - Fast Light Toolkit GUI</li>
-                        <li><strong>Fl_Double_Window</strong> - Smooth rendering</li>
-                        <li><strong>STL Vectors</strong> - Dynamic data structures</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>⚡ Key Features</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>80×80 Interactive Grid</strong> - 6400 clickable cells</li>
-                        <li><strong>Start/Stop Control</strong> - Toggle simulation</li>
-                        <li><strong>Predefined Glider</strong> - Classic pattern</li>
-                        <li><strong>Random Generation</strong> - Seed with chaos</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🧠 Algorithms</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Border exclusion</strong> - Skip edge cells optimization</li>
-                        <li><strong>Direct indexing</strong> - Fast neighbor lookup</li>
-                        <li><strong>Dual-buffer system</strong> - Simultaneous updates</li>
-                        <li><strong>Event-driven UI</strong> - Callback-based controls</li>
-                    </ul>
-                </div>
-                
-                <div class="feature-card" style="text-align: left;">
-                    <h3>🎮 Learning Outcomes</h3>
-                    <ul style="color: var(--text-secondary); line-height: 1.6;">
-                        <li><strong>Emergence theory</strong> - Complex from simple</li>
-                        <li><strong>Algorithm optimization</strong> - Performance tuning</li>
-                        <li><strong>GUI programming</strong> - User interaction</li>
-                        <li><strong>Mathematical modeling</strong> - System simulation</li>
-                    </ul>
-                </div>
-            </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="cta-section" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-muted) 100%); padding: 4rem 0; text-align: center; margin-top: 0;">
-        <div class="container">
-            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.5rem;">Interested in This Project?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem; font-size: 1.1rem;">
-                Explore the implementation details and source code behind this project.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 0 auto;">
-                <a href="../index.html#projects" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; background: transparent; color: white; border: 2px solid white;">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <a href="https://github.com/LorenzoDeMarni/conway-s_game_of_life" style="padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; background: white; color: var(--accent-primary);">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Lorenzo DeMarni</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#projects">Projects</a>
+        <a class="wide-only" href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Modal functionality
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modal.style.display = 'block';
-            modalImg.src = imageSrc;
-        }
+  <main class="page">
+    <div class="wrap narrow">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <h1>Conway&#x27;s Game of Life</h1>
+      <p class="lede">Conway's Game of Life in C++ with FLTK: an 80 × 80 grid you can draw on, then run to watch the patterns evolve.</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Apr – May 2023</dd></div>
+        <div><dt>Language</dt><dd>C++ (FLTK)</dd></div>
+        <div><dt>Grid</dt><dd>80 × 80</dd></div>
+      </dl>
+      <figure class="media">
+        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Drawing cells and running the simulation"></video>
+        <figcaption>Drawing cells, then running it.</figcaption>
+      </figure>
 
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>Each cell is a 10 × 10 px button; click it to toggle alive or dead.</li>
+          <li>Two state arrays (current and next generation) so every cell updates at once.</li>
+          <li>Neighbours counted with fixed index offsets, with border cells handled separately.</li>
+          <li>Controls: start/stop, reset, a glider preset and a random fill.</li>
+        </ul>
+      </section>
 
-        // Close modal with escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeModal();
-            }
-        });
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">C++, FLTK, STL</p>
+      </section>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+      <nav class="pager" aria-label="More">
+        <a href="../dispenser/dispenser.html"><span class="label">← Previous</span><span>Automated Dispenser</span></a>
+        <a href="../floodit/floodit.html"><span class="label">Next →</span><span>Flood-It</span></a>
+      </nav>
+    </div>
+  </main>
 
-        // Optimized scroll animations - only fade in, no fade out
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Fade in when visible (only once)
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    // Unobserve after animation to reduce overhead
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe only key elements (reduced list for better performance)
-        document.querySelectorAll('.feature-card, .video-container, .section-header, .cta-section, .pattern-display, .code-display').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            observer.observe(el);
-            
-            // Immediately show elements already in viewport on page load
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0) {
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-                observer.unobserve(el);
-            }
-        });
-    </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Lorenzo DeMarni</span>
+    </div>
+  </footer>
+  <script>
+    // Respect "reduce motion": don't autoplay demo loops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  </script>
 </body>
 </html>
