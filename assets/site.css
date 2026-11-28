@@ -324,7 +324,14 @@ p { margin: 0; }
 .job-gallery .photo-todo { aspect-ratio: 16 / 9; border-radius: var(--radius); }
 /* "More photos coming" beside real photos: a slim bar on phones, the photo's height on desktop. */
 .job-gallery a ~ .photo-todo { aspect-ratio: auto; padding: 14px; }
-@media (min-width: 640px) { .job-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Desktop: photos sit in one row at the same height. Each item's width is proportional to its --ar
+   (width / height), so different shapes line up without cropping. A lone item takes half the row. */
+@media (min-width: 640px) {
+  .job-gallery { display: flex; align-items: flex-start; }
+  .job-gallery > * { flex: var(--ar, 1.6) 1 0; min-width: 0; }
+  .job-gallery > :only-child { flex: 0 1 calc(50% - 5px); }
+  .job-gallery a ~ .photo-todo { align-self: stretch; }
+}
 
 /* ---------- Project cards ---------- */
 
