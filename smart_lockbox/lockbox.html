@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Lock-Box Prototype · Lorenzo DeMarni</title>
-  <meta name="description" content="A team prototype against package theft: a lock-box that opens by face recognition, RFID card or a web dashboard, and logs when someone comes near.">
-  <meta property="og:title" content="Smart Lock-Box Prototype · Lorenzo DeMarni">
-  <meta property="og:description" content="A team prototype against package theft: a lock-box that opens by face recognition, RFID card or a web dashboard, and logs when someone comes near.">
+  <title>Face-Recognition Package Lockbox · Lorenzo DeMarni</title>
+  <meta name="description" content="A drop box for deliveries that opens for an approved face, an RFID tag or a button on a website, and alerts the owner&#x27;s phone when someone comes near. Our team of six built it to fight package theft.">
+  <meta property="og:title" content="Face-Recognition Package Lockbox · Lorenzo DeMarni">
+  <meta property="og:description" content="A drop box for deliveries that opens for an approved face, an RFID tag or a button on a website, and alerts the owner&#x27;s phone when someone comes near. Our team of six built it to fight package theft.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/smart_lockbox/lockbox.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/smart_lockbox/lockboximg.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,53 +30,80 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Smart Lock-Box Prototype</h1>
-      <p class="lede">A team prototype against package theft: a lock-box that opens by face recognition, RFID card or a web dashboard, and logs when someone comes near.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Sep – Dec 2024</dd></div>
-        <div><dt>Team</dt><dd>6 students</dd></div>
-      </dl>
+      <p class="label page-meta">Sep – Dec 2024</p>
+      <h1>Face-Recognition Package Lockbox</h1>
+      <p class="lede">A drop box for deliveries that opens for an approved face, an RFID tag or a button on a website, and alerts the owner's phone when someone comes near. Our team of six built it to fight package theft.</p>
       <div class="links">
         <a class="btn" href="https://github.com/LorenzoDeMarni/lockbox_facialrecognition">GitHub <span class="ext" aria-hidden="true">↗</span></a>
         <a class="btn" href="https://www.youtube.com/watch?v=XwTAL8K1x4A">Demo video <span class="ext" aria-hidden="true">↗</span></a>
       </div>
-      <figure class="media">
-        <a href="lockboximg.webp"><img src="lockboximg.webp" alt="The lock-box prototype with an ultrasonic sensor on the front" loading="lazy" decoding="async" width="399" height="372"></a>
+      <figure class="media" style="max-width: 420px; margin-inline: auto">
+        <a href="lockboximg.webp"><img src="lockboximg.webp" alt="The lockbox prototype: a box with an ultrasonic sensor and an RFID reader on the front" loading="lazy" decoding="async" width="399" height="372"></a>
         <figcaption>The prototype, with the ultrasonic sensor on the front.</figcaption>
       </figure>
 
       <section>
+        <h2>The problem</h2>
+        <p>Online shopping means more packages left on doorsteps, and more of them stolen. A locked box keeps deliveries safe, but only if the right people can still open it easily, without carrying a key.</p>
+      </section>
+
+      <section>
         <h2>How it works</h2>
         <ul>
-          <li>An ultrasonic sensor notices someone approaching and triggers the camera.</li>
-          <li>Python with OpenCV and DeepFace checks the face against authorised users; an RFID card works as a backup.</li>
-          <li>An Arduino Uno with an ESP8266 Wi-Fi module drives the solenoid lock.</li>
-          <li>A PHP and MySQL dashboard to log in, unlock and read the alert log; Blynk sends phone notifications.</li>
+          <li><strong>Someone approaches.</strong> An ultrasonic sensor on the front notices anyone within 50 cm, and an alert goes to the owner's phone through Blynk, an IoT cloud service.</li>
+          <li><strong>Check the face.</strong> When a member presses "Unlock with Face ID" on the website, a Python program takes a photo of them with a webcam and uses OpenCV and DeepFace to compare it with photos of approved users. Each face becomes an embedding (a list of numbers that describes it), and the live face is matched against the stored ones.</li>
+          <li><strong>Unlock.</strong> When the face matches, or the owner presses "Open Box" on the website, the Arduino releases the solenoid lock for 5 seconds and then locks it again. Two registered RFID tags open it as well, as a backup.</li>
+          <li><strong>Keep a record.</strong> A PHP and MySQL website lets members sign in, unlock the box remotely and read a log of every alert.</li>
         </ul>
+        <figure class="media">
+          <a href="face-check-flow.webp"><img src="face-check-flow.webp" alt="Flowchart of the face check: load OpenCV and a pre-trained DeepFace model, turn the reference images into embeddings, take a live image, then verify it against each reference and output the person's name or &quot;lock&quot; to the website" loading="lazy" decoding="async" width="986" height="591"></a>
+          <figcaption>How the face check works: if the live face matches an approved user, their name goes to the website; if not, the box stays locked.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>The hardware</h2>
+        <p>The Arduino reads the RFID reader and the ultrasonic sensor, talks to Blynk over Wi-Fi, and switches the 12 V solenoid lock through a relay.</p>
+        <figure class="media">
+          <a href="wiring.webp"><img src="wiring.webp" alt="Wiring diagram: RFID reader and ultrasonic sensor connected to an Arduino Uno WiFi Rev2, with a relay switching a 12 V solenoid lock" loading="lazy" decoding="async" width="624" height="397"></a>
+          <figcaption>The wiring: RFID reader, ultrasonic sensor, Arduino, relay and solenoid lock.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="control-loop.webp"><img src="control-loop.webp" alt="Flowchart of the Arduino's loop: check for an RFID tag, check the website's unlock switch, measure the distance to any visitor and send an alert when someone is within 50 cm" loading="lazy" decoding="async" width="1248" height="527"></a>
+          <figcaption>The Arduino's loop: check for an RFID tag, check the website, measure the distance and send alerts.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>The website</h2>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="login.webp"><img src="login.webp" alt="The website's sign-in page" loading="lazy" decoding="async" width="1600" height="752"></a>
+            <figcaption>Members sign in.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="boxindexpage.webp"><img src="boxindexpage.webp" alt="The website's dashboard with an &quot;Unlock with Face ID&quot; button and &quot;Open Box&quot; and &quot;Close Box&quot; controls" loading="lazy" decoding="async" width="1600" height="743"></a>
+            <figcaption>The dashboard: unlock with Face ID, or open and close the box remotely.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="boxalertspage.webp"><img src="boxalertspage.webp" alt="The website's alert log listing timestamped &quot;Someone is near the box&quot; entries" loading="lazy" decoding="async" width="1600" height="751"></a>
+            <figcaption>The alert log: an entry every time someone comes near the box.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="database.webp"><img src="database.webp" alt="The MySQL tables for members, alerts and messages, and how they link" loading="lazy" decoding="async" width="780" height="373"></a>
+            <figcaption>The MySQL tables behind it: members, alerts and messages.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">Python, OpenCV, DeepFace, Arduino (C++), ESP8266, PHP, MySQL, Blynk</p>
-      </section>
-
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <a href="boxindexpage.webp"><img src="boxindexpage.webp" alt="Web dashboard with unlock controls" loading="lazy" decoding="async" width="1600" height="743"></a>
-        <figcaption>Dashboard.</figcaption>
-      </figure>
-      <figure class="media">
-        <a href="boxalertspage.webp"><img src="boxalertspage.webp" alt="Alert log with timestamps" loading="lazy" decoding="async" width="1600" height="751"></a>
-        <figcaption>Alert log.</figcaption>
-      </figure>
-      </div>
+        <p class="tools">Python, OpenCV, DeepFace, Arduino (C++), Arduino Uno WiFi Rev2, MFRC522 RFID reader, ultrasonic sensor, PHP, MySQL, Blynk</p>
       </section>
 
       <nav class="pager" aria-label="More">
         <a href="../physics_sandbox/physics_sandbox.html"><span class="label">← Previous</span><span>2D Physics Sandbox</span></a>
-        <a href="../ai_interview/ai_interview.html"><span class="label">Next →</span><span>AI Interview Prep</span></a>
+        <a href="../ai_interview/ai_interview.html"><span class="label">Next →</span><span>AI Interview Question Generator</span></a>
       </nav>
     </div>
   </main>

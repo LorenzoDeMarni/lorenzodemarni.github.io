@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>12 V AC-DC Power Supply · Lorenzo DeMarni</title>
-  <meta name="description" content="A group project: turn wall AC into a steady 12 V for a 20–50 mA load. We designed and simulated three regulators, then built the circuit and measured it on the bench.">
+  <meta name="description" content="A power supply that turns wall power into a steady 12 V for small electronics. Our team of four designed three different regulators, simulated them across temperature and mains voltage, laid out a PCB and tested the build on the bench.">
   <meta property="og:title" content="12 V AC-DC Power Supply · Lorenzo DeMarni">
-  <meta property="og:description" content="A group project: turn wall AC into a steady 12 V for a 20–50 mA load. We designed and simulated three regulators, then built the circuit and measured it on the bench.">
+  <meta property="og:description" content="A power supply that turns wall power into a steady 12 V for small electronics. Our team of four designed three different regulators, simulated them across temperature and mains voltage, laid out a PCB and tested the build on the bench.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/ac_dc_supply/ac_dc_supply.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/ac_dc_supply/testing-setup-2.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,36 +30,101 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
+      <p class="label page-meta">Jan – Apr 2025</p>
       <h1>12 V AC-DC Power Supply</h1>
-      <p class="lede">A group project: turn wall AC into a steady 12 V for a 20–50 mA load. We designed and simulated three regulators, then built the circuit and measured it on the bench.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Jan – Apr 2025</dd></div>
-        <div><dt>Team</dt><dd>4 students</dd></div>
-      </dl>
+      <p class="lede">A power supply that turns wall power into a steady 12 V for small electronics. Our team of four designed three different regulators, simulated them across temperature and mains voltage, laid out a PCB and tested the build on the bench.</p>
       <figure class="media">
-        <a href="testing-setup-2.webp"><img src="testing-setup-2.webp" alt="Oscilloscope showing output ripple next to the soldered circuit board" loading="lazy" decoding="async" width="734" height="271"></a>
-        <figcaption>Bench test: output ripple on the scope, circuit on the protoboard.</figcaption>
+        <a href="testing-setup-2.webp"><img src="testing-setup-2.webp" alt="Oscilloscope showing the output ripple, next to the circuit soldered on a protoboard" loading="lazy" decoding="async" width="734" height="271"></a>
+        <figcaption>Bench testing: the output ripple on the oscilloscope, and the circuit on its protoboard.</figcaption>
       </figure>
+
+      <section>
+        <h2>The goal</h2>
+        <p>Almost every electronic device needs a steady DC voltage, but a wall socket supplies alternating current that also drifts up and down. Our goal was a supply that gives 12 V to a load drawing 20–50 mA and keeps it steady as the mains voltage, the load and the temperature change, on a student budget.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>A 10:1 transformer and bridge rectifier feed a 220 µF reservoir capacitor.</li>
-          <li>Three regulators compared: an LM317, a 12 V Zener driving a MOSFET source follower, and a buck converter.</li>
-          <li>Each simulated in LTspice across 110–126 VAC input, 20–50 mA load and −40 to 125 °C.</li>
-          <li>Schematic and layout in KiCad, then tested with a bench multimeter and oscilloscope.</li>
+          <li><strong>Step down.</strong> A 10:1 transformer lowers the wall voltage to a safer level.</li>
+          <li><strong>Rectify.</strong> A bridge rectifier flips the negative half of each AC cycle, giving a bumpy DC voltage.</li>
+          <li><strong>Smooth.</strong> A 220 µF capacitor fills in the dips between the bumps.</li>
+          <li><strong>Regulate.</strong> A regulator removes the remaining ripple and holds the output at 12 V. We compared three ways of doing this.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2>Three regulators</h2>
+        <ul>
+          <li><strong>LM317.</strong> A classic adjustable regulator chip. It's simple and steady, but it turns any extra voltage into heat.</li>
+          <li><strong>Zener diode and MOSFET.</strong> A 12 V Zener diode sets the reference voltage, and a MOSFET follows it to supply the current. It uses few parts, but its output is less steady.</li>
+          <li><strong>Buck converter (ADP2370).</strong> A switching regulator that rapidly switches the voltage on and off and filters the result, instead of burning off the extra. It wastes far less power, but it's more sensitive to layout.</li>
+        </ul>
+        <figure class="media">
+          <a href="lm317-schematic.webp"><img src="lm317-schematic.webp" alt="LTspice schematic: transformer, KBP210G bridge rectifier, filter capacitor and LM317 regulator" loading="lazy" decoding="async" width="742" height="253"></a>
+          <figcaption>The LM317 design in LTspice.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="zener-mosfet-schematic.webp"><img src="zener-mosfet-schematic.webp" alt="LTspice schematic: transformer, rectifier, filter capacitor, a 1N4742A Zener diode and a G30N02 MOSFET" loading="lazy" decoding="async" width="745" height="323"></a>
+          <figcaption>The Zener-MOSFET design.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="buck-schematic.webp"><img src="buck-schematic.webp" alt="LTspice schematic of the ADP2370 buck converter with its inductor, capacitor and feedback resistors" loading="lazy" decoding="async" width="626" height="268"></a>
+          <figcaption>The ADP2370 buck converter.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Simulation</h2>
+        <p>We simulated every design in LTspice before building anything: mains input from 110 to 126 VAC, loads from 20 to 50 mA, and temperatures from −40 °C to 125 °C.</p>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="temperature-sweep.webp"><img src="temperature-sweep.webp" alt="LTspice plot of the output voltage, with one line per temperature, all settling between about 11.9 and 12.5 V" loading="lazy" decoding="async" width="531" height="332"></a>
+            <figcaption>The output across the temperature sweep: one line per temperature.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="buck-efficiency.webp"><img src="buck-efficiency.webp" alt="LTspice plot of the buck converter's output voltage and load current settling at about 12 V and 50 mA" loading="lazy" decoding="async" width="551" height="328"></a>
+            <figcaption>The buck converter settling at 12 V and 50 mA, where the simulation showed 76.1% efficiency.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>From schematic to PCB</h2>
+        <p>We drew the final circuit in KiCad, with both the LM317 and the Zener-MOSFET regulators on one board, and laid out the PCB.</p>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="final-schematic.webp"><img src="final-schematic.webp" alt="KiCad schematic with the bridge rectifier, filter capacitor, LM317 output and Zener-MOSFET output" loading="lazy" decoding="async" width="517" height="207"></a>
+            <figcaption>The final schematic in KiCad.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="final-pcb-layout.webp"><img src="final-pcb-layout.webp" alt="KiCad PCB layout with the bridge rectifier, 220 µF capacitor, LM317 and MOSFET" loading="lazy" decoding="async" width="400" height="401"></a>
+            <figcaption>The PCB layout.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Bench testing</h2>
+        <p>We built the circuit on a solderable protoboard and measured it with a bench multimeter and an oscilloscope. The output measured 11.9–12.2 V, slightly lower than the 12.3–12.5 V predicted in simulation.</p>
+        <figure class="media">
+          <a href="testing-setup-1.webp"><img src="testing-setup-1.webp" alt="Probing the circuit with a bench multimeter reading 19.34 mA" loading="lazy" decoding="async" width="728" height="316"></a>
+          <figcaption>Measuring the load current: 19.34 mA.</figcaption>
+        </figure>
       </section>
 
       <section>
         <h2>Results</h2>
         <dl class="stats">
-          <div><dt>11.9–12.2 V</dt><dd>Measured output (sim 12.3–12.5 V)</dd></div>
-          <div><dt>76.1%</dt><dd>Buck efficiency at 50 mA</dd></div>
+          <div><dt>11.9–12.2 V</dt><dd>Measured output (simulated: 12.3–12.5 V)</dd></div>
+          <div><dt>76.1%</dt><dd>Buck converter efficiency at 50 mA, simulated</dd></div>
           <div><dt>0.57–2.27%</dt><dd>LM317 line regulation</dd></div>
-          <div><dt>2.6–4.87%</dt><dd>Zener-MOSFET line regulation</dd></div>
-          <div><dt>$41.98</dt><dd>Parts cost (CAD)</dd></div>
+          <div><dt>2.60–4.87%</dt><dd>Zener-MOSFET line regulation</dd></div>
         </dl>
+        <figure class="media" style="max-width: 460px; margin-inline: auto">
+          <a href="bill-of-materials.webp"><img src="bill-of-materials.webp" alt="Bill of materials table: transformer, bridge rectifier, regulator, MOSFET, diodes, capacitor, resistors and wires, totalling $41.98 CAD" loading="lazy" decoding="async" width="511" height="522"></a>
+          <figcaption>The bill of materials: $41.98 CAD in total, most of it the transformer ($26.94).</figcaption>
+        </figure>
       </section>
 
       <section>
@@ -67,22 +132,8 @@
         <p class="tools">KiCad, LTspice, oscilloscope, bench multimeter</p>
       </section>
 
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery two">
-      <figure class="media">
-        <a href="final-pcb-layout.webp"><img src="final-pcb-layout.webp" alt="KiCad PCB layout" loading="lazy" decoding="async" width="400" height="401"></a>
-        <figcaption>KiCad layout.</figcaption>
-      </figure>
-      <figure class="media">
-        <a href="testing-setup-1.webp"><img src="testing-setup-1.webp" alt="Probing the circuit with a bench multimeter reading 19.34 mA" loading="lazy" decoding="async" width="728" height="316"></a>
-        <figcaption>Measuring load current.</figcaption>
-      </figure>
-      </div>
-      </section>
-
       <nav class="pager" aria-label="More">
-        <a href="../pix_e/pix_e.html"><span class="label">← Previous</span><span>Pix-E</span></a>
+        <a href="../pix_e/pix_e.html"><span class="label">← Previous</span><span>Smart Photo Cleaner</span></a>
         <a href="../audio_amplifier/amplifier.html"><span class="label">Next →</span><span>Two-Stage Audio Amplifier</span></a>
       </nav>
     </div>

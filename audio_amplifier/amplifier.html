@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Two-Stage Audio Amplifier · Lorenzo DeMarni</title>
-  <meta name="description" content="A group project: a three-transistor BJT amplifier that drives an 8 Ω speaker, taken from hand calculations through LTspice to a breadboard and bench measurements.">
+  <meta name="description" content="A three-transistor amplifier that turns a small audio signal into enough power to drive an 8 Ω speaker. Our team of four designed it by hand, checked it in LTspice, built it on a breadboard and measured it on the bench.">
   <meta property="og:title" content="Two-Stage Audio Amplifier · Lorenzo DeMarni">
-  <meta property="og:description" content="A group project: a three-transistor BJT amplifier that drives an 8 Ω speaker, taken from hand calculations through LTspice to a breadboard and bench measurements.">
+  <meta property="og:description" content="A three-transistor amplifier that turns a small audio signal into enough power to drive an 8 Ω speaker. Our team of four designed it by hand, checked it in LTspice, built it on a breadboard and measured it on the bench.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/audio_amplifier/amplifier.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/audio_amplifier/final-schematic.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,53 +30,79 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
+      <p class="label page-meta">Jan – Apr 2025</p>
       <h1>Two-Stage Audio Amplifier</h1>
-      <p class="lede">A group project: a three-transistor BJT amplifier that drives an 8 Ω speaker, taken from hand calculations through LTspice to a breadboard and bench measurements.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Jan – Apr 2025</dd></div>
-        <div><dt>Team</dt><dd>4 students</dd></div>
-      </dl>
+      <p class="lede">A three-transistor amplifier that turns a small audio signal into enough power to drive an 8 Ω speaker. Our team of four designed it by hand, checked it in LTspice, built it on a breadboard and measured it on the bench.</p>
       <figure class="media">
-        <a href="final-schematic.webp"><img src="final-schematic.webp" alt="The amplifier built on a breadboard" loading="lazy" decoding="async" width="1325" height="995"></a>
-        <figcaption>The finished amplifier on the breadboard.</figcaption>
+        <a href="final-schematic.webp"><img src="final-schematic.webp" alt="The amplifier built on a breadboard, with oscilloscope probes and signal leads attached" loading="lazy" decoding="async" width="1325" height="995"></a>
+        <figcaption>The finished amplifier on the breadboard, wired up for testing.</figcaption>
       </figure>
 
       <section>
-        <h2>Design</h2>
-        <ul>
-          <li><strong>Stage 1:</strong> common-emitter gain stage (2N3904) with voltage-divider bias, about 1 mA collector current.</li>
-          <li><strong>Stage 2:</strong> Darlington emitter follower to drive the 8 Ω load.</li>
-          <li>Hand analysis first, then LTspice for the DC operating point, transient response and frequency sweep.</li>
-          <li>Bench tests with a function generator, oscilloscope and multimeter at 100 Hz, 1 kHz and 10 kHz.</li>
-        </ul>
+        <h2>The goal</h2>
+        <p>An audio signal from a phone or a function generator is only a fraction of a volt and can't supply much current, while a speaker needs plenty of both. Our goal was an amplifier that takes a 200 mV signal and drives an 8 Ω speaker, using just three transistors on a ±6 V supply and a $14.43 parts budget.</p>
       </section>
 
       <section>
-        <h2>Results</h2>
-        <dl class="stats">
-          <div><dt>3.23 V/V</dt><dd>Simulated midband gain</dd></div>
-          <div><dt>3.6 V/V</dt><dd>Measured at 1 kHz (200 → 720 mVp-p)</dd></div>
-          <div><dt>$14.43</dt><dd>Parts cost (CAD)</dd></div>
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>Stage 1: more voltage.</strong> A common-emitter stage, built around a 2N3904 transistor, amplifies the signal's voltage. A 68 kΩ and 33 kΩ voltage divider sets it to run at about 1 mA, and a 200 Ω emitter resistor sets the gain and keeps it stable.</li>
+          <li><strong>Stage 2: more current.</strong> A Darlington pair, two transistors working as one, copies the voltage from Stage 1 but can supply far more current. It runs at about 68 mA, so it can drive the speaker's low resistance.</li>
+          <li><strong>Coupling.</strong> Capacitors pass the audio from stage to stage while blocking DC. At the output, four 15 µF capacitors in parallel (60 µF) feed the speaker.</li>
+        </ul>
+        <figure class="media">
+          <a href="final-circuit-photo.webp"><img src="final-circuit-photo.webp" alt="KiCad schematic: a common-emitter 2N3904 stage with a 68 kΩ / 33 kΩ divider, a Darlington pair of 2N3904s, four 15 µF output capacitors and an 8 Ω load" loading="lazy" decoding="async" width="623" height="360"></a>
+          <figcaption>The schematic in KiCad: the common-emitter stage on the left, the Darlington pair on the right.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Simulation</h2>
+        <p>We worked out every resistor value by hand, then checked the design in LTspice: the DC operating point, the output waveform at 1 kHz, and a frequency sweep. The simulation predicted a midband gain of 3.23.</p>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="transient-sim.webp"><img src="transient-sim.webp" alt="LTspice plot of the input and the larger output sine wave at 1 kHz" loading="lazy" decoding="async" width="720" height="305"></a>
+            <figcaption>Input and output at 1 kHz, simulated.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="frequency-sweep.webp"><img src="frequency-sweep.webp" alt="LTspice frequency sweep of the gain and phase from 1 Hz to 10 MHz" loading="lazy" decoding="async" width="702" height="296"></a>
+            <figcaption>The frequency sweep: gain and phase from 1 Hz to 10 MHz.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Bench testing</h2>
+        <p>A function generator fed in a 200 mV peak-to-peak signal at 100 Hz, 1 kHz and 10 kHz. At each frequency we measured the output on an oscilloscope and checked every transistor's bias voltages and currents with a multimeter.</p>
+        <figure class="media">
+          <a href="scope-waveforms.webp"><img src="scope-waveforms.webp" alt="Two oscilloscope screens: the small input sine wave and the larger output sine wave" loading="lazy" decoding="async" width="1084" height="401"></a>
+          <figcaption>On the oscilloscope: the input (left) and the amplified output (right).</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="measurements-1khz.webp"><img src="measurements-1khz.webp" alt="Function generator at 1 kHz beside a table of measured bias voltages and currents for both stages, and 200 mV in, 720 mV out" loading="lazy" decoding="async" width="1084" height="323"></a>
+          <figcaption>Measurements at 1 kHz: 200 mV in, 720 mV out, with the bias point of each stage.</figcaption>
+        </figure>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="measurements-100hz.webp"><img src="measurements-100hz.webp" alt="Measurements at 100 Hz: 200 mV in, 690 mV out" loading="lazy" decoding="async" width="1080" height="319"></a>
+            <figcaption>At 100 Hz: 690 mV out.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="measurements-10khz.webp"><img src="measurements-10khz.webp" alt="Measurements at 10 kHz: 200 mV in, 788 mV out" loading="lazy" decoding="async" width="1084" height="325"></a>
+            <figcaption>At 10 kHz: 788 mV out.</figcaption>
+          </figure>
+        </div>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>3.6×</dt><dd>Measured voltage gain at 1 kHz (simulated: 3.23×)</dd></div>
+          <div><dt>3.45–3.94×</dt><dd>Measured gain from 100 Hz to 10 kHz</dd></div>
+          <div><dt>0.88 mA</dt><dd>Stage 1 collector current (designed: about 1 mA)</dd></div>
+          <div><dt>68 mA</dt><dd>Output stage (Darlington) bias current</dd></div>
         </dl>
       </section>
 
       <section>
         <h2>Tools</h2>
         <p class="tools">LTspice, KiCad, oscilloscope, function generator, multimeter</p>
-      </section>
-
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <a href="final-circuit-photo.webp"><img src="final-circuit-photo.webp" alt="KiCad schematic of the two-stage amplifier" loading="lazy" decoding="async" width="623" height="360"></a>
-        <figcaption>Schematic.</figcaption>
-      </figure>
-      <figure class="media">
-        <a href="measurements-1khz.webp"><img src="measurements-1khz.webp" alt="Function generator at 1 kHz next to the measured bias and gain table" loading="lazy" decoding="async" width="1084" height="323"></a>
-        <figcaption>1 kHz test and measured bias points.</figcaption>
-      </figure>
-      </div>
       </section>
 
       <nav class="pager" aria-label="More">

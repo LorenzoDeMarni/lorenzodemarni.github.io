@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amazon Scout CAD Model · Lorenzo DeMarni</title>
-  <meta name="description" content="A solo CAD project: a SOLIDWORKS replica of Amazon&#x27;s Scout delivery robot, modelled from public reference images.">
-  <meta property="og:title" content="Amazon Scout CAD Model · Lorenzo DeMarni">
-  <meta property="og:description" content="A solo CAD project: a SOLIDWORKS replica of Amazon&#x27;s Scout delivery robot, modelled from public reference images.">
+  <title>Amazon Delivery Robot CAD Model · Lorenzo DeMarni</title>
+  <meta name="description" content="A 3D replica of Amazon&#x27;s Scout delivery robot, modelled in SOLIDWORKS from public reference images, then assembled, animated and rendered.">
+  <meta property="og:title" content="Amazon Delivery Robot CAD Model · Lorenzo DeMarni">
+  <meta property="og:description" content="A 3D replica of Amazon&#x27;s Scout delivery robot, modelled in SOLIDWORKS from public reference images, then assembled, animated and rendered.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/amazon_scout/amazon_scout.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/amazon_scout/scout-image-front.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,24 +30,41 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Amazon Scout CAD Model</h1>
-      <p class="lede">A solo CAD project: a SOLIDWORKS replica of Amazon's Scout delivery robot, modelled from public reference images.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Apr – Sep 2024</dd></div>
-        <div><dt>Tool</dt><dd>SOLIDWORKS</dd></div>
-        <div><dt>Parts</dt><dd>32</dd></div>
-      </dl>
-      <figure class="media">
-        <a href="scout-image-front.webp"><img src="scout-image-front.webp" alt="Rendered SOLIDWORKS model of the Scout robot" loading="lazy" decoding="async" width="1350" height="1080"></a>
-      </figure>
+      <p class="label page-meta">Apr – Sep 2024</p>
+      <h1>Amazon Delivery Robot CAD Model</h1>
+      <p class="lede">A 3D replica of Amazon's Scout delivery robot, modelled in SOLIDWORKS from public reference images, then assembled, animated and rendered.</p>
+      <div class="gallery two">
+        <figure class="media">
+          <a href="scout-image-front.webp"><img src="scout-image-front.webp" alt="Render of the Scout model from the front: a rounded teal body on a dark base with six wheels" loading="lazy" decoding="async" width="1350" height="1080"></a>
+          <figcaption>Front.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="scout-image-back.webp"><img src="scout-image-back.webp" alt="Render of the Scout model from the back" loading="lazy" decoding="async" width="1350" height="1080"></a>
+          <figcaption>Back.</figcaption>
+        </figure>
+      </div>
+
+      <section>
+        <h2>Why I built it</h2>
+        <p>Scout was a six-wheeled robot that Amazon tested for delivering packages along sidewalks. Recreating a real product is good CAD practice: every curve has to match the photos, and every part has to fit with the ones around it.</p>
+      </section>
 
       <section>
         <h2>How I built it</h2>
         <ul>
-          <li>Modelled the body with lofts, sweeps and surface features.</li>
-          <li>Built the assembly bottom-up with mates and configurations.</li>
-          <li>Animated the wheels, steering and lid in a motion study, and rendered in PhotoView 360.</li>
+          <li><strong>Shape the body.</strong> The rounded body was built with lofts, sweeps and surface features, matching the proportions in the reference images.</li>
+          <li><strong>Assemble it.</strong> The 32 parts were put together bottom-up, using mates (rules that fix how parts sit and move against each other) and configurations.</li>
+          <li><strong>Animate it.</strong> A SOLIDWORKS motion study spins the finished assembly through a full 360° while all six wheels turn.</li>
+          <li><strong>Render it.</strong> The final images were rendered in PhotoView 360.</li>
         </ul>
+        <figure class="media" style="max-width: 520px; margin-inline: auto">
+          <video src="motion-study.mp4" poster="motion-study-poster.webp" width="1080" height="960" muted playsinline controls autoplay loop preload="auto" aria-label="Motion study: the assembled Scout model spinning through 360 degrees while its six wheels turn"></video>
+          <figcaption>The motion study: the model spins a full 360° with its wheels turning.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="amazonscoutsolidworks.webp"><img src="amazonscoutsolidworks.webp" alt="SOLIDWORKS window with the assembly's feature tree on the left and the Scout model on the right" loading="lazy" decoding="async" width="1600" height="860"></a>
+          <figcaption>The assembly in SOLIDWORKS, with its feature tree.</figcaption>
+        </figure>
       </section>
 
       <section>
@@ -55,22 +72,8 @@
         <p class="tools">SOLIDWORKS 2023, PhotoView 360</p>
       </section>
 
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <video src="motion-study.mp4" poster="motion-study-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Motion study animation of the robot"></video>
-        <figcaption>Motion study.</figcaption>
-      </figure>
-      <figure class="media">
-        <a href="amazonscoutsolidworks.webp"><img src="amazonscoutsolidworks.webp" alt="The assembly open in SOLIDWORKS" loading="lazy" decoding="async" width="1600" height="860"></a>
-        <figcaption>The assembly in SOLIDWORKS.</figcaption>
-      </figure>
-      </div>
-      </section>
-
       <nav class="pager" aria-label="More">
-        <a href="../ai_interview/ai_interview.html"><span class="label">← Previous</span><span>AI Interview Prep</span></a>
+        <a href="../ai_interview/ai_interview.html"><span class="label">← Previous</span><span>AI Interview Question Generator</span></a>
         <a href="../rover/rover.html"><span class="label">Next →</span><span>Rover Traction Upgrade</span></a>
       </nav>
     </div>

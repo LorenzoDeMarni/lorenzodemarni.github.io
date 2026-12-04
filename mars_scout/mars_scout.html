@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mars Scout · Lorenzo DeMarni</title>
-  <meta name="description" content="My NASA Space Apps 2026 entry: a planner for an astronaut&#x27;s walk on Mount Sharp, Mars. A robotic scout checks the ground ahead in Curiosity&#x27;s photos and pins what it finds on the map.">
-  <meta property="og:title" content="Mars Scout · Lorenzo DeMarni">
-  <meta property="og:description" content="My NASA Space Apps 2026 entry: a planner for an astronaut&#x27;s walk on Mount Sharp, Mars. A robotic scout checks the ground ahead in Curiosity&#x27;s photos and pins what it finds on the map.">
+  <title>Intelligent Mars Route Planner · Lorenzo DeMarni</title>
+  <meta name="description" content="Pick two points on Mount Sharp, Mars, and get three routes for NASA&#x27;s Curiosity rover, planned from 1 m orbital elevation data and checked against where the real rover drove.">
+  <meta property="og:title" content="Intelligent Mars Route Planner · Lorenzo DeMarni">
+  <meta property="og:description" content="Pick two points on Mount Sharp, Mars, and get three routes for NASA&#x27;s Curiosity rover, planned from 1 m orbital elevation data and checked against where the real rover drove.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/mars_scout/mars_scout.html">
-  <meta property="og:image" content="https://lorenzodemarni.github.io/mars_scout/hero.webp">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/mars_scout/planner.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,63 +30,73 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Mars Scout</h1>
-      <p class="lede">My NASA Space Apps 2026 entry: a planner for an astronaut's walk on Mount Sharp, Mars. A robotic scout checks the ground ahead in Curiosity's photos and pins what it finds on the map.</p>
-      <dl class="facts">
-        <div><dt>Event</dt><dd>NASA Space Apps 2026</dd></div>
-        <div><dt>Built</dt><dd>Solo</dd></div>
-        <div><dt>Place</dt><dd>Gale Crater, Mars</dd></div>
-      </dl>
+      <p class="label page-meta">Nov 2026 · NASA Space Apps Hackathon</p>
+      <h1>Intelligent Mars Route Planner</h1>
+      <p class="lede">Pick two points on Mount Sharp, Mars, and get three routes for NASA's Curiosity rover, planned from 1 m orbital elevation data and checked against where the real rover drove.</p>
       <div class="links">
-        <a class="btn" href="https://lorenzodemarni.github.io/mars-scout/">Live demo <span class="ext" aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://lorenzodemarni.github.io/mars-scout/demo.mp4">30-second video <span class="ext" aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary" href="https://lorenzodemarni.github.io/mars-scout/">Live demo <span class="ext" aria-hidden="true">↗</span></a>
         <a class="btn" href="https://github.com/LorenzoDeMarni/mars-scout">GitHub <span class="ext" aria-hidden="true">↗</span></a>
       </div>
       <figure class="media">
-        <a href="hero.webp"><img src="hero.webp" alt="Map of the scouted route on Mount Sharp with the scout&#x27;s report for one stop" loading="lazy" decoding="async" width="1440" height="860"></a>
-        <figcaption>The scouted route on Mount Sharp, with the report for one stop.</figcaption>
+        <a href="planner.webp"><img src="planner.webp" alt="The planner: three colour-coded routes between points A and B on Mount Sharp, with Curiosity's real path dashed in white and the recommended Safest route highlighted" loading="lazy" decoding="async" width="1440" height="900"></a>
+        <figcaption>Three routes between two points, with Curiosity's real path for comparison. The planner recommends Safest.</figcaption>
       </figure>
+
+      <section>
+        <h2>Why it matters</h2>
+        <p>Rovers on Mars can't be driven live: a signal takes several minutes to arrive, so every drive is planned on Earth from orbital images and the rover's own cameras. Mistakes are costly. Sharp rocks have torn holes in Curiosity's wheels, and in 2009 Spirit got stuck in soft soil and never broke free.</p>
+        <p>This planner does the first pass of that work automatically. It maps the hazards across a 4 × 4 km area of Mount Sharp, offers three routes with different trade-offs, explains which one to take, and shows the ground up close through Curiosity's own stereo cameras.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>Orbital elevation data (HiRISE, 1 m) marks steep ground and drop-offs and rates each leg of the route.</li>
-          <li>At 60 rover stops, the scout looks at up to four navigation-camera photos.</li>
-          <li>A segmentation model trained on NASA's AI4Mars labels splits each photo into soil, bedrock, sand and big rock. A separate edge check catches rocks the model misses.</li>
-          <li>Seven candidate paths are scored in each photo; the safest is drawn in green.</li>
-          <li>Each stop gets a go / go with care / no go verdict, with slope, weather and walk-back time.</li>
+          <li><strong>Map the ground from orbit.</strong> NASA's Mars Reconnaissance Orbiter photographed this area in stereo, and USGS turned the image pairs into a 1 m elevation model. The planner reads a 4 × 4 km window of it (16 million points) and splits it into a million 4 m cells, about one rover footprint each. Every cell is rated on the ground around it for tilt, roughness and ledges. Anything steeper than 25°, or with a ledge of about 65 cm, is blocked. The tilt limit leaves a wide margin below the 45° Curiosity was designed to survive, and 65 cm is about the tallest obstacle it can climb.</li>
+          <li><strong>Plan three ways.</strong> A* search runs three times over the million cells, in a web worker so the page never freezes. Moves go in 16 directions, so routes run straight instead of zigzagging, and they can't clip the corner of a blocked cell. Each route uses a different cost per metre: Fastest counts distance only, Safest also charges for tilt and for ground near drop-offs, and Smoothest charges for rough ground that wears the wheels. All three routes take about 40 ms to plan.</li>
+          <li><strong>Recommend one in plain words.</strong> For example: <em>"Take Safest. Safest adds 100 m (+11%) but tops out at 12° instead of 25°, and skips 290 m of slopes above 15°."</em> Each route also shows its distance, steepest tilt and driving time, based on Curiosity's median pace here of 24 m per driving day.</li>
+          <li><strong>See through the rover's eyes.</strong> Orbit can't see rocks smaller than about a metre, so at 242 of Curiosity's stops the planner measures the ground in 3D from the rover's two navigation cameras, mounted 42 cm apart. It lines up each photo pair using NASA's calibrated camera models, matches every pixel with OpenCV's semi-global block matching to get depth, and levels the 3D points with the rover's roll, pitch and heading. It then finds the ground beneath everything and measures every rock taller than 20 cm, in centimetres. Rocks over 40 cm, close to the height of Curiosity's 50 cm wheels, count as obstacles.</li>
+        </ul>
+      </section>
+
+      <figure class="media">
+          <a href="hazard-map.webp"><img src="hazard-map.webp" alt="Hazard map of the 4 by 4 km area: blocked ground in red, steep ground in amber, Curiosity's real path in white" loading="lazy" decoding="async" width="900" height="900"></a>
+          <figcaption>The hazard map from orbit: blocked ground in red, steep in amber, and Curiosity's real path in white threading between them.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="rovers-eye.webp"><img src="rovers-eye.webp" alt="Four panels from one Curiosity stop: the stereo photo pair, a depth map, height above the ground, and rocks outlined with their heights in centimetres" loading="lazy" decoding="async" width="1722" height="454"></a>
+          <figcaption>One stop through the rover's eyes: stereo pair, depth, height above the ground, and rocks measured in centimetres.</figcaption>
+        </figure>
+
+      <section>
+        <h2>How I checked it</h2>
+        <p>A route planner is only useful if its map matches reality, so every part is tested against what Curiosity actually did as it drove through this area.</p>
+        <ul>
+          <li><strong>The map agrees with the real rover.</strong> 345 of Curiosity's 346 recorded positions sit on ground the map rates drivable. The one exception is on the edge of the map.</li>
+          <li><strong>The cameras agree with orbit.</strong> At 241 of the 242 stops, the slope measured by the rover's cameras matches the orbital map, with a correlation of 0.82 and an average difference of 1.5°, and both agree on which way is uphill. The same check also confirmed the sign convention NASA uses for the rover's roll and pitch.</li>
+          <li><strong>Routes are shorter than the real drives, for a reason.</strong> Across 677 stretches of Curiosity's path, each 0.8 to 2 km long, the three planned routes have median lengths of 72–78% of the distance Curiosity drove. Curiosity detours for science stops, so its route isn't treated as the right answer.</li>
+          <li><strong>Tested on known answers.</strong> The stereo geometry is checked against NASA's camera models and a ray-traced synthetic scene, where a 30 cm rock must come back as 30 ± 6 cm and a 12° slope as 12°. The A* planner is checked against a brute-force search on 300 random maps, and the whole app is tested in a headless browser. GitHub Actions runs every test on every push.</li>
         </ul>
       </section>
 
       <section>
         <h2>Results</h2>
         <dl class="stats">
-          <div><dt>1.14 km</dt><dd>Route, about 38 min on foot</dd></div>
-          <div><dt>197</dt><dd>Photos analysed</dd></div>
-          <div><dt>92.3%</dt><dd>Pixel accuracy, AI4Mars test set</dd></div>
-          <div><dt>0.67</dt><dd>Mean IoU</dd></div>
+          <div><dt>345 / 346</dt><dd>Curiosity positions on ground the map rates drivable</dd></div>
+          <div><dt>~40 ms</dt><dd>To plan all three routes</dd></div>
+          <div><dt>0.82</dt><dd>Slope correlation, rover cameras vs. orbit</dd></div>
+          <div><dt>1.5°</dt><dd>Average slope difference, cameras vs. orbit</dd></div>
+          <div><dt>242</dt><dd>Curiosity stops mapped in 3D</dd></div>
+          <div><dt>16M</dt><dd>Elevation points in the 4 × 4 km map</dd></div>
         </dl>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">Python, PyTorch, segmentation-models-pytorch, OpenCV, rasterio, Leaflet</p>
+        <p class="tools">Python, NumPy, OpenCV, rasterio, JavaScript, Web Workers, Leaflet, pytest, GitHub Actions</p>
       </section>
-
-      <section>
-        <h2>Pipeline</h2>
-      <div class="gallery">
-      <figure class="media">
-        <a href="pipeline.webp"><img src="pipeline.webp" alt="One Curiosity photo shown raw, classified with candidate paths, and edge-checked" loading="lazy" decoding="async" width="1600" height="501"></a>
-        <figcaption>One photo three ways: raw, classified with candidate paths, and edge-checked.</figcaption>
-      </figure>
-      </div>
-      </section>
-
-      <p class="note">The scout is a replay of a real Curiosity drive (2025–2026), not a live feed.</p>
 
       <nav class="pager" aria-label="More">
-        <a href="../autonomous_car/autonomous_car.html"><span class="label">Next →</span><span>Autonomous RC Car</span></a>
+        <a href="../autonomous_car/autonomous_car.html"><span class="label">Next →</span><span>Custom RC Robot Car</span></a>
       </nav>
     </div>
   </main>

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Omni-Label · Lorenzo DeMarni</title>
-  <meta name="description" content="A self-contained labeling tool: pull frames from video, label them in the browser and train a YOLOv11 model, all on your own machine with no cloud account.">
-  <meta property="og:title" content="Omni-Label · Lorenzo DeMarni">
-  <meta property="og:description" content="A self-contained labeling tool: pull frames from video, label them in the browser and train a YOLOv11 model, all on your own machine with no cloud account.">
+  <title>Image Labelling &amp; YOLO Training App · Lorenzo DeMarni</title>
+  <meta name="description" content="An app that turns raw video into a custom object detector, entirely on your own computer. Label a few frames in the browser, train a YOLOv11 model on your GPU, then let it label the rest of the frames for you to check.">
+  <meta property="og:title" content="Image Labelling &amp; YOLO Training App · Lorenzo DeMarni">
+  <meta property="og:description" content="An app that turns raw video into a custom object detector, entirely on your own computer. Label a few frames in the browser, train a YOLOv11 model on your GPU, then let it label the rest of the frames for you to check.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/omni_label/omni_label.html">
-  <meta property="og:image" content="https://lorenzodemarni.github.io/index/lorenzo-pic-thumb.webp">
+  <meta property="og:image" content="https://lorenzodemarni.github.io/omni_label/label.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,37 +30,61 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Omni-Label</h1>
-      <p class="lede">A self-contained labeling tool: pull frames from video, label them in the browser and train a YOLOv11 model, all on your own machine with no cloud account.</p>
-      <dl class="facts">
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Status</dt><dd>In progress</dd></div>
-      </dl>
+      <p class="label page-meta">Mar 2026 – Present</p>
+      <h1>Image Labelling &amp; YOLO Training App</h1>
+      <p class="lede">An app that turns raw video into a custom object detector, entirely on your own computer. Label a few frames in the browser, train a YOLOv11 model on your GPU, then let it label the rest of the frames for you to check.</p>
       <div class="links">
-        <a class="btn" href="https://github.com/LorenzoDeMarni/omni-label-local">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/LorenzoDeMarni/omni-label">GitHub <span class="ext" aria-hidden="true">↗</span></a>
       </div>
+
+      <figure class="media">
+        <a href="label.webp"><img src="label.webp" alt="The labeller: classes and labelling progress on the left, a harbour frame with a boat box and a selected person box in the middle, and the frame's boxes and edit actions on the right" loading="lazy" decoding="async" width="1600" height="900"></a>
+        <figcaption>The labeller. Number keys pick the class, boxes can overlap, and the selected box shows its resize handles.</figcaption>
+      </figure>
+
+      <section>
+        <h2>Why it's useful</h2>
+        <p>Training a detector for your own objects usually means stitching several tools together: one to pull frames from a video, a labelling website (often cloud-based and paid), training scripts in a terminal, and guesswork about whether the model is any good. Labelling is the slowest part by far.</p>
+        <p>Omni-Label puts that whole loop in one app on your own machine. Once the model has learned from a few examples, it does most of the labelling for you.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>Next.js and React labeling interface.</li>
-          <li>FastAPI back end that manages the dataset.</li>
-          <li>OpenCV extracts frames from videos for labeling.</li>
-          <li>Training runs locally with PyTorch and Ultralytics YOLOv11.</li>
-          <li>One-command install and start scripts for Windows, macOS and Linux.</li>
+          <li><strong>Prepare.</strong> Drop in a video. Omni-Label pulls frames from it and splits them into training, validation and test sets, interleaved so that each set covers the whole video.</li>
+          <li><strong>Label.</strong> Draw boxes in the browser. It's built for the keyboard: number keys choose the class, A and D move between frames, and N jumps to the next unlabelled one. Labels save automatically.</li>
+          <li><strong>Train.</strong> Choose a model size and press Train. A YOLOv11 model, already trained on everyday objects, is fine-tuned on your frames while live progress, scores and charts update every epoch.</li>
+          <li><strong>Check.</strong> See the model's boxes drawn over your own labels on test frames it has never seen.</li>
+          <li><strong>Auto-label.</strong> The model draws boxes on every frame you haven't labelled. You step through them, fix any mistakes, and train again on the bigger set.</li>
+        </ul>
+      </section>
+
+      <figure class="media">
+        <a href="train.webp"><img src="train.webp" alt="The Train tab: a readiness checklist and training settings on the left; on the right, detection score, precision and recall, score and loss charts per epoch, and the model's boxes over the hand labels on a test frame" loading="lazy" decoding="async" width="1600" height="1330"></a>
+        <figcaption>Training. Scores and loss update every epoch, and the test preview shows the model's boxes (solid) over the hand labels (dashed).</figcaption>
+      </figure>
+
+      <section>
+        <h2>Design choices</h2>
+        <ul>
+          <li><strong>Transfer learning.</strong> Training starts from pre-trained weights instead of from scratch. On an RTX 2070, a Small model learned the demo video's boats and people from 21 labelled frames in about two minutes.</li>
+          <li><strong>A confidence cut-off for each model.</strong> A newly fine-tuned model is often under-confident, so a fixed cut-off hides many of its correct boxes. After training, Omni-Label picks the cut-off with the best F1 score on the validation frames. On the demo video, auto-labelling then found boxes on all 40 unlabelled frames, compared with 5 at a fixed 40% cut-off.</li>
+          <li><strong>Separate validation and test frames.</strong> Validation frames are never trained on, test frames are held back for a final check, and auto-labelling never touches either, so the model is never scored on its own labels.</li>
+          <li><strong>Existing labels are kept.</strong> Auto-labelling never overwrites a box you drew, and deleting a class updates every label file so that no box silently changes class.</li>
+          <li><strong>Training in the background.</strong> A FastAPI backend runs training as a background job and streams its progress to the browser. It installs with one command on Windows, macOS and Linux, and every step also works as a plain Python script.</li>
         </ul>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">Python, FastAPI, Next.js, React, PyTorch, Ultralytics YOLOv11, OpenCV</p>
+        <p class="tools">Python, PyTorch, Ultralytics YOLOv11, OpenCV, FastAPI, Next.js, React, TypeScript</p>
       </section>
 
-      <p class="note todo">To do: Add a screenshot of the labeling screen.</p>
+      <p class="note">Screenshots use frames from "<a href="https://commons.wikimedia.org/wiki/File:Red_nun_in_Gloucester_harbor.webm">Red nun in Gloucester harbor</a>" by Oakley413, licensed CC BY-SA 4.0.</p>
 
       <nav class="pager" aria-label="More">
-        <a href="../autonomous_car/autonomous_car.html"><span class="label">← Previous</span><span>Autonomous RC Car</span></a>
-        <a href="../pix_e/pix_e.html"><span class="label">Next →</span><span>Pix-E</span></a>
+        <a href="../autonomous_car/autonomous_car.html"><span class="label">← Previous</span><span>Custom RC Robot Car</span></a>
+        <a href="../pix_e/pix_e.html"><span class="label">Next →</span><span>Smart Photo Cleaner</span></a>
       </nav>
     </div>
   </main>

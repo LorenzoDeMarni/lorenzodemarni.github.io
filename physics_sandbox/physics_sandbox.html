@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2D Physics Sandbox · Lorenzo DeMarni</title>
-  <meta name="description" content="A team-built Qt desktop app with four physics simulations for teaching: projectile motion, a pendulum, a basketball shot and colliding balls.">
+  <meta name="description" content="A desktop app that teaches physics by letting students experiment. Our team of five built four interactive simulations in C++ and Qt: projectile motion, a pendulum, a basketball shot and colliding balls.">
   <meta property="og:title" content="2D Physics Sandbox · Lorenzo DeMarni">
-  <meta property="og:description" content="A team-built Qt desktop app with four physics simulations for teaching: projectile motion, a pendulum, a basketball shot and colliding balls.">
+  <meta property="og:description" content="A desktop app that teaches physics by letting students experiment. Our team of five built four interactive simulations in C++ and Qt: projectile motion, a pendulum, a basketball shot and colliding balls.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/physics_sandbox/physics_sandbox.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/physics_sandbox/pendulum.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,26 +30,45 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
+      <p class="label page-meta">Sep – Dec 2025</p>
       <h1>2D Physics Sandbox</h1>
-      <p class="lede">A team-built Qt desktop app with four physics simulations for teaching: projectile motion, a pendulum, a basketball shot and colliding balls.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Sep – Dec 2025</dd></div>
-        <div><dt>Team</dt><dd>5 students</dd></div>
-        <div><dt>Stack</dt><dd>C++ · Qt Quick</dd></div>
-      </dl>
+      <p class="lede">A desktop app that teaches physics by letting students experiment. Our team of five built four interactive simulations in C++ and Qt: projectile motion, a pendulum, a basketball shot and colliding balls.</p>
       <figure class="media">
-        <a href="pendulum.webp"><img src="pendulum.webp" alt="Pendulum simulation with energy bars and a target-speed challenge" loading="lazy" decoding="async" width="1184" height="791"></a>
-        <figcaption>Pendulum: live energy bars and a target-speed challenge.</figcaption>
+        <a href="pendulum.webp"><img src="pendulum.webp" alt="The pendulum simulation: energy bars on the left, the swinging pendulum in the middle, and a history of attempts on the right" loading="lazy" decoding="async" width="1184" height="791"></a>
+        <figcaption>The pendulum challenge: live energy bars, a target speed, and a history of attempts.</figcaption>
       </figure>
 
       <section>
-        <h2>How it works</h2>
+        <h2>Why it's useful</h2>
+        <p>Ideas like energy conservation are hard to picture from a diagram in a textbook. In a simulation, a student can change one thing (an angle, a speed, a starting height) and see what happens straight away.</p>
+      </section>
+
+      <section>
+        <h2>The simulations</h2>
         <ul>
-          <li>A C++ simulation engine exposed to a QML interface and stepped every 16 ms with a fixed timestep.</li>
-          <li>Projectile: sliders for angle, speed and gravity, with the path traced and peak height and range shown.</li>
-          <li>Pendulum: kinetic and potential energy shown live, plus a challenge to release from the height that gives a target speed (v = √(2gh)), with a score and history.</li>
-          <li>A menu loads each simulation.</li>
+          <li><strong>Projectile motion.</strong> Sliders set the launch angle, the speed and even the strength of gravity. The path is traced as the projectile flies, with its peak height and range shown.</li>
+          <li><strong>Pendulum.</strong> Live bars show kinetic and potential energy trading places as it swings. In the challenge, students choose the release height that gives a target speed at the bottom, using v = √(2gh): to reach 4.5 m/s, they need 1.03 m. The app scores each attempt and keeps a history.</li>
+          <li><strong>Basketball.</strong> Projectile motion in a familiar setting: shooting a basketball.</li>
+          <li><strong>Collisions.</strong> Colliding balls that show how momentum passes from one ball to another.</li>
         </ul>
+        <figure class="media">
+          <a href="projectile-motion.webp"><img src="projectile-motion.webp" alt="The projectile simulation: sliders for angle, speed and gravity above a dashed curved flight path" loading="lazy" decoding="async" width="816" height="607"></a>
+          <figcaption>Projectile motion, with sliders for angle, speed and gravity, and the flight path traced.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>How it's built</h2>
+        <ul>
+          <li><strong>A C++ engine.</strong> The physics runs in a simulation engine written in C++.</li>
+          <li><strong>A Qt Quick interface.</strong> The controls and drawings are written in QML, Qt's language for interfaces. The engine is connected to QML, so the screen updates automatically whenever the physics changes.</li>
+          <li><strong>A fixed timestep.</strong> Every 16 ms, about 60 times a second, the engine moves the simulation forward by the same fixed step, so the physics behaves the same on any computer.</li>
+          <li><strong>One app, four simulations.</strong> A menu loads each simulation when it's picked.</li>
+        </ul>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>4</dt><dd>Interactive simulations</dd></div>
+          <div><dt>16 ms</dt><dd>Physics timestep (about 60 updates a second)</dd></div>
+        </dl>
       </section>
 
       <section>
@@ -57,19 +76,9 @@
         <p class="tools">C++, Qt, QML / Qt Quick</p>
       </section>
 
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <a href="projectile-motion.webp"><img src="projectile-motion.webp" alt="Projectile simulation with sliders and a traced trajectory" loading="lazy" decoding="async" width="816" height="607"></a>
-        <figcaption>Projectile motion with adjustable angle, speed and gravity.</figcaption>
-      </figure>
-      </div>
-      </section>
-
       <nav class="pager" aria-label="More">
         <a href="../ml_classifier/ml_classifier.html"><span class="label">← Previous</span><span>Walking vs. Jumping Classifier</span></a>
-        <a href="../smart_lockbox/lockbox.html"><span class="label">Next →</span><span>Smart Lock-Box Prototype</span></a>
+        <a href="../smart_lockbox/lockbox.html"><span class="label">Next →</span><span>Face-Recognition Package Lockbox</span></a>
       </nav>
     </div>
   </main>

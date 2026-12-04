@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Interview Prep · Lorenzo DeMarni</title>
-  <meta name="description" content="A web app for interview practice: upload your résumé, add the job details, and get interview questions tailored to both.">
-  <meta property="og:title" content="AI Interview Prep · Lorenzo DeMarni">
-  <meta property="og:description" content="A web app for interview practice: upload your résumé, add the job details, and get interview questions tailored to both.">
+  <title>AI Interview Question Generator · Lorenzo DeMarni</title>
+  <meta name="description" content="A web app for interview practice. Upload your résumé and paste in the job you&#x27;re applying for, and it writes interview questions tailored to both.">
+  <meta property="og:title" content="AI Interview Question Generator · Lorenzo DeMarni">
+  <meta property="og:description" content="A web app for interview practice. Upload your résumé and paste in the job you&#x27;re applying for, and it writes interview questions tailored to both.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/ai_interview/ai_interview.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/index/lorenzo-pic-thumb.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,35 +30,61 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>AI Interview Prep</h1>
-      <p class="lede">A web app for interview practice: upload your résumé, add the job details, and get interview questions tailored to both.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Jul – Aug 2024</dd></div>
-        <div><dt>Stack</dt><dd>React · Python · OpenAI API</dd></div>
-      </dl>
+      <p class="label page-meta">Jul – Aug 2024</p>
+      <h1>AI Interview Question Generator</h1>
+      <p class="lede">A web app for interview practice. Upload your résumé and paste in the job you're applying for, and it writes interview questions tailored to both.</p>
       <div class="links">
         <a class="btn" href="https://github.com/LorenzoDeMarni/AI_Interviewer">GitHub <span class="ext" aria-hidden="true">↗</span></a>
       </div>
+      <figure class="media">
+        <a href="app-form.webp"><img src="app-form.webp" alt="The app's form, filled in with an NVIDIA robotics software internship, its job description and a chosen résumé file" loading="lazy" decoding="async" width="1600" height="966"></a>
+        <figcaption>Enter the job and upload a résumé.</figcaption>
+      </figure>
+
+      <section>
+        <h2>Why it's useful</h2>
+        <p>Generic practice questions know nothing about you or the job you want. The best practice connects the two: for example, a question about a project on your résumé that matches what the role needs. This app writes those questions for you.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
+        <ol class="flow" aria-label="How a résumé becomes interview questions">
+          <li><span class="flow__step"><strong>Upload</strong>Résumé, job title, company and job description</span></li>
+          <li><span class="flow__step"><strong>Read</strong>Text pulled out of the PDF or Word file</span></li>
+          <li><span class="flow__step"><strong>Understand</strong>GPT turns the résumé into structured data</span></li>
+          <li><span class="flow__step"><strong>Write</strong>GPT writes questions from the résumé and the job</span></li>
+          <li><span class="flow__step"><strong>Show</strong>The questions appear in the app</span></li>
+        </ol>
+        <ul style="margin-top: 20px">
+          <li><strong>Upload.</strong> A React form takes the position, the company, the job description and a résumé as a PDF or Word file.</li>
+          <li><strong>Read the résumé.</strong> The Python backend pulls the text out of the file, using PyPDF2 for PDFs and python-docx for Word documents.</li>
+          <li><strong>Understand it.</strong> A first prompt asks GPT-3.5 to turn the résumé into structured data: skills, education, work experience and projects.</li>
+          <li><strong>Write the questions.</strong> A second prompt combines that structured résumé with the job details and asks for interview questions tailored to both.</li>
+          <li><strong>Show them.</strong> The questions come back to the React app as a numbered list, ready to practise with.</li>
+        </ul>
+        <figure class="media" style="max-width: 460px; margin-inline: auto">
+          <a href="app-questions.webp"><img src="app-questions.webp" alt="Eleven interview questions for an NVIDIA robotics internship: common opening and behavioural questions, two about the sample résumé, and technical questions about the role" loading="lazy" decoding="async" width="1000" height="1314"></a>
+          <figcaption>Questions for a sample résumé and an NVIDIA robotics internship, made in demo mode.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Design choices</h2>
         <ul>
-          <li>React front end with a form for the position, company, job description and résumé.</li>
-          <li>Python back end reads the résumé from PDF or Word and has the OpenAI API pull out the key points.</li>
-          <li>A second prompt combines the résumé summary and the job details into tailored interview questions.</li>
+          <li><strong>Two prompts instead of one.</strong> Splitting the work keeps each prompt simple: the first only has to read a résumé, and the second works from clean, structured data instead of messy text copied out of a PDF.</li>
+          <li><strong>A demo mode.</strong> Without an OpenAI API key, the app still reads the résumé and builds a sample interview from common interview questions: two about the résumé, technical questions matched to the type of role, and standard opening and behavioural questions. Anyone can try it for free.</li>
+          <li><strong>An asynchronous backend.</strong> The server uses Quart, an asynchronous version of Flask, so waiting for OpenAI's reply doesn't hold up the server.</li>
         </ul>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">Python, OpenAI API, React</p>
+        <p class="tools">React, Python, Quart, OpenAI API (GPT-3.5 Turbo), PyPDF2, python-docx</p>
       </section>
 
-      <p class="note todo">To do: Add a screenshot of the app.</p>
-
       <nav class="pager" aria-label="More">
-        <a href="../smart_lockbox/lockbox.html"><span class="label">← Previous</span><span>Smart Lock-Box Prototype</span></a>
-        <a href="../amazon_scout/amazon_scout.html"><span class="label">Next →</span><span>Amazon Scout CAD Model</span></a>
+        <a href="../smart_lockbox/lockbox.html"><span class="label">← Previous</span><span>Face-Recognition Package Lockbox</span></a>
+        <a href="../amazon_scout/amazon_scout.html"><span class="label">Next →</span><span>Amazon Delivery Robot CAD Model</span></a>
       </nav>
     </div>
   </main>

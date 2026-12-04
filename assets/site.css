@@ -120,6 +120,10 @@ p { margin: 0; }
 }
 .btn:hover { background: var(--surface-2); border-color: rgba(255, 255, 255, 0.28); }
 .btn .ext { color: var(--text-3); font-size: 12px; }
+/* The main action on a page (e.g. a live demo): filled with the site's green accent. */
+.btn--primary { background: var(--live); border-color: var(--live); color: #04140d; font-weight: 600; }
+.btn--primary:hover { background: #5ee0ae; border-color: #5ee0ae; }
+.btn--primary .ext { color: rgba(4, 20, 13, 0.65); }
 
 @media (min-width: 640px) {
   .intro { padding: 88px 0 16px; }
@@ -321,6 +325,7 @@ p { margin: 0; }
 .job-gallery figure { margin: 0; align-self: start; }
 .job-gallery figcaption { font-size: 13px; line-height: 1.5; }
 .job-gallery img { display: block; }
+.job-gallery video { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 .job-gallery .photo-todo { aspect-ratio: 16 / 9; border-radius: var(--radius); }
 /* "More photos coming" beside real photos: a slim bar on phones, the photo's height on desktop. */
 .job-gallery a ~ .photo-todo { aspect-ratio: auto; padding: 14px; }
@@ -331,7 +336,10 @@ p { margin: 0; }
   .job-gallery > * { flex: var(--ar, 1.6) 1 0; min-width: 0; }
   .job-gallery > :only-child { flex: 0 1 calc(50% - 5px); }
   .job-gallery a ~ .photo-todo { align-self: stretch; }
+  .job-gallery > .wide, .job-gallery > .wide:only-child { flex: 1 1 100%; }
 }
+/* Each .job-gallery is one row of photos; consecutive rows sit closer together. */
+.job-gallery + .job-gallery { margin-top: 10px; }
 
 /* ---------- Project cards ---------- */
 
@@ -389,13 +397,27 @@ p { margin: 0; }
 .skills { display: grid; gap: 28px; }
 .skills h3 { font-size: 15px; color: var(--text-2); font-weight: 500; margin-bottom: 8px; }
 .skills ul { list-style: none; margin: 0; padding: 0; }
+/* Phones and small tablets: each group is a block of wrapping chips (a 34-row list was too long).
+   Desktop: three columns of rows. */
+.skills { gap: 22px; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 6px; }
 .skills li {
-  display: flex; justify-content: space-between; gap: 12px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  padding: 4px 11px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px; line-height: 1.45;
+  color: var(--text);
 }
-@media (min-width: 760px) { .skills { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+@media (min-width: 760px) {
+  .skills { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .skills ul { display: block; }
+  .skills li {
+    padding: 7px 0;
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    background: none;
+    font-size: 15px;
+  }
+}
 
 /* ---------- Contact + footer ---------- */
 
@@ -415,6 +437,7 @@ p { margin: 0; }
 .page { padding: 28px 0 0; }
 .back { display: inline-block; color: var(--text-3); text-decoration: none; font-size: 14px; margin-bottom: 20px; }
 .back:hover { color: var(--text); }
+.page-meta { margin: 0 0 6px; }
 .page h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
 .page .lede { font-size: 1.125rem; color: var(--text-2); margin-top: 10px; }
 
@@ -507,3 +530,11 @@ figcaption { color: var(--text-3); font-size: 14px; margin-top: 8px; }
   background: var(--live);
   vertical-align: 1px;
 }
+
+/* Numbered steps in an even grid (one row on desktop, wrapping on phones), for projects without a screenshot. */
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.flow li { display: block; }
+.page .flow li + li { margin-top: 0; }
+.flow__step { display: block; height: 100%; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.flow__step strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 3px; }
+.flow__step strong::before { counter-increment: step; content: counter(step) ". "; color: var(--text-3); font-family: var(--mono); font-weight: 500; }

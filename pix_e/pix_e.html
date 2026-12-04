@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pix-E · Lorenzo DeMarni</title>
-  <meta name="description" content="A mobile app for clearing out a camera roll: go through your photos month by month and swipe to keep or delete.">
-  <meta property="og:title" content="Pix-E · Lorenzo DeMarni">
-  <meta property="og:description" content="A mobile app for clearing out a camera roll: go through your photos month by month and swipe to keep or delete.">
+  <title>Smart Photo Cleaner · Lorenzo DeMarni</title>
+  <meta name="description" content="Pix-E is a phone app that cleans up your camera roll. It finds blurry shots, duplicates, bad lighting and other clutter, sorts them into smart albums, and lets you review it all before anything is deleted. All the analysis runs on the phone, so your photos never leave it.">
+  <meta property="og:title" content="Smart Photo Cleaner · Lorenzo DeMarni">
+  <meta property="og:description" content="Pix-E is a phone app that cleans up your camera roll. It finds blurry shots, duplicates, bad lighting and other clutter, sorts them into smart albums, and lets you review it all before anything is deleted. All the analysis runs on the phone, so your photos never leave it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/pix_e/pix_e.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/pix_e/demo-poster.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,38 +30,69 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Pix-E</h1>
-      <p class="lede">A mobile app for clearing out a camera roll: go through your photos month by month and swipe to keep or delete.</p>
-      <dl class="facts">
-        <div><dt>Status</dt><dd>In progress</dd></div>
-        <div><dt>Stack</dt><dd>React Native · TypeScript · Expo</dd></div>
-      </dl>
-      <figure class="media">
-        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Screen recording of Pix-E sorting photos by swiping"></video>
-        <figcaption>Sorting a month of photos.</figcaption>
+      <p class="label page-meta">Feb 2026 – Present</p>
+      <h1>Smart Photo Cleaner</h1>
+      <p class="lede">Pix-E is a phone app that cleans up your camera roll. It finds blurry shots, duplicates, bad lighting and other clutter, sorts them into smart albums, and lets you review it all before anything is deleted. All the analysis runs on the phone, so your photos never leave it.</p>
+      <figure class="media" style="max-width: 340px; margin-inline: auto">
+        <video src="demo.mp4" poster="demo-poster.webp" width="540" height="980" muted playsinline controls autoplay loop preload="auto" aria-label="Screen recording of the app: photos from March 2023 are swiped right to keep or left to delete"></video>
+        <figcaption>Swipe mode: right to keep, left to delete, one month at a time.</figcaption>
       </figure>
 
       <section>
-        <h2>What works now</h2>
-        <ul>
-          <li>Photos grouped by month, with progress through each month.</li>
-          <li>Swipe to keep or delete; deleted photos wait in a trash you can review.</li>
-          <li>Favourite a photo or add it to an album from the same screen.</li>
+        <h2>Why it's useful</h2>
+        <p>Most camera rolls are full of photos nobody wants: blurry shots, five near-copies of the same moment, old screenshots and accidental pocket shots. Finding them by hand means scrolling through thousands of photos. Pix-E finds them for you and groups them, so you can review and clear them together.</p>
+      </section>
+
+      <section>
+        <h2>How a cleanup works</h2>
+        <ol class="flow" aria-label="How a cleanup works">
+          <li><span class="flow__step"><strong>Scan</strong>The phone analyzes every photo</span></li>
+          <li><span class="flow__step"><strong>Sort</strong>Clutter lands in smart albums</span></li>
+          <li><span class="flow__step"><strong>Pick</strong>The sharpest of each group is kept</span></li>
+          <li><span class="flow__step"><strong>Review</strong>Flagged photos wait in a queue</span></li>
+          <li><span class="flow__step"><strong>Delete</strong>Only what you confirm</span></li>
+        </ol>
+        <ul style="margin-top: 20px">
+          <li><strong>13 smart albums.</strong> Blurry photos, duplicates, similar shots, bad exposure, accidental shots, receipts and documents, screenshots, screen recordings, and videos that are large, short, accidental, similar or duplicated.</li>
+          <li><strong>The best shot stays.</strong> In each group of similar photos, the sharpest one is marked as the keeper, so you can clear the rest in one go.</li>
+          <li><strong>Nothing is deleted by surprise.</strong> Every suggestion shows why it was flagged, and nothing is deleted until you confirm it in the review queue. Your choices can be undone.</li>
+          <li><strong>Swipe mode.</strong> For a quick sort, go through your photos month by month: swipe right to keep, left to delete.</li>
         </ul>
       </section>
 
       <section>
-        <h2>Next</h2>
-        <p>Suggestions to speed things up: flag blurry shots with OpenCV, group near-duplicates, and sort photos into albums with an on-device TensorFlow Lite model.</p>
+        <h2>How it works</h2>
+        <p>The analysis runs in a native iOS module written in Objective-C, which handles pixel work much faster than the app's JavaScript could. Each kind of clutter has its own check:</p>
+        <ul>
+          <li><strong>Blur.</strong> Sharp photos have crisp edges; blurry ones don't. The app measures edge strength with a Laplacian filter, one small 32-pixel tile at a time. Tiles with almost no texture, such as clear sky, walls or water, are skipped, so a smooth sunset isn't mistaken for a blurry shot.</li>
+          <li><strong>Duplicates.</strong> Each photo gets a fingerprint computed from its pixels, and matching fingerprints mark exact copies. Similar shots are grouped by when they were taken: within 5 seconds counts as a burst, and within a minute as the same scene.</li>
+          <li><strong>Exposure.</strong> Brightness statistics flag photos that are too dark or too bright.</li>
+          <li><strong>Receipts and documents.</strong> These are spotted by their shape and by large areas of bright white paper.</li>
+          <li><strong>A local index.</strong> Results are saved in an on-device SQLite database, so the library doesn't have to be analyzed again every time the app opens.</li>
+        </ul>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>13</dt><dd>Smart albums</dd></div>
+          <div><dt>0</dt><dd>Photos uploaded</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Privacy</h2>
+        <p>Your photos never leave the phone. Every check above runs on the device itself, with no uploads and no cloud processing. That matters for an app that needs access to your entire photo library.</p>
+      </section>
+
+      <section>
+        <h2>On-device AI</h2>
+        <p>Pix-E can also run AI models directly on the phone, using PyTorch's ExecuTorch runtime with the XNNPACK backend to run them quickly on the phone's CPU. As a first test, a YOLOv11 object detector, exported to ExecuTorch's .pte format, runs on-device. The next step is putting on-device models to work in the smart albums.</p>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">React Native, TypeScript, Expo</p>
+        <p class="tools">React Native, TypeScript, Expo, Objective-C, SQLite, ExecuTorch, YOLOv11, Supabase (accounts), RevenueCat (subscriptions)</p>
       </section>
 
       <nav class="pager" aria-label="More">
-        <a href="../omni_label/omni_label.html"><span class="label">← Previous</span><span>Omni-Label</span></a>
+        <a href="../omni_label/omni_label.html"><span class="label">← Previous</span><span>Image Labelling &amp; YOLO Training App</span></a>
         <a href="../ac_dc_supply/ac_dc_supply.html"><span class="label">Next →</span><span>12 V AC-DC Power Supply</span></a>
       </nav>
     </div>

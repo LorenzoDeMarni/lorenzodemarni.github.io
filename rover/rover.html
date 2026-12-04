@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rover Traction Upgrade · Lorenzo DeMarni</title>
-  <meta name="description" content="A five-person team project with the Canadian Space Agency: modify a small rover so it can climb steeper, looser slopes while staying inside the CSA&#x27;s size, weight and electronics limits.">
+  <meta name="description" content="A small test rover could only climb a 22° sand slope. Working with the Canadian Space Agency, our team of five redesigned its wheels and drivetrain so that it climbs 38°, without breaking the CSA&#x27;s limits on size, weight and electronics.">
   <meta property="og:title" content="Rover Traction Upgrade · Lorenzo DeMarni">
-  <meta property="og:description" content="A five-person team project with the Canadian Space Agency: modify a small rover so it can climb steeper, looser slopes while staying inside the CSA&#x27;s size, weight and electronics limits.">
+  <meta property="og:description" content="A small test rover could only climb a 22° sand slope. Working with the Canadian Space Agency, our team of five redesigned its wheels and drivetrain so that it climbs 38°, without breaking the CSA&#x27;s limits on size, weight and electronics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/rover/rover.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/rover/roverpic1.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,81 +30,88 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
+      <p class="label page-meta">Apr 2024 · Canadian Space Agency</p>
       <h1>Rover Traction Upgrade</h1>
-      <p class="lede">A five-person team project with the Canadian Space Agency: modify a small rover so it can climb steeper, looser slopes while staying inside the CSA's size, weight and electronics limits.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>April 2024</dd></div>
-        <div><dt>Team</dt><dd>5 students</dd></div>
-        <div><dt>Partner</dt><dd>Canadian Space Agency</dd></div>
-      </dl>
+      <p class="lede">A small test rover could only climb a 22° sand slope. Working with the Canadian Space Agency, our team of five redesigned its wheels and drivetrain so that it climbs 38°, without breaking the CSA's limits on size, weight and electronics.</p>
       <figure class="media">
-        <a href="roverpic1.webp"><img src="roverpic1.webp" alt="The baseline white rover next to the modified rover" loading="lazy" decoding="async" width="805" height="273"></a>
-        <figcaption>Before and after: the baseline rover and our modified version.</figcaption>
+        <a href="roverpic1.webp"><img src="roverpic1.webp" alt="The original white rover next to our modified purple and blue rover" loading="lazy" decoding="async" width="805" height="273"></a>
+        <figcaption>Before and after: the original rover (left) and our modified version (right).</figcaption>
       </figure>
+
+      <section>
+        <h2>The challenge</h2>
+        <p>Loose, sandy slopes are one of the hardest things for a planetary rover to cross. Instead of gripping, the wheels dig in and spin. The Canadian Space Agency challenged our team to make a small rover climb steeper, looser slopes of simulated lunar terrain.</p>
+        <p>The catch was that every change had to fit inside the CSA's limits on size, weight and electronics.</p>
+      </section>
 
       <section>
         <h2>What we changed</h2>
         <ul>
-          <li><strong>Wheel-legs:</strong> motor-driven spoked rings on the axles that bite into loose ground.</li>
-          <li><strong>Wider wheels</strong> with a larger diameter and deep grousers.</li>
-          <li><strong>Longer chassis</strong> with four-wheel drive.</li>
-          <li>Designed in SOLIDWORKS and checked with a motion study before building.</li>
+          <li><strong>Wheel-legs.</strong> Motor-driven spoked rings on the axles. As they turn, the spokes dig into loose ground and push the rover forward, like paddles.</li>
+          <li><strong>Bigger wheels with deep grousers.</strong> The new wheels are wider and larger, with deep ridges (grousers) that grip sand instead of sliding on it.</li>
+          <li><strong>A longer chassis with four-wheel drive.</strong> The body is longer, and the motors drive all four wheels.</li>
+          <li><strong>Designed in CAD first.</strong> Every part was modelled in SOLIDWORKS and checked with a motion study before we built it.</li>
         </ul>
         <div class="gallery two">
           <figure class="media">
             <a href="wheels.webp"><img src="wheels.webp" alt="SOLIDWORKS render of the new wheel with deep grousers" loading="lazy" decoding="async" width="675" height="540"></a>
-            <figcaption>New wheel: wider and larger, with deep grousers.</figcaption>
+            <figcaption>The new wheel: wider and larger, with deep grousers.</figcaption>
           </figure>
           <figure class="media">
             <a href="legs.webp"><img src="legs.webp" alt="SOLIDWORKS render of the spoked wheel-leg" loading="lazy" decoding="async" width="675" height="540"></a>
-            <figcaption>Wheel-leg: a spoked ring that bites into loose ground.</figcaption>
+            <figcaption>The wheel-leg: a spoked ring that digs into loose ground.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <figure class="media">
+        <a href="inside-before-after.webp"><img src="inside-before-after.webp" alt="Inside the rover, before and after: the original circuit board and switch on the left, and the rebuilt drive with its battery and motor on the right" loading="lazy" decoding="async" width="870" height="338"></a>
+        <figcaption>Inside, before and after: the original electronics (left) and the rebuilt drive (right).</figcaption>
+      </figure>
+
+      <section>
+        <h2>Testing</h2>
+        <p>We tested both rovers on a sand slope. The original rover could climb 22°. The modified rover climbed 38°, a 73% larger climb angle.</p>
+        <figure class="media" style="max-width: 420px; margin-inline: auto">
+          <video src="operation.mp4" poster="operation-poster.webp" width="1080" height="1080" muted playsinline controls autoplay loop preload="auto" aria-label="The modified rover climbing a sand slope"></video>
+          <figcaption>A test run on the sand slope.</figcaption>
+        </figure>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>22° → 38°</dt><dd>Steepest sand slope climbed, before and after</dd></div>
+          <div><dt>73%</dt><dd>Larger climb angle than the original rover</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>From CAD to build</h2>
+        <p>Before building anything, we checked the design in a SOLIDWORKS motion study: the wheels, the wheel-legs and the drivetrain all moving together.</p>
+        <figure class="media">
+          <video src="motion-study.mp4" poster="motion-study-poster.webp" width="1280" height="548" muted playsinline controls autoplay loop preload="metadata" aria-label="SOLIDWORKS motion study of the final rover design"></video>
+          <figcaption>Motion study of the final design.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="roverside.webp"><img src="roverside.webp" alt="SOLIDWORKS close-up of the final design: the body, drive gear and grousered wheels" loading="lazy" decoding="async" width="675" height="540"></a>
+          <figcaption>A close-up of the final design: the drive gear between the grousered wheels.</figcaption>
+        </figure>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="roverinternal.webp"><img src="roverinternal.webp" alt="Inside the SOLIDWORKS model: the drivetrain gears and axles" loading="lazy" decoding="async" width="675" height="540"></a>
+            <figcaption>The drivetrain in CAD.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="internal.webp"><img src="internal.webp" alt="Inside the finished rover: switch, controller board, battery and motor" loading="lazy" decoding="async" width="1600" height="2133"></a>
+            <figcaption>The drivetrain as built.</figcaption>
           </figure>
         </div>
       </section>
 
       <section>
-        <h2>Results</h2>
-        <dl class="stats">
-          <div><dt>22° → 38°</dt><dd>Steepest sand slope climbed, before → after</dd></div>
-          <div><dt>~73%</dt><dd>Steeper slope than the baseline</dd></div>
-        </dl>
-      </section>
-
-      <section>
         <h2>Tools</h2>
-        <p class="tools">SOLIDWORKS (CAD and Motion Study)</p>
-      </section>
-
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <video src="operation.mp4" poster="operation-poster.webp" width="1080" height="1080" muted playsinline controls autoplay loop preload="auto" aria-label="The modified rover climbing a sand slope"></video>
-        <figcaption>Test run on a sand slope.</figcaption>
-      </figure>
-      <figure class="media">
-        <video src="motion-study.mp4" poster="motion-study-poster.webp" width="1280" height="548" muted playsinline controls autoplay loop preload="metadata" aria-label="SOLIDWORKS motion study of the final rover design"></video>
-        <figcaption>Motion study of the final design in SOLIDWORKS.</figcaption>
-      </figure>
-      <div class="gallery two">
-        <figure class="media">
-          <a href="roverside.webp"><img src="roverside.webp" alt="SOLIDWORKS render of the final design" loading="lazy" decoding="async" width="675" height="540"></a>
-          <figcaption>Final design in SOLIDWORKS.</figcaption>
-        </figure>
-        <figure class="media">
-          <a href="roverinternal.webp"><img src="roverinternal.webp" alt="Inside the SOLIDWORKS model: the drivetrain gears and axles" loading="lazy" decoding="async" width="675" height="540"></a>
-          <figcaption>Inside the CAD model: the drivetrain.</figcaption>
-        </figure>
-      </div>
-      <figure class="media">
-        <a href="internal.webp"><img src="internal.webp" alt="Inside the rover: switch, controller board, battery and motor" loading="lazy" decoding="async" width="1600" height="2133"></a>
-        <figcaption>Inside the build.</figcaption>
-      </figure>
-      </div>
+        <p class="tools">SOLIDWORKS (CAD and motion study)</p>
       </section>
 
       <nav class="pager" aria-label="More">
-        <a href="../amazon_scout/amazon_scout.html"><span class="label">← Previous</span><span>Amazon Scout CAD Model</span></a>
+        <a href="../amazon_scout/amazon_scout.html"><span class="label">← Previous</span><span>Amazon Delivery Robot CAD Model</span></a>
         <a href="../pacman/pacman.html"><span class="label">Next →</span><span>Pacman in C</span></a>
       </nav>
     </div>

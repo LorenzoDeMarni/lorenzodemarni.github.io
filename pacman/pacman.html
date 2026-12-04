@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pacman in C · Lorenzo DeMarni</title>
-  <meta name="description" content="A turn-based Pacman for the terminal, written in C: eat every dot while two ghosts hunt you down.">
+  <meta name="description" content="Pacman rebuilt in C for the terminal. Eat every dot in the maze before one of the two ghosts catches you. They chase you whenever they can see you.">
   <meta property="og:title" content="Pacman in C · Lorenzo DeMarni">
-  <meta property="og:description" content="A turn-based Pacman for the terminal, written in C: eat every dot while two ghosts hunt you down.">
+  <meta property="og:description" content="Pacman rebuilt in C for the terminal. Eat every dot in the maze before one of the two ghosts catches you. They chase you whenever they can see you.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/pacman/pacman.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/pacman/demo-poster.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,35 +30,45 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
+      <p class="label page-meta">Dec 2023 · Queen's APSC 142</p>
       <h1>Pacman in C</h1>
-      <p class="lede">A turn-based Pacman for the terminal, written in C: eat every dot while two ghosts hunt you down.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Dec 2023</dd></div>
-        <div><dt>Language</dt><dd>C</dd></div>
-      </dl>
+      <p class="lede">Pacman rebuilt in C for the terminal. Eat every dot in the maze before one of the two ghosts catches you. They chase you whenever they can see you.</p>
       <figure class="media">
-        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Playing the game in a terminal"></video>
+        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Playing Pacman in the terminal: Pacman moves through the maze while two ghosts move"></video>
         <figcaption>Playing in the terminal.</figcaption>
       </figure>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>The maze loads from a text file into memory.</li>
-          <li>A separate dot map keeps ghosts from erasing pellets as they pass.</li>
-          <li>Each ghost looks along its row and column. If it can see Pacman with no wall in between, it moves toward him; otherwise it moves at random.</li>
-          <li>Every player move advances the ghosts, then the game checks for a win or a loss.</li>
+          <li><strong>The maze.</strong> The map loads from a text file into memory (W is a wall, a dot is a pellet, P is Pacman and G is a ghost), so a new maze needs no code changes.</li>
+          <li><strong>Turn by turn.</strong> Each key press moves Pacman one square. Then both ghosts move, and the game checks whether you've won (every dot eaten) or lost (a ghost caught you).</li>
+          <li><strong>Ghost AI.</strong> Each ghost looks along its row and its column. If it can see Pacman with no wall in between, it moves toward him; otherwise it moves in a random open direction.</li>
+          <li><strong>Dots stay put.</strong> A separate dot map remembers where the pellets are, so a ghost passing over a dot doesn't erase it.</li>
         </ul>
+        <figure class="media" style="max-width: 320px; margin-inline: auto">
+          <a href="maze.webp"><img src="maze.webp" alt="The maze in the terminal: walls drawn as W, pellets as dots, Pacman as P and two ghosts as G, with an &quot;Enter a move&quot; prompt" loading="lazy" decoding="async" width="215" height="202" style="image-rendering: auto"></a>
+          <figcaption>The maze in the terminal: W for walls, dots for pellets, P for Pacman and G for the ghosts.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Testing</h2>
+        <p>The game logic, written on top of the course's starter code, is covered by unit tests using the doctest framework: loading the map, detecting walls, moving, line of sight, and the win and loss checks. The project builds with CMake.</p>
+        <dl class="stats" style="margin-top: 16px">
+          <div><dt>2</dt><dd>Ghosts that chase by line of sight</dd></div>
+          <div><dt>6</dt><dd>Unit test cases for the map and game logic</dd></div>
+        </dl>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">C</p>
+        <p class="tools">C, CMake, doctest</p>
       </section>
 
       <nav class="pager" aria-label="More">
         <a href="../rover/rover.html"><span class="label">← Previous</span><span>Rover Traction Upgrade</span></a>
-        <a href="../dispenser/dispenser.html"><span class="label">Next →</span><span>Automated Dispenser</span></a>
+        <a href="../dispenser/dispenser.html"><span class="label">Next →</span><span>Automated Test-Tube Dispenser</span></a>
       </nav>
     </div>
   </main>

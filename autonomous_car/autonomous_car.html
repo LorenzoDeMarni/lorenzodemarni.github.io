@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Autonomous RC Car · Lorenzo DeMarni</title>
-  <meta name="description" content="An RC car driven by a Raspberry Pi 4, with an Arduino Uno handling the motors, steering and distance sensor.">
-  <meta property="og:title" content="Autonomous RC Car · Lorenzo DeMarni">
-  <meta property="og:description" content="An RC car driven by a Raspberry Pi 4, with an Arduino Uno handling the motors, steering and distance sensor.">
+  <title>Custom RC Robot Car · Lorenzo DeMarni</title>
+  <meta name="description" content="A small robot car I built myself, with a 3D-printed chassis, a Raspberry Pi 4 and an Arduino sharing the work, and safety systems that stop it if anything goes wrong. You drive it from a laptop keyboard over Wi-Fi.">
+  <meta property="og:title" content="Custom RC Robot Car · Lorenzo DeMarni">
+  <meta property="og:description" content="A small robot car I built myself, with a 3D-printed chassis, a Raspberry Pi 4 and an Arduino sharing the work, and safety systems that stop it if anything goes wrong. You drive it from a laptop keyboard over Wi-Fi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/autonomous_car/autonomous_car.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/index/lorenzo-pic-thumb.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,33 +30,85 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Autonomous RC Car</h1>
-      <p class="lede">An RC car driven by a Raspberry Pi 4, with an Arduino Uno handling the motors, steering and distance sensor.</p>
-      <dl class="facts">
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Status</dt><dd>In progress</dd></div>
-      </dl>
+      <p class="label page-meta">2025</p>
+      <h1>Custom RC Robot Car</h1>
+      <p class="lede">A small robot car I built myself, with a 3D-printed chassis, a Raspberry Pi 4 and an Arduino sharing the work, and safety systems that stop it if anything goes wrong. You drive it from a laptop keyboard over Wi-Fi.</p>
+
+      <div class="gallery two">
+        <figure class="media">
+          <video src="driving.mp4" poster="driving-poster.webp" width="720" height="1280" muted playsinline controls autoplay loop preload="metadata" aria-label="The RC car driving across a wooden floor"></video>
+          <figcaption>A test drive.</figcaption>
+        </figure>
+        <figure class="media">
+          <a href="closeup.webp"><img src="closeup.webp" alt="The RC car up close: a webcam on top, an ultrasonic sensor at the front and the Raspberry Pi and wiring on the chassis" loading="lazy" decoding="async" width="1200" height="1600"></a>
+          <figcaption>The webcam and the ultrasonic sensor sit on a mount I designed.</figcaption>
+        </figure>
+      </div>
+
+      <section>
+        <h2>Why build it</h2>
+        <p>A self-driving car needs a solid base first: one that drives smoothly, reads its sensors reliably and stops safely when something fails. This car is that base. For now, you drive it by remote control. An autonomy add-on, built on top of it as a separate project, is in the works.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>The Pi sends short serial commands to the Arduino: forward, reverse, per-motor speed, steer, stop and read distance.</li>
-          <li>The Arduino drives two DC motors through a TB6612 driver, a steering servo and an HC-SR04 ultrasonic sensor.</li>
-          <li>Failsafes: the motors stop if no command arrives for 600 ms, and a hardware watchdog reboots the Arduino if it hangs.</li>
-          <li>Python on the Pi for keyboard driving and scripted modes such as stopping for obstacles.</li>
+          <li><strong>Two computers, two jobs.</strong> The Raspberry Pi 4 is the brain: it runs the Python control code, and the USB webcam plugs into it. The Arduino Uno handles the hardware in real time: two DC motors through a TB6612 motor driver, a steering servo and an HC-SR04 ultrasonic distance sensor.</li>
+          <li><strong>A simple command language.</strong> The Pi talks to the Arduino over a USB cable using short text commands. For example, "F 180" means drive forward at speed 180 out of 255, "S 60" means steer left, "U" asks for the distance to the nearest object, and "X" means stop.</li>
+          <li><strong>Driving from a keyboard.</strong> On a laptop connected to the Pi over Wi-Fi, W and S drive forward and backward, A and D steer, the space bar stops, and plus and minus change the speed. The wheels straighten again when you let go of A or D.</li>
+          <li><strong>Smooth starts.</strong> The speed ramps up gradually instead of jumping to full power, which limits the surge of current when the motors start. It skips the lowest speeds, where the motors are too weak to turn the wheels, and changing direction always passes through a stop first.</li>
         </ul>
       </section>
 
       <section>
-        <h2>Tools</h2>
-        <p class="tools">Python, Arduino C++, Raspberry Pi 4, Arduino Uno, TB6612, HC-SR04</p>
+        <h2>Safety systems</h2>
+        <p>The worst thing a robot car can do is keep driving after its controller fails. Four separate safeguards each cover a different way that can happen:</p>
+        <ul>
+          <li><strong>The Pi goes quiet.</strong> While the car is moving, the Pi sends the Arduino a short "keep-alive" signal about five times a second. If the Arduino hears nothing for 600 ms (because the Pi's program crashed or froze, or the USB cable came loose), it stops the motors on its own.</li>
+          <li><strong>The remote session ends.</strong> If the connection from the laptop closes, the driving program stops the car before it quits.</li>
+          <li><strong>The Arduino freezes.</strong> A hardware watchdog timer reboots the Arduino if its main loop stalls for half a second, and it always restarts with the motors off.</li>
+          <li><strong>The power dips.</strong> The Arduino sends "READY" every time it starts up. If the Pi sees that message unexpectedly, it knows the Arduino has rebooted, so it stops the car and warns the driver instead of carrying on.</li>
+        </ul>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>600 ms</dt><dd>Of silence before the motors stop on their own</dd></div>
+          <div><dt>500 ms</dt><dd>Before a frozen Arduino is rebooted</dd></div>
+        </dl>
       </section>
 
-      <p class="note todo">To do: Add a photo or short video of the car.</p>
+      <section>
+        <h2>Built and tested</h2>
+        <p>I 3D-printed the chassis, then designed my own sensor mount and other parts to fit the components. The 7.4 V LiPo battery powers the motors, while the Pi has its own separate supply, which keeps motor noise and voltage dips away from it.</p>
+        <p>Three test scripts check the car before it touches the floor:</p>
+        <ul>
+          <li><strong>A guided hardware check.</strong> With the car on a block and its wheels in the air, the script tests every part in turn. It pings the Arduino, checks that the distance readings are steady and follow your hand, sweeps the steering, spins each wheel both ways, and then goes silent on purpose to prove the failsafe stops the motors. After each step, it asks what you saw and records a pass or a fail.</li>
+          <li><strong>A power test.</strong> It runs the motors at rising speeds and watches for an unexpected "READY". That tells apart two problems that look the same from the outside: a power dip that reset the Arduino, and a motor driver cutting out.</li>
+          <li><strong>A wiring test.</strong> It temporarily loads a special test firmware, checks the motor driver's connections for shorts and loose wires, steps through each pin one at a time, and then puts the normal firmware back.</li>
+        </ul>
+        <div class="gallery two" style="margin-top: 24px">
+          <figure class="media">
+            <a href="desk-setup.webp"><img src="desk-setup.webp" alt="A desk lit by a lamp at night, with a laptop, a monitor, tools and the half-built car" loading="lazy" decoding="async" width="1200" height="1600"></a>
+            <figcaption>The workbench during the build.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="detection.webp"><img src="detection.webp" alt="The car on a desk in front of a monitor showing its webcam feed, with a green detection box around a face" loading="lazy" decoding="async" width="1200" height="1600"></a>
+            <figcaption>Testing a detection model on the car's webcam feed.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>What's next</h2>
+        <p>The next step is an autonomy add-on that uses the webcam and the ultrasonic sensor to let the car drive itself. It will be its own project, with this car as the platform.</p>
+      </section>
+
+      <section>
+        <h2>Tools</h2>
+        <p class="tools">Python, PySerial, Arduino (C++), arduino-cli, Raspberry Pi 4, Arduino Uno, TB6612 motor driver, HC-SR04, USB webcam, 3D printing</p>
+      </section>
 
       <nav class="pager" aria-label="More">
-        <a href="../mars_scout/mars_scout.html"><span class="label">← Previous</span><span>Mars Scout</span></a>
-        <a href="../omni_label/omni_label.html"><span class="label">Next →</span><span>Omni-Label</span></a>
+        <a href="../mars_scout/mars_scout.html"><span class="label">← Previous</span><span>Intelligent Mars Route Planner</span></a>
+        <a href="../omni_label/omni_label.html"><span class="label">Next →</span><span>Image Labelling &amp; YOLO Training App</span></a>
       </nav>
     </div>
   </main>

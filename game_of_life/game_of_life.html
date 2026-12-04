@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conway&#x27;s Game of Life · Lorenzo DeMarni</title>
-  <meta name="description" content="Conway&#x27;s Game of Life in C++ with FLTK: an 80 × 80 grid you can draw on, then run to watch the patterns evolve.">
-  <meta property="og:title" content="Conway&#x27;s Game of Life · Lorenzo DeMarni">
-  <meta property="og:description" content="Conway&#x27;s Game of Life in C++ with FLTK: an 80 × 80 grid you can draw on, then run to watch the patterns evolve.">
+  <title>Conway&#x27;s Game of Life in C++ · Lorenzo DeMarni</title>
+  <meta name="description" content="An interactive version of Conway&#x27;s Game of Life, built in C++ with the FLTK graphics library. Draw a pattern on the grid, press start, and watch it grow, move and die out.">
+  <meta property="og:title" content="Conway&#x27;s Game of Life in C++ · Lorenzo DeMarni">
+  <meta property="og:description" content="An interactive version of Conway&#x27;s Game of Life, built in C++ with the FLTK graphics library. Draw a pattern on the grid, press start, and watch it grow, move and die out.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/game_of_life/game_of_life.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/game_of_life/demo-poster.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,26 +30,38 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Conway&#x27;s Game of Life</h1>
-      <p class="lede">Conway's Game of Life in C++ with FLTK: an 80 × 80 grid you can draw on, then run to watch the patterns evolve.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Apr – May 2023</dd></div>
-        <div><dt>Language</dt><dd>C++ (FLTK)</dd></div>
-        <div><dt>Grid</dt><dd>80 × 80</dd></div>
-      </dl>
+      <p class="label page-meta">Apr – May 2023</p>
+      <h1>Conway's Game of Life in C++</h1>
+      <p class="lede">An interactive version of Conway's Game of Life, built in C++ with the FLTK graphics library. Draw a pattern on the grid, press start, and watch it grow, move and die out.</p>
       <figure class="media">
-        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Drawing cells and running the simulation"></video>
-        <figcaption>Drawing cells, then running it.</figcaption>
+        <video src="demo.mp4" poster="demo-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Drawing live cells on the grid, then running the simulation"></video>
+        <figcaption>Drawing cells, then running the simulation.</figcaption>
       </figure>
+
+      <section>
+        <h2>The idea</h2>
+        <p>The Game of Life is a grid of cells that are either alive or dead. Every generation, each cell looks at its eight neighbours and follows four rules:</p>
+        <ul>
+          <li>A live cell with fewer than two live neighbours dies.</li>
+          <li>A live cell with two or three live neighbours survives.</li>
+          <li>A live cell with more than three live neighbours dies.</li>
+          <li>A dead cell with exactly three live neighbours comes to life.</li>
+        </ul>
+        <p style="margin-top: 12px">From those rules alone come patterns that move, repeat and grow, such as the glider: a small shape that crawls diagonally across the grid.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>Each cell is a 10 × 10 px button; click it to toggle alive or dead.</li>
-          <li>Two state arrays (current and next generation) so every cell updates at once.</li>
-          <li>Neighbours counted with fixed index offsets, with border cells handled separately.</li>
-          <li>Controls: start/stop, reset, a glider preset and a random fill.</li>
+          <li><strong>A clickable grid.</strong> The 80 × 80 grid is made of 6,400 small buttons, one per cell. Click a cell to bring it to life or kill it.</li>
+          <li><strong>Every cell at once.</strong> The program keeps two copies of the grid: the current generation and the next one. Each new generation is worked out entirely from the current one, so cells that change early don't affect their neighbours' decisions.</li>
+          <li><strong>Fast neighbour counts.</strong> Each cell's eight neighbours are found with fixed offsets in a flat array (one to the left or right, 80 up or down, and so on). The outer edge of the grid stays dead, so no neighbour ever falls off the grid.</li>
+          <li><strong>Controls.</strong> Start and stop, reset, a glider preset, and a random fill that gives each cell a 50% chance of starting alive. A new generation appears roughly every 50 milliseconds.</li>
         </ul>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>6,400</dt><dd>Cells, each a clickable button</dd></div>
+          <div><dt>~50 ms</dt><dd>Per generation while running</dd></div>
+        </dl>
       </section>
 
       <section>
@@ -58,8 +70,8 @@
       </section>
 
       <nav class="pager" aria-label="More">
-        <a href="../dispenser/dispenser.html"><span class="label">← Previous</span><span>Automated Dispenser</span></a>
-        <a href="../floodit/floodit.html"><span class="label">Next →</span><span>Flood-It</span></a>
+        <a href="../dispenser/dispenser.html"><span class="label">← Previous</span><span>Automated Test-Tube Dispenser</span></a>
+        <a href="../floodit/floodit.html"><span class="label">Next →</span><span>Flood-It Puzzle in C++</span></a>
       </nav>
     </div>
   </main>

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Automated Dispenser · Lorenzo DeMarni</title>
-  <meta name="description" content="A one-button machine that fills six test tubes in turn, each with a timed dose of liquid and a dose of powder. I led the team of five.">
-  <meta property="og:title" content="Automated Dispenser · Lorenzo DeMarni">
-  <meta property="og:description" content="A one-button machine that fills six test tubes in turn, each with a timed dose of liquid and a dose of powder. I led the team of five.">
+  <title>Automated Test-Tube Dispenser · Lorenzo DeMarni</title>
+  <meta name="description" content="A machine that fills six test tubes on its own, giving each one a measured dose of liquid and a dose of powder. I led the team of five that designed and built it.">
+  <meta property="og:title" content="Automated Test-Tube Dispenser · Lorenzo DeMarni">
+  <meta property="og:description" content="A machine that fills six test tubes on its own, giving each one a measured dose of liquid and a dose of powder. I led the team of five that designed and built it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/dispenser/dispenser.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/dispenser/dispensepic1.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,59 +30,83 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
-      <h1>Automated Dispenser</h1>
-      <p class="lede">A one-button machine that fills six test tubes in turn, each with a timed dose of liquid and a dose of powder. I led the team of five.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Sep – Dec 2023</dd></div>
-        <div><dt>Team</dt><dd>5 students (lead)</dd></div>
-        <div><dt>Controller</dt><dd>Arduino Uno</dd></div>
-      </dl>
-      <figure class="media">
-        <a href="dispensepic1.webp"><img src="dispensepic1.webp" alt="The finished dispenser with its turntable of test tubes" loading="lazy" decoding="async" width="615" height="676"></a>
+      <p class="label page-meta">Sep – Dec 2023</p>
+      <h1>Automated Test-Tube Dispenser</h1>
+      <p class="lede">A machine that fills six test tubes on its own, giving each one a measured dose of liquid and a dose of powder. I led the team of five that designed and built it.</p>
+      <figure class="media" style="max-width: 520px; margin-inline: auto">
+        <a href="dispensepic1.webp"><img src="dispensepic1.webp" alt="The finished dispenser: a clear acrylic frame with a carousel of test tubes, a powder funnel and trap door on top, and red gears underneath" loading="lazy" decoding="async" width="615" height="676"></a>
         <figcaption>The finished machine.</figcaption>
       </figure>
 
       <section>
+        <h2>The brief</h2>
+        <p>Our brief was to build a machine that mimics how a medicine such as Narcan is prepared: put a set amount of liquid and a set amount of powder into each of six test tubes, with as little hands-on work as possible.</p>
+      </section>
+
+      <section>
         <h2>How it works</h2>
         <ul>
-          <li>A DC motor turns the tube carousel through a 1200:1 gearbox; an IR sensor stops it at each tube.</li>
-          <li>A peristaltic pump runs for a set time to dose the liquid.</li>
-          <li>A servo-driven trap door opens twice to drop the powder.</li>
-          <li>Arduino Uno with a motor shield; laser-cut acrylic frame designed in SOLIDWORKS.</li>
+          <li><strong>Find the tube.</strong> An IR sensor detects each test tube, and the Arduino turns the carousel to bring it under the dispensers.</li>
+          <li><strong>Turn with control.</strong> A small DC motor drives the six-tube carousel through a 1200:1 gearbox, which trades speed for the torque and control needed to move a loaded carousel. The carousel sits on a ball-bearing turntable, so it turns smoothly.</li>
+          <li><strong>Dose the liquid.</strong> A peristaltic pump pushes liquid by squeezing a flexible tube, so the liquid never touches the pump's moving parts. Running it for exactly 3 seconds gives the same dose every time.</li>
+          <li><strong>Drop the powder.</strong> A servo opens a trap door under a powder funnel twice, for half a second each time.</li>
+          <li><strong>Repeat.</strong> An Arduino Uno with a motor shield runs the whole sequence, tube after tube. The frame is laser-cut acrylic, designed in SOLIDWORKS.</li>
         </ul>
       </section>
 
       <section>
-        <h2>Results</h2>
-        <dl class="stats">
-          <div><dt>6</dt><dd>Tubes filled per cycle</dd></div>
+        <h2>The mechanisms</h2>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="gearbox.webp"><img src="gearbox.webp" alt="CAD render of the 1200:1 gear train driven by a DC motor" loading="lazy" decoding="async" width="1600" height="900"></a>
+            <figcaption>The 1200:1 gear train that turns the carousel.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="turntable.webp"><img src="turntable.webp" alt="CAD render of the turntable mounted on its bearing" loading="lazy" decoding="async" width="1280" height="720"></a>
+            <figcaption>The turntable on its bearing.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="powder-door.webp"><img src="powder-door.webp" alt="CAD render of the powder funnel, the servo and the sliding trap door" loading="lazy" decoding="async" width="1280" height="720"></a>
+            <figcaption>The powder funnel and its servo-driven trap door.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="sensor-mount.webp"><img src="sensor-mount.webp" alt="CAD close-up of the IR sensor mount beside the carousel" loading="lazy" decoding="async" width="1280" height="720"></a>
+            <figcaption>The IR sensor mount beside the carousel.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Designed in CAD first</h2>
+        <p>We modelled the whole machine in SOLIDWORKS before cutting any parts, to check that the gears, carousel and dispensers fit together.</p>
+        <figure class="media">
+          <video src="cad-walkthrough.mp4" poster="cad-walkthrough-poster.webp" width="1280" height="720" muted playsinline controls loop preload="none" aria-label="A walkthrough of the full dispenser design in SOLIDWORKS"></video>
+          <figcaption>A walkthrough of the full design in SOLIDWORKS.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>In action</h2>
+        <figure class="media">
+          <video src="in-motion.mp4" poster="in-motion-poster.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="The dispenser running a full cycle, filling the test tubes with red liquid one after another"></video>
+          <figcaption>A full run: the test tubes fill with liquid one after another.</figcaption>
+        </figure>
+        <dl class="stats" style="margin-top: 20px">
+          <div><dt>6</dt><dd>Test tubes filled per cycle</dd></div>
           <div><dt>~2 min</dt><dd>Per full cycle</dd></div>
           <div><dt>1200:1</dt><dd>Carousel gear ratio</dd></div>
+          <div><dt>3 s</dt><dd>Of pumping per tube</dd></div>
         </dl>
       </section>
 
       <section>
         <h2>Tools</h2>
-        <p class="tools">Arduino (C++), SOLIDWORKS, peristaltic pump, servo, IR sensor</p>
-      </section>
-
-      <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <video src="in-motion.mp4" poster="in-motion-poster.webp" width="1280" height="720" muted playsinline controls preload="none" aria-label="The dispenser running a full cycle"></video>
-        <figcaption>A full run.</figcaption>
-      </figure>
-      <figure class="media">
-        <a href="gearbox.webp"><img src="gearbox.webp" alt="CAD render of the 1200:1 gear train" loading="lazy" decoding="async" width="1600" height="900"></a>
-        <figcaption>The 1200:1 gear train.</figcaption>
-      </figure>
-      </div>
+        <p class="tools">Arduino (C++), SOLIDWORKS, laser-cut acrylic, peristaltic pump, servo, IR sensor, DC motor</p>
       </section>
 
       <nav class="pager" aria-label="More">
         <a href="../pacman/pacman.html"><span class="label">← Previous</span><span>Pacman in C</span></a>
-        <a href="../game_of_life/game_of_life.html"><span class="label">Next →</span><span>Conway&#x27;s Game of Life</span></a>
+        <a href="../game_of_life/game_of_life.html"><span class="label">Next →</span><span>Conway&#x27;s Game of Life in C++</span></a>
       </nav>
     </div>
   </main>

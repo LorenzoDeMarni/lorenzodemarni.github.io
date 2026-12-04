@@ -1,2 +1,20 @@
 # Old photos/videos pulled from git history for review. Never commit or publish.
 _old_media/
+
+# Raw originals: the pages use the smaller .webp/.mp4 versions made from these
+autonomous_car/carinmotion.MOV
+autonomous_car/car_with_model_detection_in_background_screen.jpeg
+autonomous_car/closeupofcar.jpeg
+autonomous_car/desksetupwhilebuilding.jpeg
+cv_lead/boat_in_action.JPG
+cv_lead/boat_team.JPG
+cv_lead/detection_model.PNG
+cv_lead/fused_buoy_outputs.MOV
+
+# Sailboat images cut from the Work entry on 2026-12-01 (kept on disk, unused by the site)
+sailboat/reference-drawing.webp
+sailboat/deck-dimensions.webp
+sailboat/deck-dimensions-wide.webp
+sailboat/drafting-illustration.webp
+sailboat/onboard-display.webp
+sailboat/shirt-mockup.webp

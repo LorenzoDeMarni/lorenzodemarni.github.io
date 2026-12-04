@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Walking vs. Jumping Classifier · Lorenzo DeMarni</title>
-  <meta name="description" content="A model that tells walking from jumping using a phone&#x27;s accelerometer, packaged as a desktop app and a small web API.">
+  <meta name="description" content="A machine learning model that tells walking from jumping using nothing but a phone&#x27;s accelerometer. It classifies recordings through a desktop app and a web API, and can also classify live, straight from the phone.">
   <meta property="og:title" content="Walking vs. Jumping Classifier · Lorenzo DeMarni">
-  <meta property="og:description" content="A model that tells walking from jumping using a phone&#x27;s accelerometer, packaged as a desktop app and a small web API.">
+  <meta property="og:description" content="A machine learning model that tells walking from jumping using nothing but a phone&#x27;s accelerometer. It classifies recordings through a desktop app and a web API, and can also classify live, straight from the phone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lorenzodemarni.github.io/ml_classifier/ml_classifier.html">
   <meta property="og:image" content="https://lorenzodemarni.github.io/ml_classifier/gui-poster.webp">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261129c">
 </head>
 <body>
   <header class="site-header">
@@ -30,59 +30,89 @@
   <main class="page">
     <div class="wrap narrow">
       <a class="back" href="../index.html#projects">← All projects</a>
+      <p class="label page-meta">Jan – Feb 2025</p>
       <h1>Walking vs. Jumping Classifier</h1>
-      <p class="lede">A model that tells walking from jumping using a phone's accelerometer, packaged as a desktop app and a small web API.</p>
-      <dl class="facts">
-        <div><dt>Date</dt><dd>Jan – Feb 2025</dd></div>
-        <div><dt>Model</dt><dd>Logistic regression</dd></div>
-        <div><dt>Data</dt><dd>Phone accelerometer</dd></div>
-      </dl>
+      <p class="lede">A machine learning model that tells walking from jumping using nothing but a phone's accelerometer. It classifies recordings through a desktop app and a web API, and can also classify live, straight from the phone.</p>
       <div class="links">
         <a class="btn" href="https://github.com/LorenzoDeMarni/ML_activity_classifier">GitHub <span class="ext" aria-hidden="true">↗</span></a>
         <a class="btn" href="https://github.com/LorenzoDeMarni/activity-classifier-api">API repo <span class="ext" aria-hidden="true">↗</span></a>
       </div>
       <figure class="media">
-        <video src="gui.mp4" poster="gui-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="auto" aria-label="Desktop app labelling segments of a recording as walking or jumping"></video>
-        <figcaption>The desktop app labelling a recording.</figcaption>
+        <video src="gui.mp4" poster="gui-poster.webp" width="1280" height="720" muted playsinline controls autoplay loop preload="metadata" aria-label="The desktop app classifying a recording window by window"></video>
+        <figcaption>The desktop app classifying a recording, one 5-second window at a time.</figcaption>
       </figure>
+
+      <section>
+        <h2>Why it's useful</h2>
+        <p>Every phone has an accelerometer, so recognizing what someone is doing needs no extra hardware. The same idea powers step counters and fitness tracking. This project builds the whole machine learning pipeline for one simple case, end to end: collecting data, cleaning it, choosing features, training a model and putting it in people's hands.</p>
+      </section>
 
       <section>
         <h2>How it works</h2>
         <ul>
-          <li>Recorded x, y, z and total acceleration with the Phyphox app.</li>
-          <li>Smoothed with a moving average and cut into 5-second windows.</li>
-          <li>Nine statistics per axis (mean, standard deviation, range, RMS, skew, kurtosis and others): 36 features per window.</li>
-          <li>Trained logistic regression on a 90/10 train/test split.</li>
-          <li>Shipped as a Tkinter desktop app and a Flask API that accepts a CSV upload.</li>
+          <li><strong>Collect.</strong> Three people recorded themselves walking and jumping with the Phyphox app, which logs a phone's acceleration along the x, y and z axes, plus the total.</li>
+          <li><strong>Clean.</strong> A moving average smooths out sensor noise. Every stage of the data (raw, cleaned and cut into windows) is stored in one HDF5 file.</li>
+          <li><strong>Cut into windows.</strong> Each recording is split into 5-second windows. A window is what the model classifies.</li>
+          <li><strong>Describe each window.</strong> Nine statistics for each of the four signals (x, y, z and the total), such as the mean, standard deviation, range, RMS, skew and kurtosis, turn every window into 36 numbers called features.</li>
+          <li><strong>Train.</strong> After scaling the features, a logistic regression model learns to separate the two activities. It trains on 90% of the windows and is tested on the other 10%.</li>
         </ul>
+        <figure class="media">
+          <a href="raw-data.webp"><img src="raw-data.webp" alt="Plots of raw total acceleration over time: walking in green, jumping in red, with much higher peaks" loading="lazy" decoding="async" width="1492" height="592"></a>
+          <figcaption>The raw signals: jumping produces much bigger spikes than walking.</figcaption>
+        </figure>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="processed-data.webp"><img src="processed-data.webp" alt="Raw and filtered acceleration for walking and jumping, with the filtered line much smoother" loading="lazy" decoding="async" width="1400" height="549"></a>
+            <figcaption>Before and after the moving average.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="one-window.webp"><img src="one-window.webp" alt="One 5-second window of jumping data, with its mean, maximum, minimum and other statistics listed" loading="lazy" decoding="async" width="1400" height="714"></a>
+            <figcaption>One 5-second window and a few of its features.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section>
         <h2>Results</h2>
-        <dl class="stats">
+        <p>On 100 test windows the model had never seen, it was right 95 times. It mistook 3 walking windows for jumping and 2 jumping windows for walking. The most telling features were the RMS, maximum and mean of the total acceleration.</p>
+        <div class="gallery two">
+          <figure class="media">
+            <a href="confusion-matrix.webp"><img src="confusion-matrix.webp" alt="Confusion matrix: 45 walking and 50 jumping windows correct, 3 walking windows labelled jumping and 2 jumping windows labelled walking" loading="lazy" decoding="async" width="800" height="765"></a>
+            <figcaption>The confusion matrix on the 100 test windows.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="feature-importance.webp"><img src="feature-importance.webp" alt="Bar chart of the ten features most correlated with the activity, led by the RMS, maximum and mean of the total acceleration" loading="lazy" decoding="async" width="1000" height="660"></a>
+            <figcaption>The ten features most correlated with the activity.</figcaption>
+          </figure>
+        </div>
+        <dl class="stats" style="margin-top: 20px">
           <div><dt>95%</dt><dd>Test accuracy (95 of 100 windows)</dd></div>
           <div><dt>36</dt><dd>Features per window</dd></div>
           <div><dt>5 s</dt><dd>Window length</dd></div>
+          <div><dt>3</dt><dd>People in the dataset</dd></div>
         </dl>
       </section>
 
       <section>
-        <h2>Tools</h2>
-        <p class="tools">Python, pandas, NumPy, SciPy, scikit-learn, Matplotlib, Tkinter, Flask</p>
+        <h2>Three ways to use it</h2>
+        <ul>
+          <li><strong>Desktop app.</strong> A Tkinter app (shown at the top) opens a recording, labels every 5-second window and highlights them on a plot of the signal.</li>
+          <li><strong>Web API.</strong> A Flask app accepts a CSV upload and returns a label for every window, plus an overall verdict.</li>
+          <li><strong>Live from the phone.</strong> Phyphox can share its sensor readings on a web page over Wi-Fi. A Python script uses Selenium to read that page as you move, and classifies each new window on the spot.</li>
+        </ul>
+        <figure class="media">
+          <a href="jump-apiss.webp"><img src="jump-apiss.webp" alt="The web API's results page for a jumping recording: every window labelled jumping" loading="lazy" decoding="async" width="1254" height="518"></a>
+          <figcaption>The web API on a jumping recording: all 72 windows labelled jumping.</figcaption>
+        </figure>
+        <figure class="media" style="max-width: 560px; margin-inline: auto">
+          <video src="live-classifier.mp4" poster="live-classifier-poster.webp" width="960" height="766" muted playsinline controls loop preload="none" aria-label="A terminal collecting live phone readings and printing the classification: jumping"></video>
+          <figcaption>Live classification: readings stream in from the phone, then the verdict appears.</figcaption>
+        </figure>
       </section>
 
       <section>
-        <h2>Gallery</h2>
-      <div class="gallery">
-      <figure class="media">
-        <a href="raw-data.webp"><img src="raw-data.webp" alt="Raw acceleration traces for walking and jumping" loading="lazy" decoding="async" width="1492" height="592"></a>
-        <figcaption>Raw signals: walking vs. jumping.</figcaption>
-      </figure>
-      <figure class="media">
-        <a href="jump-apiss.webp"><img src="jump-apiss.webp" alt="Web API result page" loading="lazy" decoding="async" width="1254" height="518"></a>
-        <figcaption>Web API on a jumping recording: 72 of 72 windows labelled jumping.</figcaption>
-      </figure>
-      </div>
+        <h2>Tools</h2>
+        <p class="tools">Python, pandas, NumPy, SciPy, scikit-learn, Matplotlib, HDF5, Tkinter, Flask, Selenium</p>
       </section>
 
       <nav class="pager" aria-label="More">
